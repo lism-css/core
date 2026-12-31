@@ -21,7 +21,7 @@
     "screenshot:templates": "npx tsx scripts/template-screenshots.ts",
     "screenshot:templates:force": "npx tsx scripts/template-screenshots.ts --force",
     "screenshot:templates:compare": "npx tsx scripts/template-screenshots.ts --compare",
-    "screenshot:templates:update": "npx tsx scripts/template-screenshots.ts --update --no-build",
+    "screenshot:templates:update": "npx tsx scripts/template-screenshots.ts --update",
     "screenshot:layout-demos": "pnpm build:astro && npx tsx scripts/layout-demo-screenshots.ts",
     "screenshot:layout-demos:force": "pnpm build:astro && npx tsx scripts/layout-demo-screenshots.ts --force",
     "lint": "astro sync && pnpm lint:eslint",
