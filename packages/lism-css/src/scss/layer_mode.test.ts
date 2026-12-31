@@ -164,6 +164,16 @@ describe('no_layer エントリ', () => {
     expect(css).toMatch(/\.-hov\\:in\\:zoom \{[^}]*scale: var\(--_isHov, 1\.1\)\s+!important;/);
   });
 
+  test('main_no_layer は -max-sz:full / -max-sz:bleed の全宣言に !important を付ける', () => {
+    const css = compileEntry('main_no_layer.scss');
+    const blocks = [...css.matchAll(/\.-max-sz\\:(?:full|bleed) \{([^}]*)\}/g)].map((m) => m[1]);
+    const declarations = blocks.flatMap((block) => block.match(/[\w-]+: [^;]+;/g) ?? []);
+
+    // full 1 + has--gutter 直下の full 3 + bleed 3
+    expect(declarations).toHaveLength(7);
+    expect(declarations.filter((d) => !/!important;$/.test(d))).toEqual([]);
+  });
+
   test('main は -hov 系の preset クラスに !important を付けない', () => {
     const css = compileEntry('main.scss');
 

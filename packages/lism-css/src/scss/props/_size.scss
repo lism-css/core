@@ -1,15 +1,25 @@
+@use 'sass:map';
+@use '../_mixin' as mixin;
+@use '../_setting' as setting;
+
+// _auto_output が出力する他の -max-sz:* と揃えるため、max-sz の個別 important 指定も反映する
+$_important: '';
+@if mixin.resolve_important(map.get(setting.$props, 'max-sz', important)) == 1 {
+  $_important: ' !important';
+}
+
 .-max-sz\:full {
-  max-inline-size: 100%;
+  max-inline-size: 100% #{$_important};
 
   :where(.has--gutter) > & {
-    inline-size: auto; // is--wrapper > * の inline-size: 100% を打ち消し、負 margin による hang を効かせる
-    max-inline-size: calc(100% + var(--gutter) * 2);
-    margin-inline: calc(var(--gutter) * -1);
+    inline-size: auto #{$_important}; // is--wrapper > * の inline-size: 100% を打ち消し、負 margin による hang を効かせる
+    max-inline-size: calc(100% + var(--gutter) * 2) #{$_important};
+    margin-inline: calc(var(--gutter) * -1) #{$_important};
   }
 }
 
 .-max-sz\:bleed {
-  inline-size: auto; // is--wrapper > * の inline-size: 100% を打ち消し、bleed 幅まで広げて中央配置する
-  max-inline-size: var(--sz--bleed, 100svi);
-  margin-inline: calc(50% - var(--sz--bleed, 100svi) / 2);
+  inline-size: auto #{$_important}; // is--wrapper > * の inline-size: 100% を打ち消し、bleed 幅まで広げて中央配置する
+  max-inline-size: var(--sz--bleed, 100svi) #{$_important};
+  margin-inline: calc(50% - var(--sz--bleed, 100svi) / 2) #{$_important};
 }
