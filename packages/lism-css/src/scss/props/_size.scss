@@ -1,15 +1,17 @@
+@use '../_mixin' as mixin;
+
 .-max-sz\:full {
-  max-inline-size: 100%;
+  max-inline-size: 100% #{mixin.$maybe_important};
 
   :where(.has--gutter) > & {
-    inline-size: auto; // is--wrapper > * の inline-size: 100% を打ち消し、負 margin による hang を効かせる
-    max-inline-size: calc(100% + var(--gutter) * 2);
-    margin-inline: calc(var(--gutter) * -1);
+    inline-size: auto #{mixin.$maybe_important}; // is--wrapper > * の inline-size: 100% を打ち消し、負 margin による hang を効かせる
+    max-inline-size: calc(100% + var(--gutter) * 2) #{mixin.$maybe_important};
+    margin-inline: calc(var(--gutter) * -1) #{mixin.$maybe_important};
   }
 }
 
 .-max-sz\:bleed {
-  inline-size: auto; // is--wrapper > * の inline-size: 100% を打ち消し、bleed 幅まで広げて中央配置する
-  max-inline-size: var(--sz--bleed, 100svi);
-  margin-inline: calc(50% - var(--sz--bleed, 100svi) / 2);
+  inline-size: auto #{mixin.$maybe_important}; // is--wrapper > * の inline-size: 100% を打ち消し、bleed 幅まで広げて中央配置する
+  max-inline-size: var(--sz--bleed, 100svi) #{mixin.$maybe_important};
+  margin-inline: calc(50% - var(--sz--bleed, 100svi) / 2) #{mixin.$maybe_important};
 }
