@@ -1,100 +1,54 @@
-基準日: 2026-12-31・コミット1fcb0db1e
+基準日: 2026-12-31・コミット2324986a9
 
-# パターン スクリーンショット
+# パターンの撮影手順
 
-`apps/site`のパターンページのサムネイル撮影と、レイアウト差分検出の仕組み。layout-demosのサムネイル撮影も末尾にまとめる。テンプレ側は[template-screenshots.md](./template-screenshots.md)。
+ドキュメントサイト（`apps/site`）のパターン一覧に使うサムネイルを撮影し、見た目の差分を確かめる手順。layout-demosの撮影は末尾にある。テンプレートの撮影は[template-screenshots.md](./template-screenshots.md)で、ビルドの要否やポートが違う。
 
-## 撮影サイズと表示
-
-パターンの撮影では、ブラウザを1440×810pxで固定し、保存範囲の高さをコンテンツに合わせて最大810pxにする。高さは`body`ではなく、コンテンツを包む`.c--previewSizeReporter`で測る。生成・比較・更新は同じ撮影処理を使う。
-
-公開用サムネイルは撮影直後にSharpでWebPへ圧縮する（quality: 80、effort: 6）。画像の幅・高さは維持する。ピクセル比較用のベースライン・差分・一時画像はPNGで保存する。
-
-`patterns/`一覧は横スクロールと比率16:9の画像枠を使い、`object-fit: contain`で画像全体を表示する。カテゴリページはサムネイルを使わず、`PreviewFrame`によるiframeのライブプレビューを縦1列に並べる。
-
-比較時に画像サイズが異なる場合は100%差分とし、新しい画像を`diff/`に保存して`update`の対象にする。
-
-比較用ベースラインはCDNのランダム画像（`cdn.lism-css.com/random/img*`）を1×1pxのグレー画像に置き換えるため、画像本来の比率でレイアウトが決まるパターンでは公開用と高さが異なる場合がある。
+撮影処理は`apps/site/scripts/`の`generate-screenshots.ts`・`compare-screenshots.ts`・`update-screenshots.ts`。画面サイズなどは各スクリプトの`CONFIG`、撮る範囲の決め方は`capture-pattern-screenshot.ts`を見る。
 
 
 ## コマンド
 
-以下のコマンドはリポジトリルートまたは`apps/site`で実行する。ルートからの実行は`apps/site`側に委譲される。
+リポジトリルートか`apps/site`で実行する。撮影用のサーバーはポート4002に固定で、変えるオプションは無い。先に4002番を空けておく。
 
 | コマンド | 処理 |
 | --- | --- |
-| `pnpm screenshot:patterns:new` | ビルド後、Playwrightで新規パターンだけ撮影し`public/screenshots/patterns/`へ保存（既存はスキップ）。サイトのパターン一覧がこれをサムネイルに使う |
-| `pnpm screenshot:patterns:force` | ビルド後、全パターンの公開用サムネイルと比較用ベースラインを再撮影 |
-| `pnpm screenshot:patterns:compare` | ビルド後、CDNのランダム画像をグレーに差し替えて撮影し、`_screenshots/baseline/`とピクセル比較。初回はベースラインを生成する（コミットする）。差分画像は`_screenshots/diff/`へ出力 |
-| `pnpm screenshot:patterns:compare --threshold 0.5` | 差分率のしきい値を変更（既定0.01%） |
-| `pnpm screenshot:patterns:update` | ビルドせず既存distを使い、`_screenshots/diff/`にある差分パターンのベースライン（グレー差し替え）と公開用サムネ（本番画像）を再撮影。完了後に`diff/`と`temp/`を削除 |
+| `pnpm screenshot:patterns:new` | ビルドし、まだ画像が無いパターンだけ撮影する（公開用のみ） |
+| `pnpm screenshot:patterns:compare` | ビルドし、比較用の画像と見比べる。比較用が無ければ作る |
+| `pnpm screenshot:patterns:update` | 直前の`compare`で差分が出たパターンだけ、比較用と公開用を撮り直す。**ビルドはしない** |
+| `pnpm screenshot:patterns:force` | ビルドし、全パターンの比較用と公開用を撮り直す |
 
-`apps/site/src/config/patterns.ts`で`draft: true`を指定した下書きパターンは、本番ビルドの一覧（devサーバーでは表示される）と`new` / `force` / `compare`の対象から外れる。`languages`で対象外にした言語も、一覧に出ず撮影もしない。`update`は設定を再判定せず、`diff/`に残った画像を対象にする。
+- `compare`の後にコードを直したら、`update`の前に`compare`をやり直す。`update`は残っている`dist/`をそのまま撮る。
+- `new`・`compare`・`force`は、末尾にカテゴリやパターンを並べて対象を絞れる（`pnpm screenshot:patterns:compare feature cta/cta01`）。言語は`--lang=ja`・`--lang=en`で絞る。
+- `apps/site/src/config/patterns.ts`で`draft: true`にしたパターンと、`languages`から外した言語は撮影しない。
 
-プレビューサーバーはポート4002固定。テンプレ撮影の`--port`に相当する上書きオプションは無いため、実行前に4002番を空ける。
 
-### 絞り込み
+## 画像の置き場所
 
-`new` / `force` / `compare`はカテゴリやパターンで対象を絞れる。以下もリポジトリルートまたは`apps/site`で実行する。
+どれも日本語版はそのまま、英語版は`en/`に入る。
 
-```bash
-pnpm screenshot:patterns:new cta              # カテゴリ
-pnpm screenshot:patterns:new cta/cta01       # パターン
-pnpm screenshot:patterns:new cta section      # 複数
-pnpm screenshot:patterns:compare cta
-```
-
-### 言語（ja / en）
-
-プレビューは`ja`（既定）と`en`の2言語。`generate-screenshots.ts` / `compare-screenshots.ts`は`--lang=en` / `--lang=ja`で絞れる（省略時は全言語）。`update-screenshots.ts`に`--lang`は無く、`_screenshots/diff/`配下に`en/`があるかで対象言語を判定する。
-
-```bash
-# apps/site で実行
-npx tsx scripts/generate-screenshots.ts --lang=en
-npx tsx scripts/compare-screenshots.ts cta/cta01 --lang=ja
-```
-
-保存先は`ja`がプレフィックスなし、`en`が`en/`サブディレクトリ（公開用サムネもベースラインも同じ規則）。`en`の撮影URLは末尾に`/en/`が付く（`/preview/patterns/cta/cta01/en/`）。
+- `apps/site/public/screenshots/patterns/`: 公開用（WebP）。コミットする。
+- `apps/site/_screenshots/baseline/`: 比較用（PNG）。コミットする。CDNのランダム画像を1×1pxのグレー画像に差し替えて撮るので、画像の比率で高さが決まるパターンでは公開用と高さが違うことがある。
+- `apps/site/_screenshots/diff/`: `compare`で出た差分。コミットしない。
 
 
 ## 運用フロー
 
-1. CSSやパターンを変更した: `compare`で意図しない崩れがないか確認する。
-2. 差分が意図どおり: `update`でベースラインとサムネを更新してコミットする。
-3. サムネを撮り直したい: `force`してコミットする。比較用ベースラインも上書きされるため、変更前との差分を確認したい場合は先に`compare`する。
-4. パターンを追加した: `new`でサムネを撮影し、`compare`でベースラインに追加する。
-
-
-## ファイル構成
-
-```
-apps/site/
-  scripts/
-    capture-pattern-screenshot.ts # 共通の撮影・高さ計測・WebP圧縮
-    generate-screenshots.ts    # 撮影（new / force）
-    compare-screenshots.ts     # 比較
-    update-screenshots.ts      # 差分パターンの更新
-    preview-server-env.ts      # previewを前面で起動するための環境変数（テンプレ撮影と共用）
-  public/screenshots/patterns/ # 公開用サムネ（Git管理）
-    cta/cta01.webp            #   ja
-    en/cta/cta01.webp         #   en
-  _screenshots/
-    baseline/                  # 比較用ベースライン（Git管理）。言語構成は上と同じ
-    diff/                      # 差分画像（Git管理外）。言語構成は上と同じ
-    temp/                      # 比較時の一時ファイル（自動削除）
-```
+1. CSSやパターンを変更した: `compare`で意図しない崩れがないか確かめる。
+2. 差分が意図どおり: `update`で撮り直してコミットする。
+3. パターンを追加した: `new`で公開用を撮り、`compare`で比較用を作ってコミットする。
+4. 全部撮り直す: `force`してコミットする。比較用も上書きするので、変更前との差分を見たいなら先に`compare`する。
 
 
 ## layout-demosのサムネイル
 
-`docs/layout-demos/`の一覧ページが使うサムネイルは、`apps/site/scripts/layout-demo-screenshots.ts`で撮る。ルートに委譲スクリプトは無いので、`apps/site`で実行するか`--filter`で呼ぶ。
+`/docs/layout-demos/`の一覧に使う。処理は`apps/site/scripts/layout-demo-screenshots.ts`。
 
 | コマンド | 処理 |
 | --- | --- |
-| `pnpm --filter lism-site screenshot:layout-demos` | ビルド後、新規のlayout-demoだけ撮影（既存はスキップ） |
-| `pnpm --filter lism-site screenshot:layout-demos:force` | ビルド後、全layout-demoを再撮影 |
+| `pnpm --filter lism-site screenshot:layout-demos` | ビルドし、まだ画像が無いものだけ撮影する |
+| `pnpm --filter lism-site screenshot:layout-demos:force` | ビルドし、全部撮り直す |
 
-- 対象は`src/config/layout-demos.ts`の`draft`でない項目。パターンと同じく、引数でカテゴリや`カテゴリ/ID`に絞れる。
-- PNGのまま`public/screenshots/layout-demos/{category}/{id}.png`へ保存し（Git管理）、ja / enで同じ画像を使う。
-- 比較・更新の仕組みは無い。見た目を変えたら`force`で撮り直す。
-- プレビューサーバーはポート4001固定（パターン撮影の4002とは別）。
+- `apps/site/public/screenshots/layout-demos/`に保存してコミットする。日英で同じ画像を使う。
+- 比較の仕組みは無い。見た目を変えたら`force`で撮り直す。
+- ポートは4001に固定。
