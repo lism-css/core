@@ -98,7 +98,7 @@ import { Stack, Flex, Heading, Text } from 'lism-css/astro';
 
 ## 独自クラス（b-- / c--）
 
-プロジェクトで定義するクラスは `b--{name}`（Block Class）と `c--{name}`（Custom Class）の2種類に分ける。`b--` はボタンやバッジのようにサイト内で繰り返し使う基礎部品で、ベーススタイルを `@layer lism-block` に書く。それ以外の要素やコンポーネントは `c--` にする。
+プロジェクトで定義するクラスは `b--{name}`（Block Class）と `c--{name}`（Custom Class）の2種類に分ける。`b--` は、ボタンのように使い回す部品や、一覧の行のようにデータの件数だけ並ぶ部品に使い、ベーススタイルを `@layer lism-block` に書く。それ以外の要素やコンポーネントは `c--` にする。
 
 `c--` では Property Class で書ける宣言はマークアップに移し、CSS には擬似要素・状態切替・子孫セレクタなど CSS でしか書けない宣言だけを `@layer lism-custom` に残す。hover の色変化のような単純なものは `-hov:*` クラスで書ける。
 

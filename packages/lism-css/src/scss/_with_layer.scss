@@ -10,7 +10,7 @@
   @include meta.load-css('base');
 }
 
-/* stylelint-disable-next-line block-no-empty -- ベーススタイルを CSS 側で管理する基礎部品（b--）用レイヤー。コアでは空、ユーザー定義クラスがここに配置される。
+/* stylelint-disable-next-line block-no-empty -- ベーススタイルを CSS 側で管理する部品（b--）用レイヤー。コアでは空、ユーザー定義クラスがここに配置される。
    base 直後（trait / primitive より弱い位置）に置くことで、b-- のベーススタイルに利用者が明示的に足したクラス
    （is--* / has--* / l--* 等）が常に勝つようにする（例: .b--button の display に .l--grid の display: grid が勝つ）。 */
 @layer lism-block {

@@ -49,7 +49,7 @@
 ## Pass4: Property Class化の確認
 
 - **見るもの**: `.c--*`のCSSブロックにある、単一要素向けの宣言束。例: font-size・padding・color・background・border-radiusなど。擬似クラスや子孫セレクタを伴わないものを中心に見る。
-- **判定**: Property Class/Propsで書ける→🔧。擬似クラス・擬似要素・状態切替・子孫セレクタ付き→✅（CSSに残す）。同じ束が3箇所以上→🔧（Pass3とも連携）。
+- **判定**: `b--`の2条件（`css-rules.md`）を満たす部品（データの件数だけ並ぶ一覧の行など）→🔧（Property Class化せず、Pass7で`b--`へ）。それ以外でProperty Class/Propsで書ける→🔧。擬似クラス・擬似要素・状態切替・子孫セレクタ付き→✅（CSSに残す）。同じ束が3箇所以上→🔧（Pass3とも連携）。
 - **直し方**: `-{prop}:{value}`または`<Lism prop="value">`へ移す。`.c--*`のCSSが空になっても、**本体クラス名はマークアップに残す**。Element（`c--block_element`）はCSSで参照しなくなったら外す（Pass7）。
 - **参照先**: [`property-class.md`](../../lism-css-guide/property-class.md)、[`tokens.md`](../../lism-css-guide/tokens.md)、[`antipatterns.md#property-class-で書けるのに-css-で書く`](../../lism-css-guide/antipatterns.md#property-class-で書けるのに-css-で書く)。実例は[`../examples/css.md`](../examples/css.md)。
 - **NG→OK**: NG=`.c--tag{ font-size:var(--fz--xs); padding:var(--s10); background:var(--base-2); border-radius:var(--bdrs--10) }`＋`<span class="c--tag">` → OK=`.c--tag{}`（空・名前は残す）＋`<span class="c--tag -fz:xs -p:10 -bgc:base-2 -bdrs:10">`。
@@ -84,12 +84,12 @@
 
 ## Pass7: 命名の確認
 
-- **見るもの**: `c--feature-card`・`c--my-card--primary`・`c--card__body`・`has--gutter-x`などの記法違反、ベーススタイルをCSSで管理しているのに`c--`のままの共通部品、CSS（子孫セレクタ・擬似要素・状態切替）で参照していないElement（`c--block_element`）。
-- **判定**: prefix後がcamelCaseで、`c--block`/`c--block--modifier`/`c--block_element`（`b--`も同記法）に合う→✅。CSSで参照していないElement→🔧（外す。本体クラスは残す）。参照先をすべて更新できる内部class→🔧。公開API・CMS・外部JS・E2Eセレクタ依存→⏸。既存運用上あえて残す非Lism命名→⬜。
-- **直し方**: class名・CSSセレクタ・JS参照・テスト参照を同時にrenameする。ベーススタイルを CSS 側で管理する共通基礎部品は`b--*`、それ以外のカスタムクラス全般は`c--*`へ寄せる。
+- **見るもの**: `c--feature-card`・`c--my-card--primary`・`c--card__body`・`has--gutter-x`などの記法違反、`b--`の2条件（`css-rules.md`）を満たすのに`c--`のままの部品、CSS（子孫セレクタ・擬似要素・状態切替）で参照していないElement（`c--block_element`）。
+- **判定**: 先に分類を見る。`b--`の2条件を満たすのに`c--`のまま→記法に合っていても🔧（`b--`へ）。分類が合っていて、prefix後がcamelCaseで`c--block`/`c--block--modifier`/`c--block_element`（`b--`も同記法）に合う→✅。CSSで参照していないElement→🔧（外す。本体クラスは残す）。参照先をすべて更新できる内部class→🔧。公開API・CMS・外部JS・E2Eセレクタ依存→⏸。既存運用上あえて残す非Lism命名→⬜。
+- **直し方**: class名・CSSセレクタ・JS参照・テスト参照を同時にrenameする。`b--`の2条件を満たす部品は`b--*`、それ以外のカスタムクラス全般は`c--*`へ寄せる。`c--`から`b--`へ変える時は、ベーススタイル（`c--`のCSS宣言と、マークアップに並ぶProperty Class）を`@layer lism-block`へまとめる。
 - **参照先**: [`naming.md`](../../lism-css-guide/naming.md)、[`css-rules.md#独自クラスの選び方2分類`](../../lism-css-guide/css-rules.md#独自クラスの選び方2分類)、[`antipatterns-layout.md#クラス名の命名ミス`](../../lism-css-guide/antipatterns-layout.md#クラス名の命名ミス)、[`antipatterns-layout.md#ベーススタイルを-css-側で持つ部品を-c---のままにする`](../../lism-css-guide/antipatterns-layout.md#ベーススタイルを-css-側で持つ部品を-c---のままにする)、[`antipatterns-layout.md#css-の無い-element-クラスを付ける`](../../lism-css-guide/antipatterns-layout.md#css-の無い-element-クラスを付ける)。
 - **NG→OK**: NG=`.c--feature-card .c--feature-card__body{}` → OK=`.c--featureCard .c--featureCard_body{}`。NG=`.c--site-header{}` → OK=`.c--siteHeader{}`（kebab-caseをcamelCaseに）。NG=`<Text className="c--card_text">`（参照するCSSなし） → OK=`<Text>`（本体`c--card`だけ残す）。
-- **注意**: CSSだけrenameしてJS/テスト/HTML生成側を漏らさない。`c--block.c--otherBlock`のようなBlock併用を見逃さない。
+- **注意**: CSSだけrenameしてJS/テスト/HTML生成側を漏らさない。`lism-block`は`is--`/`has--`/`l--`より弱いレイヤーなので、`b--`へ移したあとに併用クラスが勝って見た目が変わらないか確認する。`c--block.c--otherBlock`のようなBlock併用を見逃さない。
 - **guideで確認すること**: `b--`と`c--`の使い分け例と、公開classを⏸にする判断基準。
 
 ---

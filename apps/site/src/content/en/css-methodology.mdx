@@ -37,7 +37,7 @@ To address the common problem of CSS specificity becoming overly complex, Lism d
     </tr>
     <tr>
       <td class='-whs:nowrap'>Block<br/>`lism-block`</td>
-      <td>The layer where you define base styles for common, reusable site-wide parts (`b--{name}`) inside `@layer lism-block`. The core only declares the layer order and ships no styles of its own here.<br/>Since it sits below the layers that follow, explicitly added classes (`is--` / `has--` / `l--`, etc.) always win over the `b--` base styles.</td>
+      <td>The layer where you define the base styles of parts managed in CSS (`b--{name}`) inside `@layer lism-block`. The core only declares the layer order and ships no styles of its own here.<br/>Since it sits below the layers that follow, explicitly added classes (`is--` / `has--` / `l--`, etc.) always win over the `b--` base styles.</td>
     </tr>
     <tr>
       <td class='-whs:nowrap'>Trait<br/>`lism-trait`</td>
@@ -132,7 +132,7 @@ See the [naming guide](/en/docs/naming/) for the detailed decision criteria and 
 
 ### Block Class
 
-**Block Classes** prefixed with `b--` are for common, reusable, site-wide base parts (button, badge, card-level components), defined on the premise that "base styles are managed in CSS".  
+**Block Classes** prefixed with `b--` are for parts whose base styles are managed in CSS.  
 
 ```css
 @layer lism-block {
@@ -142,13 +142,16 @@ See the [naming guide](/en/docs/naming/) for the detailed decision criteria and 
 
 The core `lism-css` only provides the dedicated layer (`@layer lism-block`) and does not ship any `b--` classes.
 
-Use `b--` only for parts that satisfy all three of the following:
+Use `b--` only for parts that satisfy both of the following:
 
-1. It's a common part reused across multiple pages or multiple places on the site.
-2. It's a part where a single class should define nearly the entire base style.
-3. Its granularity is a self-contained, button/badge/card-level part.
+1. It's a self-contained part whose base look you want to define with a single class (buttons, inputs, cards, modals, list rows, and so on — size doesn't matter).
+2. Either of the following applies:
+   - It's reused across multiple screens or places.
+   - It's used in only one place, but appears in large numbers depending on the amount of data (list rows, table cells, tree items, and so on).
 
-If a part doesn't meet all of these, use `c--` instead.
+If a part doesn't meet both, use `c--` instead.
+
+When you build parts that appear in large numbers with Property Classes, the same set of classes is output once per item, which bloats the HTML and DOM. Extracting a component doesn't reduce that output, so we recommend grouping the styles into a `b--` class.
 
 `b--` classes can have a BEM structure (Block / Modifier / Element), each defined in the following format:
 

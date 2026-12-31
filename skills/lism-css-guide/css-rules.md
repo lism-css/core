@@ -25,7 +25,7 @@ Lism CSS は CSS Layers による詳細度管理を採用しています。
 Settings（トークン定義）
   → @layer lism-base（Reset CSS・トークン・set-- クラス）
       → @layer reset（リセットCSS）
-  → @layer lism-block（b-- Block Class — CSS でベーススタイルを管理する基礎部品）
+  → @layer lism-block（b-- Block Class — CSS でベーススタイルを管理する部品）
   → @layer lism-trait（is-- / has-- Trait Class）
   → @layer lism-primitive
       → @layer layout（l-- Layout Primitive）
@@ -52,7 +52,7 @@ Lism CSSで定義されるクラスは、その役割とレイヤーの所属が
 | Set Class | ベーススタイル上書き・変数提供 | `set--` | `set--plain`, `set--revert`, `set--hov`, `set--bxsh` |
 | Layout Primitive | レイアウトの構成単位となる Primitive | `l--` | `l--grid`, `l--flex`, `l--stack` |
 | Atomic Primitive | レイアウトの最小単位となる Primitive | `a--` | `a--icon`, `a--divider` |
-| Block Class | ベーススタイルを CSS 側で管理する基礎部品 | `b--` | `b--btn`, `b--badge`, `b--card` |
+| Block Class | ベーススタイルを CSS 側で管理する部品 | `b--` | `b--btn`, `b--badge`, `b--card` |
 | Custom Class | Lism 本体に含まれない、ユーザーが自由に定義するカスタムクラス | `c--` | `c--featureList`, `c--header` |
 | `is--` Trait | 要素に役割（〜である）を宣言 | `is--` | `is--container`, `is--wrapper`, `is--layer`, `is--boxLink` |
 | `has--` Trait | 要素に機能（〜を持つ）を付与 | `has--` | `has--transition`, `has--gutter`, `has--snap`, `has--mask` |
@@ -113,11 +113,11 @@ Lism CSS が提供するクラス（`set--` / `is--` / `has--` / `l--` / `a--` /
 
 | 分類 | 命名 | 例 | スタイルの書き方 |
 | --- | --- | --- | --- |
-| サイト共通で繰り返し使う基礎部品（ボタン・バッジ・カード級） | `b--{name}` | `b--btn`, `b--badge` | ベーススタイルを `@layer lism-block` で管理。BP切り替え・hover・例外的な調整は Property Class等を活用 |
+| ベーススタイルを CSS 側で管理する部品（使い回す部品、データの件数だけ並ぶ部品） | `b--{name}` | `b--btn`, `b--fileRow` | ベーススタイルを `@layer lism-block` で管理。BP切り替え・hover・例外的な調整は Property Class等を活用 |
 | それ以外のカスタムクラス全般（コンポーネント・サイトの領域・ページ固有要素など粒度不問） | `c--{name}` | `c--featureList`, `c--header` | Lismクラス（Trait, Primitive, Property Class など）を中心に組む。何のパーツかを示す名前付けとしてだけ使うのも可。CSS を書く場合は `@layer lism-custom` で管理。 |
 
-- `b--` にできるのは [Block Class（`b--`）](#block-classb--)の3条件をすべて満たす部品だけで、それ以外は `c--` にします。
-- 迷ったら `c--` で始め、3条件を満たす部品としてベーススタイルを CSS 側で管理したくなった時点で `b--` へリネームして昇格します。
+- `b--` にできるのは [Block Class（`b--`）](#block-classb--)の2条件を両方満たす部品だけで、それ以外は `c--` にします。
+- 迷ったら `c--` で始め、2条件を満たすとわかった時点で `b--` へリネームして昇格します。
 - 名前は camelCase で付けます。（例: `c--landingHero`）
 
 BEM 構造（本体クラス / Modifier / Element）を持つのは `b--` と `c--` のみです。`a--` / `l--` には適用しません。
@@ -136,13 +136,16 @@ BEM 構造（本体クラス / Modifier / Element）を持つのは `b--` と `c
 
 ### Block Class（`b--`）
 
-`b--` プレフィックスで定義する **Block Class** は、サイト内で繰り返し使う基礎部品（ボタン・バッジ・カード級）で、ベーススタイルを CSS 側（`@layer lism-block`）で管理します。コアの `lism-css` は専用レイヤーを用意するだけで、`b--` クラス自体は提供しません。
+`b--` プレフィックスで定義する **Block Class** は、ベーススタイルを CSS 側（`@layer lism-block`）で管理する部品のためのクラスです。コアの `lism-css` は専用レイヤーを用意するだけで、`b--` クラス自体は提供しません。
 
-次の3条件を**すべて**満たす場合に `b--` を使います。満たさない場合は `c--` にします。
+次の2条件を**両方**満たす場合に `b--` を使います。どちらか一方でも満たさない場合は `c--` にします。
 
-1. サイト内の複数ページ・複数箇所で繰り返し使う共通部品である
-2. クラスを1つ付けるだけでベーススタイルがほぼ決まるようにしたい部品である
-3. 粒度がボタン・バッジ・カード級の自己完結した部品である
+1. ベーススタイルをクラス1つにまとめたい、自己完結した部品である（ボタン・入力欄・カード・モーダル・一覧の行など。大きさは問わない）
+2. 次のどちらかに当てはまる
+   - 複数の画面や箇所で使い回す
+   - 使う場所が1つでも、データの件数だけ並び、大量になりうる（一覧の行・表のセル・ツリーの項目など）
+
+データの件数だけ並ぶ部品を Property Class で組むと、同じクラスの並びが件数分だけ出力され、HTML や DOM が膨らみます。コンポーネント化で減るのはソースの重複だけで、出力される HTML の量は減りません。子要素も、ベーススタイルは Element（`b--fileRow_name` など）にまとめます。LP のカード3〜6枚のように、数が決まっていて少ないものは「データの件数だけ並ぶ部品」に含めません。
 
 例: 
 ```css
@@ -204,7 +207,7 @@ CSSが空になる場合は、CSSファイル側に`.c--myCard {}`を書かず�
   .c--myCard[data-is-active]::before { border-color: var(--brand); }
 }
 
-/* b-- 基礎部品のベーススタイル → lism-block に追加 */
+/* b-- 部品のベーススタイル → lism-block に追加 */
 @layer lism-block { .b--badge { padding: 0.25em 0.625em; } }
 
 /* ベーススタイルの拡張 → lism-base に追加 */

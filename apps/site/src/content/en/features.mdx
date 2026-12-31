@@ -21,7 +21,7 @@ CSS specificity is managed through CSS Layers, organized in the following hierar
 lism-base → lism-block → lism-trait → lism-primitive → lism-custom → lism-utility
 ```
 
-`lism-base` includes a `reset` sub-layer. `lism-block` holds the base styles for common site-wide parts prefixed with `b--` — placed low in the order so explicitly added classes (`is--` / `has--` / `l--`, etc.) take precedence. `lism-trait` is the layer for Trait Classes — `is--` (role declaration) and `has--` (feature attachment) — and `lism-primitive` is further divided into `layout` and `atomic` sub-layers. `lism-custom` is the layer for your own custom classes and overrides.
+`lism-base` includes a `reset` sub-layer. `lism-block` holds the base styles of parts managed in CSS and prefixed with `b--` — placed low in the order so explicitly added classes (`is--` / `has--` / `l--`, etc.) take precedence. `lism-trait` is the layer for Trait Classes — `is--` (role declaration) and `has--` (feature attachment) — and `lism-primitive` is further divided into `layout` and `atomic` sub-layers. `lism-custom` is the layer for your own custom classes and overrides.
 
 
 :::check

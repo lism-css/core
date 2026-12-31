@@ -21,7 +21,7 @@ CSS Layers による詳細度管理も行われており、以下の階層構造
 lism-base → lism-block → lism-trait → lism-primitive → lism-custom → lism-utility
 ```
 
-`lism-base` の内部には `reset` サブレイヤーが含まれています。`lism-block` はサイト共通の基礎部品（`b--`）のベーススタイル用レイヤーで、明示的に付与したクラス（`is--` / `has--` / `l--` など）が勝つように弱い位置へ配置されています。`lism-trait` は `is--`（役割宣言）/ `has--`（機能付与）の Trait Class 用のレイヤーで、`lism-primitive` の内部は `layout`・`atomic` のサブレイヤーに分かれています。`lism-custom` はユーザーが定義する独自クラスや上書き用のレイヤーです。
+`lism-base` の内部には `reset` サブレイヤーが含まれています。`lism-block` はCSS側で管理する部品（`b--`）のベーススタイル用レイヤーで、明示的に付与したクラス（`is--` / `has--` / `l--` など）が勝つように弱い位置へ配置されています。`lism-trait` は `is--`（役割宣言）/ `has--`（機能付与）の Trait Class 用のレイヤーで、`lism-primitive` の内部は `layout`・`atomic` のサブレイヤーに分かれています。`lism-custom` はユーザーが定義する独自クラスや上書き用のレイヤーです。
 
 
 :::check
