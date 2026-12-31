@@ -98,7 +98,7 @@ There are also `has--{name}` classes that add a capability, such as `has--transi
 
 ## Your own classes (b-- / c--)
 
-Classes you define in a project fall into two kinds: `b--{name}` (Block Class) and `c--{name}` (Custom Class). Use `b--` for parts you reuse, such as buttons, and for parts that appear in large numbers depending on the amount of data, such as list rows, and write their base styles in `@layer lism-block`. Everything else — elements and components — uses `c--`.
+Classes you define in a project fall into two kinds: `b--{name}` (Block Class) and `c--{name}` (Custom Class). Use `b--` for parts you reuse in multiple places, such as buttons, and for parts that appear in large numbers depending on the amount of data, such as list rows, and write their base styles in `@layer lism-block`. Everything else — elements and components — uses `c--`.
 
 For `c--`, move any declaration you can express with a property class into the markup, and leave only CSS-only declarations — pseudo-elements, state changes, descendant selectors, and the like — in `@layer lism-custom`. Simple hover changes such as a background color can be written with `-hov:*` classes.
 
