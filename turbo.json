@@ -39,15 +39,6 @@
       "dependsOn": ["^build"],
       "outputs": ["dist/**", "types/**"]
     },
-    "build:css": {
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "!src/scss/_prop-config.gen.scss",
-        "!src/scss/_prop-config-full.gen.scss",
-        "!src/scss/base/tokens/_tokens.gen.scss"
-      ],
-      "outputs": ["dist/css/**", "src/scss/_prop-config.gen.scss", "src/scss/_prop-config-full.gen.scss", "src/scss/base/tokens/_tokens.gen.scss"]
-    },
     "test": {
       "dependsOn": ["^build"],
       "outputs": []

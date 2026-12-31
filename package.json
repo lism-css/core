@@ -22,7 +22,6 @@
     "clean": "turbo run clean",
     "build": "turbo run build",
     "build:core": "turbo run build --filter=./packages/lism-css",
-    "build:core:css": "turbo run build:css --filter=./packages/lism-css",
     "build:plugin": "turbo run build --filter=./packages/plugin",
     "build:ui": "turbo run build --filter=./packages/lism-ui",
     "build:mcp": "turbo run build --filter=./packages/mcp",

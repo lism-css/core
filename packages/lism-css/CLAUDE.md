@@ -20,7 +20,7 @@
 pnpm dev         # 開発サーバー
 pnpm build       # フルビルド（React + CSS）
 pnpm build:js    # React のみ（Vite + tsc）
-pnpm build:css:only # CSS のみ（build:css は React も含めてビルドする）
+pnpm build:css   # CSS のみ（dist/ に JS のビルド結果が必要）
 pnpm lint:style  # SCSS/CSS リント
 ```
 
