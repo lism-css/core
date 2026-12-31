@@ -40,8 +40,8 @@ import { Group, Wrapper, Cluster, Link } from 'lism-css/astro';
 ```jsx
 import { Group, Wrapper, Stack, Cluster, Heading, Text } from 'lism-css/astro';
 
-<Group as="section" className="c--frontHero" bgc="base-2" py={['60', null, '70']} hasGutter isContainer>
-  <Wrapper contentSize="l">
+<Group as="section" className="c--frontHero" bgc="base-2" hasGutter isContainer>
+  <Wrapper contentSize="l" py={['60', null, '70']}>
     <Stack g="30" ai="center" ta="center">
       <Heading level="1" fz={['3xl', null, '5xl']}>キャッチコピー</Heading>
       <Text fz={['m', null, 'l']} c="text-2">サブコピー</Text>
@@ -51,6 +51,7 @@ import { Group, Wrapper, Stack, Cluster, Heading, Text } from 'lism-css/astro';
 </Group>
 ```
 
+- レスポンシブな`py`は、`isContainer`を付けた`Group`ではなく内側の`Wrapper`に付ける（コンテナ自身の指定は切り替わらない）。
 - 背景に画像やレイヤーを敷く場合は`Layer`を検討する（[`../trait-class/is--layer.md`](../trait-class/is--layer.md)）。
 
 ## フッター

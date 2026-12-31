@@ -64,7 +64,7 @@
 - **判定**: `tokens.md`にある値で書けている→✅。guideで明確に置換できるtypo→🔧。px丸め・任意色推測・デザイン値置換→⏸。1px罫線・transform微調整・@media閾値などの例外→⬜。
 - **直し方**: 明確なtypoは正しいtokenへ置き換える。置換先のtokenは`tokens.md`だけでなく、プロジェクトにインストール済みの実CSS（`main.css`や生成済みCSS）でも実在を確認してから採用する（typoとプロジェクト側上書きの見落としを同時に防げる）。固定値は近い候補と差分を出し、ユーザー確認後にProps/Property Class/token CSS変数へ移す。
 - **参照先**: [`tokens.md`](../../lism-css-guide/tokens.md)、[`property-class.md`](../../lism-css-guide/property-class.md)、[`antipatterns.md#token-typo存在しない値`](../../lism-css-guide/antipatterns.md#token-typo存在しない値)、[`antipatterns.md#px--固定値の直書き`](../../lism-css-guide/antipatterns.md#px--固定値の直書き)、[`antipatterns.md#--keycolor-の誤用`](../../lism-css-guide/antipatterns.md#--keycolor-の誤用)。
-- **NG→OK**: typo（🔧）: `bgc="secondary" c="muted"` → `bgc="base-2" c="text-2"`。丸め（⏸）: `padding:24px; border-radius:8px` → `p="30"`/`bdrs="20"`候補を提示し、確認後に適用（`p="8"`も丸めなので⏸）。
+- **NG→OK**: typo（🔧）: `bgc="secondary" c="muted"` → `bgc="base-2" c="text-2"`。丸め（⏸）: `padding:28px; border-radius:8px` → `p="30"`/`bdrs="20"`候補を提示し、確認後に適用（`p="8"`も丸めなので⏸）。
 - **注意**: プロジェクト側で`--s-unit`やtokenを上書きしているとpx換算が変わる。`--keycolor`は局所的な色軸であり、ブランド色の代替として使わない。
 - **guideで確認すること**: `tokens.md`の離散値と例外。デザイン値取り込みフローはguide側に置く。
 

@@ -44,7 +44,7 @@ CSSコードを書く場合やコンポーネントのPropsに値を指定する
 | 影 (bxsh) | `10`, `20`, `30`, `40`, `50` | `--bxsh--{N}` | `--bxsh--20` |
 | サイズ (sz) | `xs`, `s`, `m`, `l`, `xl` | `--sz--{key}` | `--sz--l` |
 | アスペクト比 (ar) | `og` | `--ar--{key}` | `--ar--og` |
-| フロー余白 (flow) | `base`, `s` | `--flow--{key}` | `--flow--base` |
+| フロー余白 (flow) | `s`（`base`は変数だけで、`flow`の値には使えない） | `--flow--{key}` | `--flow--base` |
 | セマンティックカラー (color) | `base`, `base-2`, `text`, `text-2`, `divider`, `link`, `brand`, `accent`, `neutral` | `--{name}` | `--brand` |
 | パレットカラー (palette) | `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink`, `gray`, `white`, `black` | `--{name}` | `--red` |
 
@@ -328,7 +328,7 @@ OKLCH で定義されたカラーパレット。`--L`（明度）と `--C`（彩
 - どちらも最終的に `var(--{name})` に変換される
 - `bgc="black:50%"`（透過）や `c="text:blue:5%"`（混色）のような `:` 記法も使える。詳細は [components-core.md の CSS Props](./components-core.md#css-props)
 - `main.css` でクラス化されるのは厳選したセマンティックカラーと `keycolor` のみ（`-c:brand` / `-c:keycolor` など）。それ以外のカラートークン（`red` などのパレットカラー）は `style` 属性の CSS 変数として出力される
-- `full.css` + `isFullMode` では、`c` / `bgc` / `bdc` の全カラートークンがクラス化される（`-bgc:red` など）
+- `full.css` + `isFullMode`（コンポーネントの出力も`full.css`に合わせる`lism.config.js`の設定）では、`c` / `bgc` / `bdc` の全カラートークンがクラス化される（`-bgc:red` など）
 
 
 ## トークン値の命名規則

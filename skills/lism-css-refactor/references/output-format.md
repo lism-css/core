@@ -54,7 +54,7 @@
 
 | 項目 | 確認が必要な理由 | 候補 |
 | --- | --- | --- |
-| `padding: 24px` | spacing tokenに完全一致しないため、丸めるかどうか判断が必要 | A=`p="30"`へ丸め / B=`--s24`をcustom token化 / C=24px直書き例外 |
+| `padding: 28px` | spacing tokenに完全一致しないため、丸めるかどうか判断が必要 | A=`p="30"`（24px）へ丸め / B=`--s28`をcustom token化 / C=28px直書き例外 |
 | `cols={[1,2,3]}`化 | 固定3列をレスポンシブ化すると挙動が変わる | A=現状維持（`cols={3}`）/ B=可変化を採用 |
 
 px丸め・任意色推測・固定Gridの可変化・公開class/外部JS/E2E依存のrenameなどは、すべてこの表で確認します。判断条件は[`checklist.md`](./checklist.md)のPass5/7/8/10を参照してください。

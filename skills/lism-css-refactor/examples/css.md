@@ -29,7 +29,6 @@
 ### After
 
 ```css
-.c--tag {}
 .c--tag::before {
   content: '#';
   opacity: 0.6;
@@ -47,7 +46,7 @@
 | `font-size` / `padding` / `background` / `border-radius` / `text-transform` | Property Class | 単一要素向けの装飾束 |
 | `::before { content … }` | CSSに残す | 擬似要素はProperty Class/Propsで書けない |
 
-- `.c--tag {}`は空になるが**クラス名は残す**（コンポーネントとしての役割をソースから読めるようにする・[`antipatterns.md#property-class-で書けるのに-css-で書く`](../../lism-css-guide/antipatterns.md#property-class-で書けるのに-css-で書く)）。
+- `.c--tag`本体の宣言は無くなるので空のルールは消すが、**マークアップのクラス名は残す**（コンポーネントとしての役割をソースから読めるようにする・[`antipatterns.md#property-class-で書けるのに-css-で書く`](../../lism-css-guide/antipatterns.md#property-class-で書けるのに-css-で書く)）。
 - CSS変数の値（`var(--s10)`→`-p:10`など）は同一。見た目・挙動は変わらない。
 
 ---
@@ -69,9 +68,7 @@
 
 ### After
 
-```css
-.c--card {}
-```
+`.c--card`のCSSはすべて消す（空のルールは残さない）。
 
 ```jsx
 <Box className="c--card" p="20" bgc="base" bdrs="20" hov={{ bgc: 'base-2' }}>{children}</Box>
@@ -92,7 +89,7 @@
 
 ```css
 .c--lead { font-size: var(--fz--l); padding: var(--s20); }
-@container (min-width: 600px) {
+@container (min-width: 480px) {
   .c--lead { font-size: var(--fz--xl); padding: var(--s30); }
 }
 ```
@@ -107,6 +104,7 @@
 
 ### 壊さないための注意
 
+- 配列の2番目は`sm`（480px）。元の切替幅がブレイクポイントと一致しない場合（600pxなど）は、配列へ移すと切り替わる幅が変わるので⏸で確認する。
 - 配列を単一値に潰さない（`p={['20','30']}`→`-p:20`にしない・[`common-mistakes.md`](../references/common-mistakes.md)）。
 - レスポンシブProps（コンテナクエリ既定）には祖先`isContainer`が必要（Pass8）。Beforeが`@container`運用なら、その祖先コンテナを引き継ぐ。
 - `@media`運用で`isContainer`を持たない設計だった場合は、安易にコンテナクエリへ移さず⏸で確認する。

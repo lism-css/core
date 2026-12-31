@@ -13,7 +13,7 @@
 
 - 概要: [https://lism-css.com/docs/customize.md](https://lism-css.com/docs/customize.md)
 - CSSファイルの種類（`@layer` なし版 / `full.css`）: [https://lism-css.com/docs/css-files.md](https://lism-css.com/docs/css-files.md)
-- `lism.config.js`（props / tokens / traits・breakpoints・`isFullMode`・追加スタイル）: [https://lism-css.com/docs/customize/config.md](https://lism-css.com/docs/customize/config.md)
+- `lism.config.js`（props / tokens / traits・breakpoints・`isFullMode`（コンポーネントの出力を`full.css`に合わせる設定。`full.css`を読み込むだけでは変わらない）・追加スタイル）: [https://lism-css.com/docs/customize/config.md](https://lism-css.com/docs/customize/config.md)
 - SCSS（`$setting` / `$props`・BP上書き）: [https://lism-css.com/docs/customize/scss.md](https://lism-css.com/docs/customize/scss.md)
 - CSS Purge: [https://lism-css.com/docs/customize/purge.md](https://lism-css.com/docs/customize/purge.md)
 

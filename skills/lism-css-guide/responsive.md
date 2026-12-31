@@ -30,7 +30,7 @@ Smartphone ──┬── Tablet (Portrait) ──┬── Tablet (Landscape) 
 | `lg` | 1120px | lg 以上 |
 | `xl` | 0（無効） | （opt-in） |
 
-**レスポンシブ対応の Property Class は、標準で `sm` / `md` / `lg` のすべてに対応。** どの Prop がレスポンシブ対応かは property-class.md の BP 列を参照。レスポンシブ非対応の Prop でブレイクポイント指定を使う場合は customize.md 参照の SCSS カスタマイズが必要です。
+**レスポンシブ対応の Property Class は、標準で `sm` / `md` / `lg` のすべてに対応。** どの Prop がレスポンシブ対応かは [all-props.md](./property-class/all-props.md) の BP 列を参照。レスポンシブ非対応の Prop でブレイクポイント指定を使う場合は、`lism.config.js` か SCSS でのカスタマイズが必要です（[customize.md](./customize.md) 参照）。
 
 **`xs` / `xl` は opt-in**:
 - デフォルト値は `0`（無効）で、CSS は出力されません。`lism.config.js` の `breakpoints` でサイズを与えると有効化されます（customize.md 参照）。
@@ -100,7 +100,7 @@ Smartphone ──┬── Tablet (Portrait) ──┬── Tablet (Landscape) 
 }
 ```
 
-**例外パターン** — `alwaysVar` 対応の `c`, `bgc`, `p`, `m`, `bdrs` のみ。ベース変数（`--p` 等）が常に現在適用中の値を指すように上書きされる。CSS出力例と仕組みは [property-class.md の `alwaysVar` タイプ](./property-class.md#alwaysvar-タイプ)を参照。
+**例外パターン** — `alwaysVar` 対応の `p`, `m`, `bdrs` のみ（`full.css` では `c`, `bgc` も該当）。ベース変数（`--p` 等）が常に現在適用中の値を指すように上書きされる。CSS出力例と仕組みは [property-class.md の `alwaysVar` タイプ](./property-class.md#alwaysvar-タイプ)を参照。
 
 ## Lism コンポーネントでの指定
 

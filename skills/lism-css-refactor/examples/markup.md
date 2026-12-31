@@ -18,13 +18,13 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
 ```jsx
 <div
   className="c--features"
-  style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}
+  style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}
 >
   {items.map((item) => (
     <div
       key={item.id}
       className="c--features_card"
-      style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}
+      style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
     >
       <div className="c--features_media" style={{ overflow: 'hidden', aspectRatio: '16 / 9' }}>
         <img src={item.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -57,17 +57,17 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
 | Before | After | 由来 |
 | --- | --- | --- |
 | `display:grid; grid-template-columns:repeat(3,1fr)` | `<Columns cols={3}>` | Pass2 |
-| `display:flex; flex-direction:column; gap:15px` | `<Stack g="15">` | Pass2 |
+| `display:flex; flex-direction:column; gap:12px` | `<Stack g="15">` | Pass2 |
 | `overflow:hidden; aspect-ratio:16/9`の枠 | `<Frame ar="16/9">` | Pass2 |
 | img の`width:100%; height:100%; object-fit:cover` | 削除（`Frame`直下メディアの既定） | Pass9 |
 | `<h3>` / `<p>` | `<Heading level="3">` / `<Text>` | Pass2 |
-| `gap:20px` | `g="20"` | Pass5 |
+| `gap:16px` | `g="20"`（`--s20` = 16px） | Pass5 |
 | `c--features_card`等のElement（参照するCSSなし） | 削除（本体`c--features`だけ残す） | Pass7 |
 
 ### 壊さないための注意
 
 - **`cols={3}`は固定3列のまま**。元が固定3列なら見た目・挙動は同じ（✅）。`cols={[1,2,3]}`へのレスポンシブ化は挙動変更なので別提案として⏸（Pass8）。
-- `Frame`化で直下`img`以外の子があると、その子にもfit既定が当たる。直下にメディア以外を置く構造では注意（Pass9の壊さないための注意）。
+- `Frame`のfit既定が当たるのは、直下の`img`・`video`・`iframe`だけ。`<picture>`や`<a>`で包まれた画像には当たらないので、元の`width`/`height`/`object-fit`を消さない。
 - `level="3"`は文字列。`level={3}`にしない（[`antipatterns.md#prop-型ミス`](../../lism-css-guide/antipatterns.md#prop-型ミス)）。
 
 ---
@@ -85,7 +85,7 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
   <div className="c--hero_overlay" style={{ position: 'absolute', inset: 0, background: 'rgb(0 0 0 / 40%)' }} />
   <div
     className="c--hero_body"
-    style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', gap: '15px' }}
+    style={{ position: 'absolute', inset: 0, display: 'grid', placeContent: 'center', placeItems: 'center', gap: '12px' }}
   >
     <h2>{title}</h2>
     <p>{lead}</p>
@@ -112,7 +112,7 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
 
 - `position:relative; overflow:hidden; aspect-ratio` の枠 → `<Frame ar="16/9" pos="relative">`（`overflow:hidden`は`Frame`既定なので`ov`は足さない）。
 - `position:absolute; inset:0` の重ね要素 → `<Layer>`（`is--layer`が`position:absolute; inset:0`を担う）。
-- `place-items:center` の中央寄せ → `<Center>`。
+- `place-content:center; place-items:center` の中央寄せ → `<Center>`。`Center`は両方を付けるので、元が`place-items`だけなら配置が変わる（⏸）。
 - img の`width/height/object-fit` → 削除（`Frame`既定）。
 
 ### 壊さないための注意

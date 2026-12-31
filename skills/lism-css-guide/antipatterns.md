@@ -63,7 +63,7 @@ AI が Lism CSS のコードを生成する際に間違いやすい記法と、�
 | NG | OK | 理由 |
 | --- | --- | --- |
 | `font-size: 13px` を直書き | `font-size: var(--fz--xs)` または Props で `fz="xs"` | フォントサイズは調和数列スケール。固定値は避ける |
-| `letter-spacing: 0.02 / 0.12 / 0.14 / 0.18 / 0.2 / 0.24em` を散在 | `--lts--xs/-s/-l/-xl` を使う、または独自の `--lts--*` を `global.css` で追加 | デフォルトの `lts` トークンは `xs/s/l/xl` のみ。多種混在はデザイントークンとして不健全 |
+| `letter-spacing: 0.02 / 0.12 / 0.14 / 0.18 / 0.2 / 0.24em` を散在 | `--lts--xs/-s/-l/-xl` を使う、または独自の `--lts--*` を `global.css` で追加 | デフォルトの `lts` トークンは `base/xs/s/l/xl` のみ。多種混在はデザイントークンとして不健全 |
 
 ### 実測pxの包括例外化（例外の自作）
 
@@ -174,7 +174,7 @@ Lism Props では、props.ts で事前定義されたものが `-{prop}:{value}`
 | `@layer lism-custom { .b--btn { ... } }` | `@layer lism-block { .b--btn { ... } }` |
 
 ただし、`c--*`のクラスでは、`padding`/`gap`/`font-size`/`color`などProps/Property Classへ移せる宣言を、Layerへ入れる前にマークアップ側へ移す（`b--`のベーススタイルは対象外で、`@layer lism-block`で CSS 側で管理してよい）。  
-また、詳細度の関係で`@layer`の外で書く必要がある場合は外に出してよい。
+`@layer`の外に書いてよいのは、Property Classを拡張するときだけ（[css-rules.md の「レイヤー外に書く場合」](./css-rules.md#カスタムcss-を追加する場合)）。
 
 ---
 
@@ -244,7 +244,7 @@ Lism CSSのreset/base styleで既に初期化されている値を、念のた�
 | NG | OK | 理由 |
 | --- | --- | --- |
 | `<Columns cols="1,2,3">` | `<Columns cols={[1, 2, 3]}>` | レスポンシブは配列 |
-| `<Box p="20 30 40">` | `<Box p={[20, 30, 40]}>` | 同上 |
+| ブレイクポイントごとに変えるつもりで `<Box p="20 30 40">` | `<Box p={[20, 30, 40]}>` | スペース区切りは「上・左右・下」の一括指定になる。一括指定が目的ならそのままでよい |
 
 ### BP 非対応 Prop への配列指定
 

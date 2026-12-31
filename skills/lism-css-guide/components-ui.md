@@ -117,10 +117,10 @@ import { Button } from '@lism-css/ui/astro/Button';
 | Prop | 型 | デフォルト | 説明 |
 | --- | --- | --- | --- |
 | `variant` | `string` | — | バリエーション（`'outline'` 等）。`b--badge--{variant}` クラスが出力 |
-| `keycolor` | `string` | — | キーカラー |
+| `keycolor` | `string` | — | キーカラー。単独では色が変わらないので、`util='cbox'`と一緒に使う |
 
 ```jsx
-<Badge keycolor='green'>New</Badge>
+<Badge util='cbox' keycolor='green'>New</Badge>
 ```
 
 
@@ -133,7 +133,7 @@ import { Button } from '@lism-css/ui/astro/Button';
 | Prop | 型 | デフォルト | 説明 |
 | --- | --- | --- | --- |
 | `variant` | `string` | — | バリエーション（`'fill'`, `'outline'` 等）。`b--button--{variant}` クラスが出力 |
-| `keycolor` | `string` | — | キーカラー |
+| `keycolor` | `string` | — | キーカラー。単独では色が変わらないので、`util='cbox'`と一緒に使う |
 | `href` | `string` | — | リンク先URL |
 
 ```jsx
@@ -152,7 +152,7 @@ import { Button } from '@lism-css/ui/astro/Button';
 | `type` | `'alert' \| 'point' \| 'tip' \| 'warning' \| 'check' \| 'help' \| 'info' \| 'note'` | `'note'` | コールアウトタイプ |
 | `keycolor` | `string` | — | キーカラー |
 | `icon` | `Icon`の`icon`と同じ | — | カスタムアイコン。コンポーネント・SVG文字列・`{as, ...exProps}` |
-| `title` | `string` | — | タイトルテキスト |
+| `title` | `string` | — | タイトルテキスト。アイコンは`title`を指定したときだけ表示される |
 | `flow` | `string` | `'s'` | コンテンツ部分のフロー余白 |
 
 ```jsx
@@ -223,7 +223,7 @@ HTML の `details/summary` 要素をラップしたコンポーネント。Accor
 | Prop | 対象 | 型 | デフォルト | 説明 |
 | --- | --- | --- | --- | --- |
 | `hovBgc` | Root | `string` | — | ホバー時の背景カラー。`--hov-bgc` 変数として出力 |
-| `hovC` | Root | `string` | — | ホバー時のテキストカラー。`--hov-c` 変数として出力 |
+| `hovC` | Root | `string` | — | ホバー時のテキストカラー。`--hov-c` 変数として出力。効かせるには Link に`hov='-bgc -c'`を指定する |
 | `itemP` | Root | `string` | — | 各アイテムのパディング。`--item-p` 変数として出力 |
 | `href` | Link | `string` | — | リンク先URL（Link は常に `a` 要素として出力） |
 | `hov` | Link | `string` | `-bgc` | ホバー時のスタイル。デフォルトで背景色が変化 |

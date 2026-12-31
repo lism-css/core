@@ -134,7 +134,7 @@ Property Class の値名は基本的に CSS の実値と同じですが、以下
 
 ### `alwaysVar` タイプ
 
-`lh`, `c`, `bgc`, `p`, `m`, `bdrs` の 6 つ（`lh` のみ BP 非対応）。
+`lh`, `c`, `bgc`, `p`, `m`, `bdrs` の 6 つ。このうち `lh`・`c`・`bgc` は BP 非対応（`full.css` + `isFullMode` では `c`・`bgc` も対応）。
 
 例えば`-p`の場合、プリセット値クラス（`-p:20`）でも常に CSS 変数（`--p`）経由で値が適用されます。  
 さらに BP クラスでも `padding:var(--p);--p:var(--p_sm) !important;` の形で出力されるため、`--p` は常に現在適用中の値を指します。

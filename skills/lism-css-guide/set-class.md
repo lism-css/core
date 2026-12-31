@@ -102,7 +102,7 @@ Lism CSSでは、クラスを持つリスト（`ul` / `ol`）ではスタイル�
 使用例:
 
 ```html
-<div class="-hov:test">...</div>
+<div class="set--hov -hov:test">...</div>
 ```
 ```css
 .-hov\:test {
@@ -169,7 +169,7 @@ Lism CSSでは、クラスを持つリスト（`ul` / `ol`）ではスタイル�
     <div class="l--box has--gutter -ps -py:30 -py_sm" style="--ps:var(--bleed);--py_sm:0">
       <p>...</p>
     </div>
-    <div class="l--frame -bdrs:inner -ar:3/2">
+    <div class="l--frame -ar:3/2">
       <img src="..." alt="" />
     </div>
   </div>
@@ -181,7 +181,7 @@ Lism CSSでは、クラスを持つリスト（`ul` / `ol`）ではスタイル�
     <Box hasGutter ps="var(--bleed)" py={["30", "0"]}>
       <p>...</p>
     </Box>
-    <Frame bdrs="inner" ar="3/2">
+    <Frame ar="3/2">
       <img src="..." alt="" />
     </Frame>
   </Columns>
