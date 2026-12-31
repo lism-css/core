@@ -62,7 +62,7 @@ nr publish:cli  # build → lism-cli publish → create-lism publish
 
 1. `templates/`にプロジェクトを作り、`package.json`に`"private": true`を付ける（npmへの誤公開防止）。LPのvariantなら`templates/lp/astro/src/pages/{variant}/index.astro`を作る。
 2. `templates/manifest.ts`の`TEMPLATES`に登録する。
-3. サムネイルを撮影してコミットする（[撮影手順](./template-screenshots.md#運用フロー)）。無いとサイトのビルドが失敗する。
+3. サムネイルを撮影してコミットする（[撮影手順](./template-screenshots.md#運用フロー)）。無いとサイトのビルドが失敗する。LPのvariantは、撮影後にプレビューの一覧ページへの登録も要る（手順は同じリンク先）。
 
 `TEMPLATES`はCLI本体に焼き込まれるので、利用者が`create`で選べるようになるのは次にCLIを公開してから。
 

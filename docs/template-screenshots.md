@@ -15,14 +15,17 @@
 | --- | --- |
 | `pnpm screenshot:templates` | まだ画像が無いページだけ撮影する（公開用のみ） |
 | `pnpm screenshot:templates:compare` | 比較用の画像と見比べる。比較用が無ければ作る |
-| `pnpm screenshot:templates:update` | 直前の`compare`で差分が出た画像だけ、比較用と公開用を撮り直す |
+| `pnpm screenshot:templates:update` | `screenshots/_diff/`に差分が残っている画像だけ、比較用と公開用を撮り直す |
 | `pnpm screenshot:templates:force` | 全テンプレートを撮り直し、比較用と公開用の両方を上書きする |
 
 どれもテンプレートをビルドしてから撮る。オプションは次の形で渡す。
 
 ```bash
 pnpm --filter lism-site screenshot:templates -- --compare --target=lp-astro
+pnpm --filter lism-site screenshot:templates -- --update --target=lp-astro
 ```
+
+**注意:** `compare`を`--target`で絞ったら、`update`にも同じ`--target`を付ける。`compare`が消すのは対象にしたテンプレートの古い差分だけなので、付けずに`update`すると、以前の差分が残っているほかのテンプレートの画像まで上書きする。
 
 - `--target=`: 対象を絞る。`package.json`の`name`（`lp-astro`）か、`templates/`からのパス（`lp/astro`）で指定する。`lism-cli create`で選ぶ名前（`lp-astro-corporate`など）は使えない。
 - `--port=`: 設定ファイルのポートを別のプロセスが使っているときに変える。
@@ -47,6 +50,12 @@ pnpm --filter lism-site screenshot:templates -- --compare --target=lp-astro
 
 LPの一覧ページ（`top`・`en/top`）には各variantのサムネイルが並ぶ。variantの画像を撮り直したときは、もう一度`compare`→`update`を実行して一覧ページも撮り直す。
 
+LPのvariantを追加したときは、一覧ページへの登録も要る。次の順で行う。
+
+1. `shots`に個別ページを足し、`pnpm screenshot:templates`で撮る。
+2. 一覧ページの`variants`に登録する。日本語版は`templates/lp/astro/src/pages/index.astro`、英語版は`templates/lp/astro/src/pages/en/index.astro`。日本語版は画像を直接importするので、撮影より先に登録するとビルドが失敗する。
+3. `compare`→`update`で一覧ページを撮り直し、コミットする。
+
 
 ## 英語版
 
@@ -58,6 +67,8 @@ LPの一覧ページ（`top`・`en/top`）には各variantのサムネイルが�
 
 ## 困ったとき
 
-- 撮影後にサーバーが残っていたら、そのテンプレートのディレクトリで`pnpm exec astro preview stop`を実行する。
+- 撮影後にサーバーが残っていたら、テンプレートの種類に合わせて止める。
+  - Astro: そのテンプレートのディレクトリで`pnpm exec astro preview stop`を実行する。
+  - Next.js・Vite: `lsof -nP -iTCP:{port} -sTCP:LISTEN`で、設定ファイルのポートを使っているプロセスを調べる。撮影で残ったものだと確かめてから、そのPIDだけを止める。
 - 入場アニメーションの途中が写るときは、設定の`reducedMotion`を使う。テンプレート側に`prefers-reduced-motion`用のスタイルが要る。
 - Next.jsのテンプレートは`portViaEnv`を`true`にしないと起動に失敗する。
