@@ -1,84 +1,44 @@
 # CLAUDE.md
 
-このファイルは Claude Code および サブエージェント向けのガイドです。
-
-
-## パッケージ概要
-
-`lism-css` の上に構築されたインタラクティブな UI コンポーネントライブラリ。React と Astro の両方のコンポーネントを提供。
-
-| 項目 | 内容 |
-|------|------|
-| npm パッケージ名 | `@lism-css/ui` |
-| ソース | `src/` |
-| 出力 | `dist/`（編集禁止） |
-| ビルド | Vite（React） + build-css.js（CSS） |
-| 依存 | `lism-css`（`workspace:^`。公開時に`^{core のバージョン}`になる） |
-| peerDependencies | `react ^18 \|\| ^19` |
+`@lism-css/ui`は、`lism-css`の上に作ったUIコンポーネント（Accordion・Modal・Tabsなど）のパッケージ。ReactとAstroの両方に提供する。使い方は[README.ja.md](./README.ja.md)と公式ドキュメント（`apps/site/src/content/ja/ui/`）にある。
 
 
 ## 開発コマンド
 
 ```bash
 pnpm dev           # 開発サーバー
-pnpm build         # フルビルド（registry-index + React + CSS）
+pnpm build         # フルビルド（registry-index + React + exports + CSS）
 pnpm build:css     # CSS のみ
 pnpm gen:registry  # registry-index.json を再生成
 ```
 
 
-## 主要ディレクトリ / ファイル
+## 見る場所
 
-| パス | 説明 |
-|------|------|
-| `src/components/` | コンポーネント本体 |
-| `src/components/react.ts` | React エクスポート一覧 |
-| `src/components/astro.ts` | Astro エクスポート一覧 |
-| `src/helper/` | ユーティリティ関数 |
-| `src/style.scss` | スタイルエントリポイント |
-| `scripts/generate-registry-index.ts` | `lism-cli` が参照するカタログ JSON を生成するスクリプト |
-| `registry-index.json` | `lism-cli ui list` / `--all` が raw GitHub から fetch するカタログ（build 時に自動再生成・commit 済み） |
-| `scripts/generate-exports.ts` | `package.json` の `exports` を `src/components/` から自動生成するスクリプト（barrel に加え `@lism-css/ui/{react,astro}/{Component}` の deep path も提供。**vite build 後**に走り、dist の出力ファイル名を見てシンプル系/コンパウンド系の参照先を切り替える。build 時に自動再生成・commit 済み） |
+| 場所 | 内容 |
+| --- | --- |
+| `src/components/{名前}/` | コンポーネント本体。`react/`と`astro/`に分かれ、共通の処理とスタイル（`_style.css`）は直下に置く。動きのある部品の構成は`Accordion/`が見本になる |
+| `src/components/react.ts`・`astro.ts` | 一括importで公開するコンポーネントの一覧 |
+| `src/style.scss` | 全部品のCSSをまとめた`style.css`の元 |
+| `src/helper/` | 共通の関数と既定アイコン |
+| `scripts/generate-exports.ts` | `package.json`の`exports`の生成 |
+| `scripts/generate-registry-index.ts` | `lism-cli ui`が読む部品一覧（`registry-index.json`）の生成 |
 
 
-## コンポーネント構造
+## 注意
 
-各コンポーネントは `react/` と `astro/` のサブディレクトリに分かれている：
+- `dist/`・`registry-index.json`・`package.json`の`exports`は生成物なので手で編集しない。`registry-index.json`と`package.json`は、`pnpm build`で更新されたらコミットする。
+- ReactとAstroの両方に同じコンポーネントがある。片方を変えたらもう片方も合わせる。
+- `index`は必ず`.ts`で作る。`react/index.ts`と`astro/index.ts`の両方がそろった部品だけが`exports`に載り、`.js`だと漏れる。
+- docsやサンプルコードでは、`@lism-css/ui/react/Accordion`のようなコンポーネント単位のimportを使う。`@lism-css/ui/react`・`@lism-css/ui/astro`からの一括importは、互換のために残しているだけ（[deprecations.md](../../docs/deprecations.md)）。
+- `_style.css`の先頭には`@layer lism-base, lism-block;`を置く。理由は[decisions.md](../../docs/decisions.md#ui-css-layer-order)。
 
-```
-components/ComponentName/
-├── react/            # React コンポーネント（.tsx）
-│   ├── ComponentName.tsx
-│   └── index.ts
-├── astro/            # Astro コンポーネント（.astro）
-│   ├── ComponentName.astro
-│   └── index.ts
-├── _style.css        # コンポーネント固有のスタイル
-├── getProps.ts       # Props 処理ロジック（任意）
-├── set*.ts           # クライアント側の動作本体（任意）
-└── script.ts         # Astro 用のクライアント JS（任意）
-```
+### コンポーネントを足すとき
 
-`index` は必ず `.ts` で作る。`scripts/generate-exports.ts` が `index.ts` を見て公開パスを作るため、`.js` だと `exports` から漏れる。
+次の3つは自動で更新されないので、手で足す。
 
-### エクスポート/インポート
+- `src/components/react.ts`と`src/components/astro.ts`
+- `src/style.scss`（`_style.css`がある場合）
+- `vite.config.js`の`entries`（ブラウザーで動く`script.ts`がある場合）
 
-各コンポーネントは **コンポーネント単位の deep path** からの import を推奨している（未使用コンポーネントの混入を確実に避けるため）。
-
-```js
-// React
-import { Accordion } from '@lism-css/ui/react/Accordion';
-import { Modal } from '@lism-css/ui/react/Modal';
-
-// Astro
-import { Accordion } from '@lism-css/ui/astro/Accordion';
-import { Modal } from '@lism-css/ui/astro/Modal';
-```
-
-`@lism-css/ui/react` / `@lism-css/ui/astro` からの一括 import (barrel) も互換のため残しているが、ドキュメント・サンプルコードでは原則 deep path 形式を使うこと（`installation.mdx` のみ barrel についての注釈あり）。
-
-
-## 注意事項
-
-- `dist/` ディレクトリは編集禁止（ビルド生成物）
-- lint 設定はモノレポルートに配置
+パッケージに置くかどうかの線引きは[decisions.md](../../docs/decisions.md#ui-package-scope)にある。
