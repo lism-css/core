@@ -18,13 +18,13 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
 ```jsx
 <div
   className="c--features"
-  style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}
+  style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--s20)' }}
 >
   {items.map((item) => (
     <div
       key={item.id}
       className="c--features_card"
-      style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
+      style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s15)' }}
     >
       <div className="c--features_media" style={{ overflow: 'hidden', aspectRatio: '16 / 9' }}>
         <img src={item.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -57,11 +57,11 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
 | Before | After | 由来 |
 | --- | --- | --- |
 | `display:grid; grid-template-columns:repeat(3,1fr)` | `<Columns cols={3}>` | Pass2 |
-| `display:flex; flex-direction:column; gap:12px` | `<Stack g="15">` | Pass2 |
+| `display:flex; flex-direction:column; gap:var(--s15)` | `<Stack g="15">` | Pass2 |
 | `overflow:hidden; aspect-ratio:16/9`の枠 | `<Frame ar="16/9">` | Pass2 |
 | img の`width:100%; height:100%; object-fit:cover` | 削除（`Frame`直下メディアの既定） | Pass9 |
 | `<h3>` / `<p>` | `<Heading level="3">` / `<Text>` | Pass2 |
-| `gap:16px` | `g="20"`（`--s20` = 16px） | Pass5 |
+| `gap:var(--s20)` | `g="20"` | Pass5 |
 | `c--features_card`等のElement（参照するCSSなし） | 削除（本体`c--features`だけ残す） | Pass7 |
 
 ### 壊さないための注意
@@ -85,7 +85,7 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
   <div className="c--hero_overlay" style={{ position: 'absolute', inset: 0, background: 'rgb(0 0 0 / 40%)' }} />
   <div
     className="c--hero_body"
-    style={{ position: 'absolute', inset: 0, display: 'grid', placeContent: 'center', placeItems: 'center', gap: '12px' }}
+    style={{ position: 'absolute', inset: 0, display: 'grid', placeContent: 'center', placeItems: 'center', gap: 'var(--s15)' }}
   >
     <h2>{title}</h2>
     <p>{lead}</p>
@@ -130,7 +130,7 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
 ### Before
 
 ```css
-.c--layout { display: grid; grid-template-columns: 1fr 16rem; gap: 40px; }
+.c--layout { display: grid; grid-template-columns: 1fr 16rem; gap: var(--s40); }
 @media (max-width: 768px) {
   .c--layout { grid-template-columns: 1fr; }
 }
@@ -154,8 +154,8 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
 
 ### なぜ⏸か
 
-- Beforeは**ビューポート768px**で縦並びへ切り替わる（media query）。`WithSide`は**メインがmainWを維持できなくなった時**（コンテンツ幅基準）に切り替わる。**切替トリガが別物**なので、見た目が近くても挙動は変わる。
-- 採用するなら、`mainW`をデザインの折返し幅に合わせて指定し、ビジュアルQAで確認する。コンテナクエリ基準でよいかをユーザーに確認してから適用する。
+- Beforeは**ビューポート768px**で縦並びへ切り替わる（media query）。`WithSide`は**メインがmainWを維持できなくなった時**（コンテンツ幅基準）に切り替わる。**切り替わる条件が違う**ので、見た目が近くても挙動は変わる。
+- 採用するなら、`mainW`をデザインの折返し幅に合わせて指定し、ビジュアルQAで確認する。画面幅768pxでの切り替えから、使える幅に応じた折り返しに変えてよいかをユーザーに確認してから適用する。
 - サイド側の子に`is--side`（コンポーネントなら`isSide`）が必要（[`primitives/l--withSide.md`](../../lism-css-guide/primitives/l--withSide.md)）。
 
 > ブレイクポイントでの明示切替を維持したい場合は`<Grid>`の`gtc`配列指定を使う（[`primitives/l--withSide.md`](../../lism-css-guide/primitives/l--withSide.md)の「`l--grid`との使い分け」）。

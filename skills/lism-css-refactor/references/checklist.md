@@ -18,7 +18,6 @@
 - **参照先**: なし（[`output-format.md`](./output-format.md)の洗い出し表を使う）。
 - **NG→OK**: NG=`.c--card{ padding }`だけ拾い、`p={[20,30]}`や`is--active`を漏らす。OK=class/Props/CSS/値/重複/レスポンシブ指定を別行で列挙する。
 - **注意**: ここで漏らすと後続Passでは見つけられない。特にstyle属性・配列Props・CSS変数・JSのclass切替を落としやすい。
-- **guideで確認すること**: なし。
 
 ---
 
@@ -29,8 +28,7 @@
 - **直し方**: 手組み構造をPrimitive/Traitへ置き換え、余白・色はLism Props/Property Classへ寄せる。複雑なGrid配置を無理にColumnsへ潰さない。
 - **参照先**: [`primitive-class.md`](../../lism-css-guide/primitive-class.md)、[`trait-class.md`](../../lism-css-guide/trait-class.md)、[`components-core.md`](../../lism-css-guide/components-core.md)、[`antipatterns-layout.md#レイアウト選択ミス`](../../lism-css-guide/antipatterns-layout.md#レイアウト選択ミス)、[`antipatterns-layout.md#frame-未使用のメディア枠手組み`](../../lism-css-guide/antipatterns-layout.md#frame-未使用のメディア枠手組み)、[`antipatterns-layout.md#サイト最外殻を-wrapper-に使う`](../../lism-css-guide/antipatterns-layout.md#サイト最外殻を-wrapper-に使う)。実例は[`../examples/markup.md`](../examples/markup.md)。
 - **NG→OK**: NG=`<div className="c--cards -d:grid -g:20" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>` → OK=`<Columns className="c--cards" cols={3} g="20">`。NG=`<div className="c--media -ov:hidden -ar:16/9"><img /></div>` → OK=`<Frame className="c--media" ar="16/9"><img /></Frame>`。
-- **注意**: Grid→Columnsで複雑なトラック/エリア指定を失わない。Wrapper追加で直下子要素の幅が変わらないか見る。Frame化で直下メディア以外の子に既定スタイルが当たらないか見る。
-- **guideで確認すること**: 「メディア枠→Frame／幅制御→Wrapper・Container／全体リンク→BoxLink／等幅列→Columns」の方針。
+- **注意**: Grid→Columnsで複雑なトラック/エリア指定を失わない。Wrapper追加で直下子要素の幅が変わらないか見る。Frameの既定スタイルが当たるのは直下の`img`/`video`/`iframe`だけなので、`<picture>`や`<a>`で包まれた画像の`width`/`height`/`object-fit`は消さない。
 
 ---
 
@@ -41,8 +39,7 @@
 - **直し方**: CSSへ逃がさず、React/Astroコンポーネントとして抽出する。`<Lism>`/`<Inline>`/`<Box>`/`<Stack>`等をベースにし、`className="c--*"`の本体クラスは何のパーツかを示す名前として残す（参照の無いElementは付けない）。
 - **参照先**: [`components-core.md`](../../lism-css-guide/components-core.md)、[`components-ui.md`](../../lism-css-guide/components-ui.md)、[`css-rules.md#custom-classc--`](../../lism-css-guide/css-rules.md#custom-classc--)、[`property-class.md`](../../lism-css-guide/property-class.md)。実例は[`../examples/component-extraction.md`](../examples/component-extraction.md)。
 - **NG→OK**: NG=`<span className="c--tag -fz:xs -px:10 -py:5 -bgc:base-2 -bdrs:10">`が3回以上 → OK=`function Tag({ children }) { return <Inline className="c--tag" fz="xs" px="10" py="5" bgc="base-2" bdrs="10">{children}</Inline> }`。
-- **注意**: `className`/`style`/`data-*`/ARIA/event handlerを渡し忘れない。レスポンシブPropsを単一値に潰さない。抽出でHTML要素が変わる場合は確認する。
-- **guideで確認すること**: 「同Property Class束3箇所以上→コンポーネント抽出」の方針。
+- **注意**: 抽出でHTML要素が変わる場合は確認する。
 
 ---
 
@@ -52,9 +49,8 @@
 - **判定**: `b--`の2条件（`css-rules.md`）を満たす部品（データの件数だけ並ぶ一覧の行など）→🔧（Property Class化せず、Pass7で`b--`へ）。それ以外でProperty Class/Propsで書ける→🔧。擬似クラス・擬似要素・状態切替・子孫セレクタ付き→✅（CSSに残す）。同じ束が3箇所以上→🔧（Pass3とも連携）。
 - **直し方**: `-{prop}:{value}`または`<Lism prop="value">`へ移す。`.c--*`のCSSが空になっても、**本体クラス名はマークアップに残す**。Element（`c--block_element`）はCSSで参照しなくなったら外す（Pass7）。
 - **参照先**: [`property-class.md`](../../lism-css-guide/property-class.md)、[`tokens.md`](../../lism-css-guide/tokens.md)、[`antipatterns.md#property-class-で書けるのに-css-で書く`](../../lism-css-guide/antipatterns.md#property-class-で書けるのに-css-で書く)。実例は[`../examples/css.md`](../examples/css.md)。
-- **NG→OK**: NG=`.c--tag{ font-size:var(--fz--xs); padding:var(--s10); background:var(--base-2); border-radius:var(--bdrs--10) }`＋`<span class="c--tag">` → OK=`.c--tag{}`（空・名前は残す）＋`<span class="c--tag -fz:xs -p:10 -bgc:base-2 -bdrs:10">`。
-- **注意**: @container/@media内の同プロパティを移し忘れない。レスポンシブ値を単一値に潰さない。CSSを空にした勢いで本体クラス名を消さない。`!important`や詳細度依存で見た目が変わらないか見る。
-- **guideで確認すること**: `property-class.md`の省略名一覧、`tokens.md`の値リスト。
+- **NG→OK**: NG=`.c--tag{ font-size:var(--fz--xs); padding:var(--s10); background:var(--base-2); border-radius:var(--bdrs--10) }`＋`<span class="c--tag">` → OK=`<span class="c--tag -fz:xs -p:10 -bgc:base-2 -bdrs:10">`（空になった`.c--tag`のルールは消し、クラス名は残す）。
+- **注意**: @container/@media内の同プロパティを移し忘れない。`!important`や詳細度依存で見た目が変わらないか見る。
 
 ---
 
@@ -66,19 +62,17 @@
 - **参照先**: [`tokens.md`](../../lism-css-guide/tokens.md)、[`property-class.md`](../../lism-css-guide/property-class.md)、[`antipatterns.md#token-typo存在しない値`](../../lism-css-guide/antipatterns.md#token-typo存在しない値)、[`antipatterns.md#px--固定値の直書き`](../../lism-css-guide/antipatterns.md#px--固定値の直書き)、[`antipatterns.md#--keycolor-の誤用`](../../lism-css-guide/antipatterns.md#--keycolor-の誤用)。
 - **NG→OK**: typo（🔧）: `bgc="secondary" c="muted"` → `bgc="base-2" c="text-2"`。丸め（⏸）: `padding:28px; border-radius:8px` → `p="30"`/`bdrs="20"`候補を提示し、確認後に適用（`p="8"`も丸めなので⏸）。
 - **注意**: プロジェクト側で`--s-unit`やtokenを上書きしているとpx換算が変わる。`--keycolor`は局所的な色軸であり、ブランド色の代替として使わない。
-- **guideで確認すること**: `tokens.md`の離散値と例外。デザイン値取り込みフローはguide側に置く。
 
 ---
 
 ## Pass6: 状態・バリエーションの確認
 
 - **見るもの**: `is--active`/`is--current`/`is--disabled`/`is--open`/`is--solid`/`is--outline`など、guide掲載外の`is--*`が状態や見た目違いに使われている箇所。
-- **判定**: 正規Trait（`is--container`/`is--wrapper`/`is--layer`/`is--boxLink`/`is--coverLink`/`is--skipFlow`/`is--side`、`has--transition`等）→✅。状態管理→🔧（`data-*`またはARIAへ）。見た目違い→🔧（Blockと同じプレフィックスのModifierへ。`c--`なら`c--name--variant`、`b--`なら`b--name--variant`）。独自Traitとして妥当だがguide外→⬜または⏸。
+- **判定**: 正規Trait（`is--container`/`is--wrapper`/`is--layer`/`is--boxLink`/`is--coverLink`/`is--skipFlow`/`is--side`、`has--transition`等）→✅。状態管理→🔧（`data-*`またはARIAへ）。見た目違い→🔧（Blockと同じプレフィックスのModifierへ。`c--`なら`c--name--variant`、`b--`なら`b--name--variant`）。guideに無い独自Trait→意図をコードや設定で示せれば⬜、示せなければ⏸。
 - **直し方**: 状態は属性セレクタへ、見た目違いはModifierへ移す。Modifierのプレフィックスは対象Blockに合わせ、`c--`と`b--`を混在させない。CSSセレクタとJSの切り替え対象も同時に更新する。
 - **参照先**: [`antipatterns-layout.md#is---の誤用状態バリエーション`](../../lism-css-guide/antipatterns-layout.md#is---の誤用状態バリエーション)、[`trait-class.md`](../../lism-css-guide/trait-class.md)、[`trait-class/is--container.md`](../../lism-css-guide/trait-class/is--container.md)、[`css-rules.md#custom-classc--`](../../lism-css-guide/css-rules.md#custom-classc--)、[`css-rules.md#block-classb--`](../../lism-css-guide/css-rules.md#block-classb--)。
 - **NG→OK**: NG=`<a className="c--catTab is--active">`＋`.c--catTab.is--active{}` → OK=`<a className="c--catTab" data-is-active>`＋`.c--catTab[data-is-active]{}`。NG=`<div className="c--pricing is--featured">` → OK=`<div className="c--pricing c--pricing--featured">`。NG=`<button className="b--btn is--outline">`／`<button className="b--btn c--btn--outline">` → OK=`<button className="b--btn b--btn--outline">`。
 - **注意**: JSの`classList.toggle('is--active')`・テスト・CSSセレクタを直し忘れると状態表示が壊れる。`aria-current`などが使える箇所は意味も確認する。
-- **guideで確認すること**: 正規Trait一覧と、状態/variant/独自Traitの境界例。
 
 ---
 
@@ -90,7 +84,6 @@
 - **参照先**: [`naming.md`](../../lism-css-guide/naming.md)、[`css-rules.md#独自クラスの選び方2分類`](../../lism-css-guide/css-rules.md#独自クラスの選び方2分類)、[`antipatterns-layout.md#クラス名の命名ミス`](../../lism-css-guide/antipatterns-layout.md#クラス名の命名ミス)、[`antipatterns-layout.md#ベーススタイルを-css-側で持つ部品を-c---のままにする`](../../lism-css-guide/antipatterns-layout.md#ベーススタイルを-css-側で持つ部品を-c---のままにする)、[`antipatterns-layout.md#css-の無い-element-クラスを付ける`](../../lism-css-guide/antipatterns-layout.md#css-の無い-element-クラスを付ける)。
 - **NG→OK**: NG=`.c--feature-card .c--feature-card__body{}` → OK=`.c--featureCard .c--featureCard_body{}`。NG=`.c--site-header{}` → OK=`.c--siteHeader{}`（kebab-caseをcamelCaseに）。NG=`<Text className="c--card_text">`（参照するCSSなし） → OK=`<Text>`（本体`c--card`だけ残す）。
 - **注意**: CSSだけrenameしてJS/テスト/HTML生成側を漏らさない。`lism-block`は`is--`/`has--`/`l--`より弱いレイヤーなので、`b--`へ移したあとに併用クラスが勝って見た目が変わらないか確認する。`c--block.c--otherBlock`のようなBlock併用を見逃さない。
-- **guideで確認すること**: `b--`と`c--`の使い分け例と、公開classを⏸にする判断基準。
 
 ---
 
@@ -102,39 +95,34 @@
 - **参照先**: [`responsive.md`](../../lism-css-guide/responsive.md)、[`antipatterns-layout.md#レスポンシブ抜け`](../../lism-css-guide/antipatterns-layout.md#レスポンシブ抜け)、[`antipatterns-layout.md#レスポンシブ配列の冗長指定`](../../lism-css-guide/antipatterns-layout.md#レスポンシブ配列の冗長指定)、[`trait-class/is--container.md`](../../lism-css-guide/trait-class/is--container.md)、[`primitive-class.md#カラムレイアウト-primitive-の使い分けガイド`](../../lism-css-guide/primitive-class.md#カラムレイアウト-primitive-の使い分けガイド)。
 - **NG→OK**: NG=`<Box p={{ xs: 10, sm: 20 }}>` → OK=`<Box p={{ base: 10, sm: 20 }}>`（最小サイズの値は`base`。`xs`は既定で無効）。
 - **注意**: isContainerを置く位置でコンテナ幅・発火タイミングが変わる。重複配列を単一値に潰すと、breakpointごとの差分を消してしまう。
-- **guideで確認すること**: 冗長配列の圧縮ルール、`$is_container_query:0`時の扱い、container配置方針。
 
 ---
 
 ## Pass9: 既定値重複の確認
 
 - **見るもの**: Primitiveが元々持つ挙動と同じProps/Property Classを重ねている箇所。例: `<Cluster fxw="wrap" ai="center">`・`<Frame ov="hidden">`・Frame直下メディアへの`-w:100% -h:100%`/`object-fit:cover`。
-- **判定**: guideに既定値として明記されていて同じ値を重ねている→🔧。既定値と違う意図的な上書き→✅または⬜。guide未整備のPrimitive既定値→⏸（判断材料がguideに無いため確定できない。guide側の整備が必要な旨を完了報告に書く）。詳細度が必要な上書き→⬜。
+- **判定**: guideに既定値として明記されていて同じ値を重ねている→🔧。既定値と違う値の指定→✅。guide未整備のPrimitive既定値→⏸（判断材料がguideに無いため確定できない。guide側の整備が必要な旨を完了報告に書く）。詳細度が必要な上書き→⬜。
 - **直し方**: 重複しているProps/Property Classだけ削除し、Primitive自体と何のパーツかを示す名前は残す。Clusterの`g`は既定値ではないので消さない。
-- **参照先**: [`primitive-class.md`](../../lism-css-guide/primitive-class.md)、[`primitives/l--cluster.md`](../../lism-css-guide/primitives/l--cluster.md)、[`primitives/l--frame.md`](../../lism-css-guide/primitives/l--frame.md)、[`antipatterns-layout.md#primitive-既定値の重複指定`](../../lism-css-guide/antipatterns-layout.md#primitive-既定値の重複指定)。
+- **参照先**: [`primitive-class.md`](../../lism-css-guide/primitive-class.md)、対象Primitiveの`primitives/l--*.md`の既定CSS（例: [`primitives/l--cluster.md`](../../lism-css-guide/primitives/l--cluster.md)、[`primitives/l--frame.md`](../../lism-css-guide/primitives/l--frame.md)）、[`antipatterns-layout.md#primitive-既定値の重複指定`](../../lism-css-guide/antipatterns-layout.md#primitive-既定値の重複指定)。
 - **NG→OK**: NG=`<Cluster fxw="wrap" ai="center" g="15">` → OK=`<Cluster g="15">`。NG=`<Frame ar="16/9" ov="hidden"><img className="-w:100% -h:100%" style={{ objectFit: 'cover' }} /></Frame>` → OK=`<Frame ar="16/9"><img /></Frame>`。
 - **注意**: プロジェクトCSSでPrimitive既定値を上書きしていると、削除で見た目が変わる。直下メディア以外・`object-fit:contain`・`object-position`指定は消さない。
-- **guideで確認すること**: 各`primitives/l--*.md`の既定CSS概要。特にl--frameのoverflow:hiddenと直下メディアfit、l--clusterのflex-wrap/align-items/gapなし。
 
 ---
 
 ## Pass10: 提示前の見直し
 
-サブエージェント／タスク委任機能が使える環境では、このPassは実装した本人ではなく読み取り専用の評価サブエージェントが実行します（指示テンプレ・報告書式は[`output-format.md`](./output-format.md)）。評価者は読み取りだけで違反を報告し、修正は実装した本人が行って再評価を依頼します。委任できない環境では、本人が同じ照合を行います。
+誰が見直すかは`SKILL.md`のワークフロー手順5、報告書式は[`output-format.md`](./output-format.md)に従います。
 
 - **見るもの**: ユーザーに提示する前の修正案と、洗い出し表の判定。
-- **判定**: [`common-mistakes.md`](./common-mistakes.md)の全項目と下記「判定の再審査」がOK→✅。自分の修正で元の動きを壊した→🔧。px丸めや挙動変更など、ユーザー確認が必要なものが残る→⏸。合意済みの例外→⬜。
-- **直し方**: 修正案を他人のPRとして読み直し、壊した箇所だけを直す。新規実装時の一般的なアンチパターンはguide側を見る。このファイルでは、リファクタで起こしやすい「元の動きを壊す変更」だけを見る。
-- **参照先**: [`common-mistakes.md`](./common-mistakes.md)。
-- **NG→OK**: NG=CSSを空にした勢いで`className="c--tag"`も削除 → OK=CSS宣言だけ移し、何のパーツかを示す名前は残す。NG=`is--active`→`data-is-active`に変えたがCSS/JSセレクタ未更新 → OK=markup/CSS/JS/testsを同時更新。
-- **注意**: [`common-mistakes.md`](./common-mistakes.md)の全項目を確認する。
-- **guideで確認すること**: 不要。提示前の見直し項目はこのスキル側で持つ。
+- **判定**: [`common-mistakes.md`](./common-mistakes.md)の全項目と下記「判定の見直し」を、4記号ではなくOK/NGで判定する。すべてOKになるまで修正案を直す。px丸めや挙動変更など、ユーザー確認が必要なものが修正案に残っていたらNGとし、洗い出し表の行を⏸に変えて修正案から外す。
+- **直し方**: 修正案を他人のPRとして読み直し、NGの箇所だけを直す。
+- **NG→OK**: NG=CSSが空になったので`className="c--tag"`も削除 → OK=CSS宣言だけ移し、何のパーツかを示す名前は残す。NG=`is--active`→`data-is-active`に変えたがCSS/JSセレクタ未更新 → OK=markup/CSS/JS/testsを同時更新。
 
-### 判定の再審査
+### 判定の見直し
 
-壊していないかの確認とは別に、洗い出し表の判定自体を見直します。判定段階で誤って✅・⬜にした行は修正案のdiffに現れない（差分ゼロ＝合格になってしまう）ため、diffの見直しだけでは検出できません。
+洗い出し表の判定自体も見直します。判定段階で誤って✅・⬜にした行は修正案のdiffに現れない（差分ゼロ＝合格になってしまう）ため、diffの見直しだけでは検出できません。
 
-- `.lism/plan.md`に洗い出し表が存在するか確認する。表が無い、またはPass1の実体列挙が空の場合、その修正案は無効。Pass1へ戻って洗い出し表を作成し、Pass2以降をやり直す。
+- `.lism/plan.md`に洗い出し表が存在するか確認する。表が無い、または行が1つも無い場合、その修正案は無効。Pass1へ戻って洗い出し表を作成し、Pass2以降をやり直す。
 - 洗い出し表の✅・⬜行を、該当Passの判定基準に再照合する。根拠列が空・推測のみの行は照合し直し、事実で根拠を書けない⬜は⏸へ戻す（`SKILL.md`「判定記号」の⬜の条件を参照）。リスト外の記号・注記が付いた行は未確定として判定し直す（同「判定記号」を参照）。
-- 洗い出し表の網羅性を確認する。対象範囲のclass/className・style属性・@media/@containerに加え、CSS宣言（プロパティ名）・px/rem/em・生hex値も機械的に再検索（grep等）し、表に無い実体が見つかったらPass1へ戻る。具体的なgrepパターンは[guideの`references/verification.md`の「grepによる補助チェック」](../../lism-css-guide/references/verification.md#grepによる補助チェックコマンドが実行できる環境のみ)を流用できる。
-- Pass2–9を省略していないか確認する。該当する実体が1つも無かったPassは、見直し表に「該当なし」と記録する（無言で飛ばさない）。
+- 洗い出し表の網羅性を確認する。対象範囲のclass/className・style属性・@media/@containerに加え、CSS宣言（プロパティ名）・px/rem/em・生hex値も機械的に再検索（grep等）し、表に無いものが見つかったらPass1へ戻る。具体的なgrepパターンは[guideの`references/verification.md`の「grepによる補助チェック」](../../lism-css-guide/references/verification.md#grepによる補助チェックコマンドが実行できる環境のみ)を流用できる。
+- Pass2–9を省略していないか確認する。該当するものが1つも無かったPassは、評価報告に「該当なし」と記録する。

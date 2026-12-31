@@ -12,7 +12,7 @@
 
 ---
 
-## 例1: タグ（Property Class束の抽出＋透過）
+## 例1: タグ（Property Class束の抽出＋属性の受け渡し）
 
 ### Before
 
@@ -54,11 +54,11 @@ export function Tag({ children, className, ...props }) {
 </div>
 ```
 
-### 透過（最も壊しやすいポイント）
+### 属性をそのまま渡す（最も壊しやすいポイント）
 
-- `className`/`style`/`data-*`/ARIA/event handlerを`{...props}`で透過する。抽出前に`<span>`が受けられた属性を、抽出後も同じように受けられるようにする。
+- `className`は`c--tag`と結合し、残りの属性（`style`/`data-*`/ARIA/event handler）は`{...props}`でそのまま渡す。抽出前に`<span>`が受けられた属性を、抽出後も同じように受けられるようにする。
 - `<Inline>`はセマンティックコンポーネント（既定`<span>`）。要素を変えたくない場合は要素も合わせる（[`components-core.md`](../../lism-css-guide/components-core.md)）。
-- **Astro版**は`.astro`ファイルで`<slot />`を使い、`from 'lism-css/astro'`をimport、`Astro.props`を透過する。`class`の受け渡しは[`components-core.md`](../../lism-css-guide/components-core.md)で確認する。
+- **Astro版**は`.astro`ファイルで`<slot />`を使い、`from 'lism-css/astro'`をimport、`Astro.props`をそのまま渡す。`class`の受け渡しは[`components-core.md`](../../lism-css-guide/components-core.md)で確認する。
 
 ---
 
