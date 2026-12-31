@@ -13,11 +13,11 @@ Lism CSS は軽量なCSS設計フレームワーク。レイアウトプリミ�
 
 - `packages/lism-css/`: コアCSS + React / Astro レイアウトコンポーネント — [CLAUDE.md](packages/lism-css/CLAUDE.md)
 - `packages/lism-ui/`: インタラクティブUIコンポーネント（Accordion, Modal, Tabs 等）— [CLAUDE.md](packages/lism-ui/CLAUDE.md)
-- `packages/lism-cli/`: `lism-cli` コマンド本体（`create` / `ui` / `skill`）
+- `packages/lism-cli/`: `lism-cli` コマンド本体（`create` / `ui` / `skill`）— [cli-guide.md](docs/cli-guide.md)
 - `packages/create-lism/`: `pnpm create lism` 用ラッパー（`lism-cli` をbundleで内包）
-- `packages/plugin/`: Vite / Astro / Next.js 等への組み込みと、CSSビルド・未使用CSSの削除（`@lism-css/plugin`）
+- `packages/plugin/`: Vite / Astro / Next.js 等への組み込みと、CSSビルド・未使用CSSの削除（`@lism-css/plugin`）— [lism-config.md](docs/lism-config.md)
 - `packages/mockup/`: 画面モックアップのプレビューと検証を行うCLI（`@lism-css/mockup`）
-- `packages/mcp/`: AIコーディングツール向けMCPサーバー
+- `packages/mcp/`: AIコーディングツール向けMCPサーバー — [CLAUDE.md](packages/mcp/CLAUDE.md)
 
 ### apps
 
@@ -28,7 +28,7 @@ Lism CSS は軽量なCSS設計フレームワーク。レイアウトプリミ�
 
 - `skills/`: `lism-cli skill add` と skills.sh の配信元（`lism-css-guide` / `lism-css-refactor` / `lism-mockup-guide`）
 - `templates/`: `lism-cli create` のテンプレート
-- `docs/*.md`: 運営者向けの現行文書と設計判断の記録（`docs/decisions.md`）。サイト本体は`apps/site`、`/docs/`はサイトのURLパス。
+- `docs/*.md`: 運営者向けの現行文書と設計判断の記録（`docs/decisions.md`）。サイトの更新・公開手順は`docs/site-update.md`。サイト本体は`apps/site`、`/docs/`はサイトのURLパス。
 - `.plan/*.md`: 実装プラン文書。
 
 各ワークスペースの詳細は、それぞれのCLAUDE.mdやREADME.mdを参照。
@@ -79,6 +79,7 @@ nr test
 - `skills/lism-css-guide/` の更新時:
   - 失敗例を `SKILL.md` 冒頭へ単純に積み増すのは禁止。
   - スキルからMCPを案内しない。
+  - 見出し・表・ファイル構成を変えるときは、それを読み取るMCPサーバーへの影響を`packages/mcp/CLAUDE.md`で確認する。
   - ファイルは役割ごとに分け、タスクに必要なファイルだけ参照できる構成にする。
 - docsの小さな文言調整やページ構成の変更で毎回ビルドしなくてよい。
 - プランは実装完了時に削除すること。

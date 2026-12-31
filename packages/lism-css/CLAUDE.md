@@ -1,17 +1,6 @@
 # CLAUDE.md
 
-このファイルは Claude Code および サブエージェント向けのガイドです。
-
-
-## パッケージ概要
-
-軽量な CSS フレームワーク。React コンポーネントと CSS を npm パッケージ `lism-css` として公開。
-
-| 項目 | 内容 |
-|------|------|
-| ソース | `/src` |
-| 出力 | `/dist`（編集禁止） |
-| ビルド | Vite（React） + tsx カスタムスクリプト（CSS） |
+`lism-css`は、CSSフレームワーク本体とReact / Astroのレイアウトコンポーネントのパッケージ。クラスやPropsの使い方は`skills/lism-css-guide/`と公式ドキュメント（`apps/site/src/content/ja/`）にある。
 
 
 ## 開発コマンド
@@ -25,76 +14,29 @@ pnpm lint:style  # SCSS/CSS リント
 ```
 
 
-## 主要ディレクトリ
+## 見る場所
 
-| パス | 説明 |
-|------|------|
-| `src/components/` | React コンポーネント |
-| `astro/` | Astro コンポーネント（ビルドせずそのまま配布。パッケージルート直下） |
-| `src/scss/` | SCSS ソース |
-| `config/` | 設定・トークン定義（パッケージルート直下） |
-| `src/lib/` | ユーティリティ関数 |
-
-
-## コンポーネント構造
-
-各コンポーネントは以下のパターンに従う：
-
-```
-components/ComponentName/
-├── ComponentName.tsx          # メインコンポーネント
-├── ComponentName.stories.tsx  # Storybook
-└── index.ts                   # エクスポート
-```
-
-- `layout/`（`l--`）・`state/`（`is--`）・`atomic/`（`a--`）に分かれている。公開する部品の一覧は `src/components/index.ts`
-- `Icon` など一部を除き、全コンポーネントは基本的に `Lism` を継承し、`getLismProps()` で Props を処理
+| 場所 | 内容 |
+| --- | --- |
+| `src/lib/getLismProps.ts` | Propsをクラスとスタイルに変換する処理の中心 |
+| `src/components/index.ts` | 公開しているReactコンポーネントの一覧。ほとんどが`Lism`を土台にする |
+| `astro/index.ts` | 公開しているAstroコンポーネントの一覧。ビルドせずそのまま配布する |
+| `config/defaults/` | トークン・Props・ブレークポイントなどの既定値 |
+| `src/scss/_with_layer.scss` | CSSレイヤーの順番と各層の役割 |
+| `src/scss/_mixin.scss` | `@layer`あり版（`main.css`）となし版（`main_no_layer.css`）の出し分け |
+| `bin/script-build-css.js` | CSSのビルド。生成処理は`packages/plugin/src/builder/`と共用 |
 
 
-## Props システム
+## 注意
 
-React の props を CSS クラス・スタイルに変換：
+- `dist/`と`*.gen.scss`は生成物なので手で編集しない。トークンやPropsを変えるときは`config/defaults/`を直して`pnpm build`する。`*.gen.scss`はコミットする。
+- ReactとAstroの両方に同じコンポーネントがある。片方を変えたらもう片方も合わせる。
+- CSSレイヤーの名前と順番は利用者のCSSの優先度を左右するので、変えると破壊的変更になる（理由は[decisions.md](../../docs/decisions.md#css-layers)）。
+- 設定の合成やCSS生成を変えるときは、先に[lism-config.md](../../docs/lism-config.md)を読む。
 
-| 種類 | 例 |
-|------|-----|
-| レスポンシブ | `p={['20', null, '30']}` または `p={{base: '20', md: '30'}}`（どちらも公開 API。`xs` は後者でだけ指定できる） |
-| Property Class | `-p:20`, `-bgc:base-2` |
-| ブレークポイント | `-p_sm`, `-g_md` |
-| 処理が特殊な props | `hov`（hover）, `bd`（border） |
+### Astroコンポーネントの空白
 
-
-## SCSS アーキテクチャ
-
-CSS Layers による詳細度管理：
-
-```
-lism-base → lism-block → lism-trait → lism-primitive → lism-custom → lism-utility
-```
-
-`lism-trait` レイヤーには `is--`（役割宣言）と `has--`（機能付与）が含まれる。`lism-primitive` 内には `layout` / `atomic` のサブレイヤーがあり、それぞれ `l--` / `a--` を含む。`lism-trait` を `lism-primitive` より弱く配置することで、`is--boxLink` の `display: block` 等の初期化的な宣言が `l--stack` 等のレイアウトプリミティブに負けるようにしている。`lism-block` レイヤーは、ベーススタイルを CSS 側で管理する部品（`b--`）用で、コアでは空。`lism-base` 直後（trait / primitive より弱い位置）に置くことで、`b--` のベーススタイルに利用者が明示的に足したクラス（`is--*` / `has--*` / `l--*` 等）が常に勝つ。`lism-custom` レイヤーはユーザーの独自クラス（`c--`）用。
-
-※ Props クラスは `@layer` を付けない
-
-### 出力ファイル
-
-| ファイル | 用途 |
-|----------|------|
-| `main.css` | モダンブラウザ（@layer 対応） |
-| `main_no_layer.css` | `@layer` なし。既存サイト・WP テーマ等カスケードを制御できない環境向け（Property Class は常に `!important`、`u--` はセレクタ二重化で 0-2-0） |
-
-### 設定ファイル
-
-| ファイル | 説明 |
-|----------|------|
-| `_prop-config.gen.scss` | Property Class の定義（生成物。full 版は `_prop-config-full.gen.scss`） |
-| `_query.scss` | ブレークポイント定義 |
-| `_auto_output.scss` | 自動出力処理 |
-| `_mixin.scss` | `$layer_mode` による出力切替（`maybe_double` / `maybe_where` / `in_base_layer`）と `!important` 既定値の解決 |
-
-
-## Astro コンポーネントの注意点
-
-`astro/` 配下の `.astro` ファイルでは、タグと `<slot />` の間に改行やスペースを入れないこと。Astro はテンプレート内のホワイトスペースをそのまま HTML に出力するため、`<span>` 等のインライン要素で不要なスペースが挿入されてしまう。
+`astro/`の`.astro`では、タグと`<slot />`の間に改行やスペースを入れない。空白がそのままHTMLに出て、`<span>`などのインライン要素に余計なすき間ができる。
 
 ```astro
 <!-- NG: スペースが入る -->
@@ -106,17 +48,6 @@ lism-base → lism-block → lism-trait → lism-primitive → lism-custom → l
 <Tag {...attrs}><slot /></Tag>
 ```
 
+### 深いパスの互換
 
-## 主要ファイル
-
-| ファイル | 説明 |
-|----------|------|
-| `src/lib/getLismProps.ts` | Props → CSS 変換のコアロジック |
-| `src/scss/base/tokens/_tokens.scss` | デザイントークン（SCSS。生成部分は同ディレクトリの `_tokens.gen.scss`） |
-| `config/defaults/tokens.ts` | デザイントークン（JS/TS） |
-
-
-## 深いパスの互換
-
-`lism-css/lib/*`・`react/*`・`astro/*` の深いパスのうち、公開 API は `getLismProps` だけ。ただし `@lism-css/ui` のソースが一度でも import したものは、1.x の間はできれば互換を保つ。一覧は `packages/lism-ui/src/components/lismCssDeepImports.test.ts`、理由は `docs/decisions.md#deep-imports`。
-
+`lism-css/lib/*`・`react/*`・`astro/*`の深いパスのうち、公開APIは`getLismProps`だけ。ただし`@lism-css/ui`のソースが一度でもimportしたものは、1.xの間はできれば互換を保つ。一覧は`packages/lism-ui/src/components/lismCssDeepImports.test.ts`、理由は[decisions.md](../../docs/decisions.md#deep-imports)。
