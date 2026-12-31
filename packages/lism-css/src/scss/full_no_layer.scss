@@ -8,7 +8,8 @@
 */
 @use './prop-config-full.gen' as full;
 @use './setting' with (
-  $props: full.$props
+  $props: full.$props,
+  $breakpoints: full.$breakpoints
 );
 @use './mixin' with (
   $layer_mode: 0

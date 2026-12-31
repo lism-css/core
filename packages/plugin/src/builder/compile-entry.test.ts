@@ -105,6 +105,14 @@ describe('createCssCompiler', () => {
     expect(xsCss).not.toBe(defaultCss);
   });
 
+  test('full エントリでは user 設定が無くても xs が既定の 360px で有効になる', async () => {
+    const c = makeCompiler();
+    const { mainConfig, fullConfig } = configs({});
+
+    expect(await c.compile('full', mainConfig, fullConfig)).toContain('360px');
+    expect(await c.compile('full_no_layer', mainConfig, fullConfig)).toContain('360px');
+  });
+
   test('full エントリの xs は user 設定が既定値より優先される', async () => {
     const c = makeCompiler();
     const withXs = configs({ breakpoints: { xs: '420px' } });
