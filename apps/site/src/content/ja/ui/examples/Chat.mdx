@@ -72,7 +72,7 @@ import '@/components/ex/Chat/style.css';
 
 Chat のベーススタイルは、以下の CSS で定義されています。この CSS をプロジェクトにコピーして利用してください。
 
-`@layer lism-block` のままコピーすると、コア CSS のレイヤー順にそのまま組み込まれ、`lism-custom` レイヤーから上書きできます。
+`@layer lism-block` のままコピーすると、コア CSS のレイヤー順にそのまま組み込まれ、`lism-custom` レイヤーから上書きできます。ただし、末尾にある吹き出しの角丸の調整は `@layer` の外に書かれているため、`lism-custom` からは上書きできません。変更する場合は、コピーした CSS を直接編集してください。
 
 <SrcCode dir="docs" path="src/components/ex/Chat/style.css" title="chat.css" />
 

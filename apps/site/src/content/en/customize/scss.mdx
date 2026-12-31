@@ -45,7 +45,7 @@ Override the `setting` variables, then import `lism-css/scss/main.scss` to apply
 
 :::info
 - Toggling `@layer` on or off is not controlled by a variable. Switch which file you import — `main.scss` or `main_no_layer.scss` — instead (see [CSS File Types](/en/docs/css-files/#disabling-layer)).
-- `main_no_layer.scss` / `full_no_layer.scss` always add `!important` to Property Classes, regardless of `$default_important` or a per-prop `important` in `$props`. If you really need to remove it, copy the contents of `main_no_layer.scss` into your own entry file and replace the first `@use` with `@use '../path-to/node_modules/lism-css/src/scss/mixin' with ($layer_mode: 0, $default_important: 0)`.
+- `main_no_layer.scss` / `full_no_layer.scss` always add `!important` to Property Classes, regardless of `$default_important` or a per-prop `important` in `$props`. If you really need to remove it, copy the contents of `main_no_layer.scss` into your own entry file and replace the first `@use` with `@use '../path-to/node_modules/lism-css/src/scss/mixin' with ($layer_mode: 0, $default_important: 0)`. You also need to rewrite the remaining relative paths, such as `@use './reset'`, to `../path-to/node_modules/lism-css/src/scss/reset` and so on.
 - In Astro, you can write imports starting from the package name — e.g. `@use 'lism-css/scss/setting'` — without a relative path.
 :::
 

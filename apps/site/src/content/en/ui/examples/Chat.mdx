@@ -77,7 +77,7 @@ An example of a UI that displays content in a chat conversation style. It is bui
 
 The Chat base styles are defined in the following CSS. Copy this CSS into your project to use it.
 
-If you copy it with the `@layer lism-block` wrapper as is, it fits into the core CSS layer order and can be overridden from the `lism-custom` layer.
+If you copy it with the `@layer lism-block` wrapper as is, it fits into the core CSS layer order and can be overridden from the `lism-custom` layer. The exception is the bubble corner adjustment at the end of the file: it sits outside `@layer`, so `lism-custom` cannot override it. To change it, edit the copied CSS directly.
 
 <SrcCode dir="docs" path="src/components/ex/Chat/style.css" title="chat.css" />
 

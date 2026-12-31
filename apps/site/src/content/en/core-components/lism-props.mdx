@@ -90,7 +90,7 @@ Both props accept space-separated values.
 
 ### Excluding with `-` prefix
 
-Prefix a value with `-` to exclude that identifier. Use this to remove a class that has been applied internally by a component.
+Prefix a value with `-` to exclude that identifier. Use this to remove a class that has been applied internally by a component. This works only when the component merges the `set` you pass with its defaults. Otherwise, passing `set` replaces the defaults entirely.
 
 ```jsx
 {/* Exclude set="plain" (set--plain) that MyButton applies by default */}
@@ -170,7 +170,8 @@ The output format is determined by the value specified via `prop={value}`:
 | `true` | `-{prop}` class only (no variable) | `bd` → `-bd` |
 | Value starting with `:` | Forced utility class | `p=':hoge'` → `-p:hoge` |
 | Other values (BP-supported) | `-{prop}` class + `--{prop}` variable | `fz='20px'` → `-fz` + `--fz:20px` |
-| Other values (BP-unsupported) | Direct `style` attribute output | `o='0.7'` → `opacity:0.7` |
+| Other values (`c` / `bgc` / `lh`) | `-{prop}` class + `--{prop}` variable | `c='#333'` → `-c` + `--c:#333` |
+| Other values (other BP-unsupported props) | Direct `style` attribute output | `o='0.7'` → `opacity:0.7` |
 | Other values (variable-only) | `--{prop}` variable only | `bdw='2px'` → `--bdw:2px` |
 
 :::note[Notes]

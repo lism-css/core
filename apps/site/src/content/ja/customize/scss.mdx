@@ -45,7 +45,7 @@ SCSS の変数を上書きすることで、出力されるクラスやブレイ
 
 :::info
 - `@layer` を切り替える変数はありません。読み込むファイルを `main.scss` / `main_no_layer.scss` で切り替えてください（[CSSファイルの種類](/docs/css-files/#layer-をオフにする)）。
-- `main_no_layer.scss` / `full_no_layer.scss` では、`$default_important` や `$props` の個別 `important` の値にかかわらず Property Class に常に `!important` が付きます。どうしても外す場合は、`main_no_layer.scss` の内容を自分の SCSS ファイルにコピーし、先頭の `@use` を `@use '../path-to/node_modules/lism-css/src/scss/mixin' with ($layer_mode: 0, $default_important: 0)` に置き換えてください。
+- `main_no_layer.scss` / `full_no_layer.scss` では、`$default_important` や `$props` の個別 `important` の値にかかわらず Property Class に常に `!important` が付きます。どうしても外す場合は、`main_no_layer.scss` の内容を自分の SCSS ファイルにコピーし、先頭の `@use` を `@use '../path-to/node_modules/lism-css/src/scss/mixin' with ($layer_mode: 0, $default_important: 0)` に置き換えてください。残りの `@use './reset'` などの相対パスも、すべて `../path-to/node_modules/lism-css/src/scss/reset` のように書き換える必要があります。
 - Astro では、パスを付けず `@use 'lism-css/scss/setting'` のようにパッケージ名から書けます。
 :::
 

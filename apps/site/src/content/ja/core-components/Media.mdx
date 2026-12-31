@@ -105,7 +105,7 @@ import Image from 'next/image';
 | `"picture"` | Astro `<Picture />` |
 | `"video"` / `"iframe"` 等 | そのままHTMLタグ |
 
-`<Media>`は内部で Astro の`<Image />`や`<Picture />`を使用しているため、それらのすべての Props が使用できます。
+`<Media>`は内部で Astro の`<Image />`や`<Picture />`を使用しているため、それらの Props をそのまま指定できます。ただし `layout` は Lism 側の Props として扱われるため、Astro の `layout` を使う場合は `exProps={{ layout: 'constrained' }}` のように渡してください。
 
 詳細なリファレンスは Astro 公式ドキュメントをご覧ください：
 [`<Image />`](https://docs.astro.build/ja/reference/modules/astro-assets/#image-)&emsp;/&emsp;[`<Picture />`](https://docs.astro.build/ja/reference/modules/astro-assets/#picture-)

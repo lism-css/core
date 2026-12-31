@@ -195,6 +195,8 @@ export default withLism(nextConfig);
 
 `withLism()` は `lism.config.js` を読み込み、設定を反映した CSS を `.lism-css/css/` 以下へ事前生成します。そのうえで `lism-css/main.css` などの import を生成済み CSS へ差し替えます（alias）。Next.js には Vite / Astro のような「import をその場で変換する仕組み」が無いため、この方式を取っています。既存の `nextConfig` は壊さずにマージされます。
 
+`full.css` / `full_no_layer.css` は、デフォルトでは生成の対象外です。これらを使う場合は `withLism(nextConfig, { full: true })` と指定してください。指定しないと、`lism.config.js` が反映されていない同梱の CSS が読み込まれます。
+
 ### 3. CSS とコンポーネントの読み込み
 
 ルートレイアウト（App Router なら `app/layout.tsx`）で `main.css` をグローバルに読み込みます。
@@ -212,7 +214,7 @@ import { Box, Flex } from 'lism-css/react';
 
 ### 4. `lism.config.js` でカスタマイズする（任意）
 
-プロジェクトのルートに `lism.config.js` を置くと、props やトークンを追加・上書きできます。`next dev` の実行中にこのファイルを保存すると CSS と型が自動で再生成されるため、開発サーバーの再起動は不要です。
+プロジェクトのルートに `lism.config.js` を置くと、props やトークンを追加・上書きできます。`next dev` の実行中にこのファイルを保存すると CSS と型が自動で再生成されるため、開発サーバーの再起動は不要です。ただし、開発サーバーの起動中にファイルを新しく作った場合は、一度再起動してください。
 
 ```js
 // lism.config.js
