@@ -268,7 +268,7 @@ decisionsの決定記録はあくまでただ記録。今後の方針を確定�
 - **決定と理由**:
   - 静的サイトをCloudflare Workersの静的アセット配信で出す。`@astrojs/cloudflare`アダプターは使わない（サーバー処理が要らない）。Workerのカスタムドメインに必要なため、`lism-css.com`のDNSゾーンもCloudflareに置く。Vercelから移したのは、Vercelの`headers`がパスパターン式で、存在しない`.md`の404にも`text/markdown`が付く不整合（#506）を直せなかったため。
   - 配信設定は`apps/site/wrangler.jsonc`・`public/_headers`・`public/_redirects`に置き、コードで管理する。`workers_dev: false`もダッシュボードではなく`wrangler.jsonc`で持つ。
-  - `.md`のcharset付き`Content-Type`は、`run_worker_first`で`.md`だけに挟む`apps/site/worker/index.ts`で成功応答と304にだけ付ける。応答ヘッダーの仕様は[docs-md.md](./docs-md.md#mdの応答ヘッダー)。
+  - `.md`のcharset付き`Content-Type`は、`run_worker_first`で`.md`だけに挟む`apps/site/worker/index.ts`で成功応答と304にだけ付ける。
   - HSTSは`_headers`の`/*`ルールで付ける。www→apexの301（Redirect Rule）とHTTP→HTTPS（Always Use HTTPS）は、ファイルで持てないのでゾーン設定で持つ。
 - **守る条件**:
   - Workerの設定をダッシュボードだけで変えない。次の`wrangler deploy`で`wrangler.jsonc`の内容へ戻る。
@@ -291,19 +291,19 @@ decisionsの決定記録はあくまでただ記録。今後の方針を確定�
   - 本番ビルドはWorkers Buildsで約9分、同じコミットをActionsのランナーで約5.5分（Vercel時代は約4分）。公開リポジトリのActionsは無料・無制限。
   - Workers Buildsのビルドキャッシュはpnpmストアと`node_modules/.astro`だけでturboのキャッシュが残らず、依存3パッケージを毎回ビルドしていた（#624）。VercelのリモートキャッシュをWorkers Buildsで使う案はVercelへの依存が残り、turboの`cacheDir`を`node_modules/.astro`配下へ向ける案は7日で失効することと、パスの扱いが未確認の仕様に頼ることから採らなかった。
 - **受容**: PRごとのプレビュービルドとPRへのコメントは無い。
-- **関連**: 公開の手順・除外パス・secretsの扱いは[docs-update.md](./docs-update.md#公開する)。
+- **関連**: 公開の手順・除外パス・secretsの扱いは[site-update.md](./site-update.md#公開する)。
 
 <a name="site-markdown"></a>
 ### サイトのMarkdown / MDX処理
 
 - **決定と理由**:
-  - Markdown / MDXの処理はAstro 7の既定のSätteriで行う。`@astrojs/mdx`もMDXを`markdown.processor`へ委ねるため、`## 見出し {#id}`の見出しID指定（`headingAttributes`）がMDXでも使える。自前のプラグインは`apps/site/src/lib/satteri/`のMDAST / HASTプラグインで持つ。`docs-md` integrationのHTML→Markdown変換はこの対象に入らず、unifiedのまま（[docs-md.md](./docs-md.md)）。
+  - Markdown / MDXの処理はAstro 7の既定のSätteriで行う。`@astrojs/mdx`もMDXを`markdown.processor`へ委ねるため、`## 見出し {#id}`の見出しID指定（`headingAttributes`）がMDXでも使える。自前のプラグインは`apps/site/src/lib/satteri/`のMDAST / HASTプラグインで持つ。`docs-md` integrationのHTML→Markdown変換はこの対象に入らず、unifiedのまま（`apps/site/src/integrations/docs-md/`）。
   - `:::type`はMDASTプラグイン（`directive-callout.ts`）で`<Callout type>`の`mdxJsxFlowElement`に変換し、`Callout.astro`をそのまま使う。HAST側でコンポーネント相当の要素を組み立てると、プリセット（色・アイコン）を二重に持つことになる。
   - 未対応の`:::type` / `::name`はコンパイルエラーにする。Sätteriは処理されなかったdirectiveを黙って捨てるので、typoが本文の欠落として公開される。
   - `smartPunctuation`はダッシュの変換だけを止め（`dashes: false`）、引用符と省略記号の変換は残す。本文や見出しのクラス名・接頭辞（`u--cbox`、`b-- / c--`等）の`--`がダッシュに変換されるため。この理由はtechlogテンプレートにも当てはまる（[techlogテンプレートのMarkdown / MDX処理](#templates-markdown)）。
 - **守る条件**: ダッシュの変換を戻すなら、クラス名を含む本文・見出しが変わらないことを確かめる。
 - **前提**（2026-09-18時点）: 本文中でダッシュの意味で`--` / `---`を書いている箇所は無かった。
-- **関連**: プラグインごとの処理は[apps/site/spec.md](../apps/site/spec.md)。
+- **関連**: プラグインごとの処理は`apps/site/src/lib/satteri/`の各ファイルの冒頭コメント。
 
 <a name="site-compress-html"></a>
 ### サイトの`compressHTML`

@@ -1,65 +1,52 @@
-# Lism CSS Documents
+# Lism CSS ドキュメントサイト
 
-Astro + TypeScript + MDX で構築された、Lism CSS (`packages/lism-css`) & Lism UI (`packages/lism-ui`) 用のドキュメントサイト。
+`lism-css`と`@lism-css/ui`の公式ドキュメントサイト（`https://lism-css.com/`）。AstroとMDXで作り、静的ファイルとしてCloudflare Workersで配信する。
 
-| 機能 | 技術 |
-|------|------|
-| フレームワーク | Astro 7.x |
-| コンテンツ | MDX（コンテンツコレクション） |
-| CSS | lism-css |
-| 検索 | Pagefind（静的検索ライブラリ） |
-| コードハイライト | Expressive Code（Shiki ベース） |
-| OG 画像生成 | satori + sharp |
-| 目次生成 | Starlight の generateToC 移植 |
+この文書は、コードを読む前に見る案内板。作業ルールと開発コマンドは[CLAUDE.md](./CLAUDE.md)、更新・翻訳・公開の手順は[site-update.md](../../docs/site-update.md)にある。
 
 
-## ディレクトリ構造
+## ページと元データ
 
-```
-src/
-├── components/     # サイト共通の部品（ヘッダー・サイドバー・目次・検索など）
-│   ├── mdx/            # MDX にグローバル注入する部品
-│   ├── parts/          # ページネーション・パンくずなどの汎用部品
-│   ├── Preview/        # コードプレビュー UI
-│   ├── ex/             # MDX 内のサンプル用部品
-│   ├── KvEditor/       # トップページの編集デモ（同ディレクトリの README を参照）
-│   ├── patterns/       # パターン一覧用 UI
-│   ├── templates/      # テンプレート一覧・詳細用 UI
-│   └── ui/             # UI 一覧用
-├── config/         # サイト設定・サイドバー・パターン・テンプレート・リダイレクト・UI 翻訳
-├── content.config.ts   # コンテンツコレクションのスキーマ
-├── content/        # 記事（ja/ が root 言語、en/ が英語）
-├── integrations/docs-md/ # ビルド時の Markdown・llms.txt 生成
-├── layouts/        # ページレイアウト
-├── lib/            # 記事取得・多言語・OG 画像・目次などの処理
-│   └── satteri/        # Markdown / MDX 用の Sätteri プラグイン
-├── pages/          # ルーティング（下の「セクション構造」を参照）
-│   ├── preview/        # パターン・レイアウトデモのプレビュー
-│   └── [lang]/         # 非 root 言語用のページ
-├── styles/         # サイト独自の SCSS（入口は main.scss）
-├── assets/         # OG 画像生成用のフォント・文字一覧・ロゴ
-├── img/            # 画像
-├── utils/          # 汎用ユーティリティ
-└── types/          # 型定義
-```
+日本語がroot言語でURLに接頭辞が付かず、英語は`/en/`配下になる。英語のページは`src/pages/[lang]/`にまとめてある。
+
+| セクション | 元データ | ページ |
+| --- | --- | --- |
+| `/docs/` | `src/content/{lang}/`のMDX | `src/pages/docs/` |
+| `/docs/layout-demos/` | `src/config/layout-demos.ts` | `src/pages/docs/layout-demos/` |
+| `/ui/` | `src/content/{lang}/ui/`のMDX | `src/pages/ui/` |
+| `/patterns/` | `src/config/patterns.ts` | `src/pages/patterns/` |
+| `/templates/` | `src/config/templates.ts` | `src/pages/templates/` |
+| `/demo/` | 各ページに直接書く（日本語だけ） | `src/pages/demo/` |
+| `/preview/` | パターンとlayout-demosの中身。iframeで埋め込む | `src/pages/preview/` |
 
 
-## セクション構造
+## 機能ごとに最初に見る場所
 
-サイトは `docs` / `ui` / `patterns` / `templates` / `demo` の複数セクションで構成されています。`docs` と `ui` はコンテンツコレクション（MDX）を、それ以外は `src/config/` の設定データをコンテンツソースとします。例外として `docs` 配下の `layout-demos` は設定データ駆動です。日本語（root言語）はプレフィックス無し、英語は `/en/` 配下で提供されます。
+| 機能 | 場所 |
+| --- | --- |
+| サイト全体の設定（言語・テーマの既定値など） | `src/config/site.ts` |
+| 記事のfrontmatter | `src/content.config.ts` |
+| 記事の取得と、未翻訳ページの日本語での代替 | `src/lib/content.ts` |
+| MDXで`import`なしに使える部品 | `src/components/mdx/index.ts` |
+| Markdownの独自記法（`:::type`、引用の出典など） | `astro.config.ts`の`markdown`と`src/lib/satteri/` |
+| サイドバー | `src/config/sidebar.ts` |
+| 目次 | `src/lib/generateToc.ts` |
+| 画面の文言の翻訳 | `src/config/translations.ts`と`src/lib/i18n.ts` |
+| テーマ切り替え | `src/components/Head.astro`（初期化）と`src/components/ThemeSwitch.astro` |
+| 検索（Pagefind） | `src/components/SearchModal.astro` |
+| コードブロック | `src/lib/expressive-code.config.ts` |
+| OG画像 | `src/lib/ogImage.tsx`と`src/lib/pageHelpers.ts`の`generateOgImage` |
+| 旧URLのリダイレクト | `src/config/redirects.ts` |
+| AI向けの`.md`と`llms.txt`の生成 | `src/integrations/docs-md/index.ts` |
+| 配信設定と応答ヘッダー | `wrangler.jsonc`・`public/_headers`・`worker/index.ts` |
+| トップページの編集デモ | [`src/components/KvEditor/`](./src/components/KvEditor/README.md) |
 
-| セクション | URL（ja） | コンテンツソース | ページファイル |
-|------------|-----------|-------------------|----------------|
-| docs | `/docs/xxx/` | `content/{lang}/xxx.mdx` | `src/pages/docs/[...slug].astro` |
-| docs（layout-demos） | `/docs/layout-demos/{category}/{id}/` | `src/config/layout-demos.ts` | `src/pages/docs/layout-demos/` |
-| ui | `/ui/xxx/` | `content/{lang}/ui/xxx.mdx` | `src/pages/ui/[...slug].astro` |
-| patterns | `/patterns/{category}/` | `src/config/patterns.ts` | `src/pages/patterns/` |
-| templates | `/templates/` | `src/config/templates.ts` | `src/pages/templates/` |
-| demo | `/demo/xxx/` | 各ページ内に直接記述 | `src/pages/demo/` |
 
-英語版（`docs` / `ui` / `patterns` / `templates`）は `src/pages/[lang]/` 配下にまとめて実装されています。
+## 注意
 
+- 検索の索引はビルド後に作るので、開発サーバーでは検索が動かない。
+- `article`の`data-pagefind-body`は、検索の対象と、`.md`へ変換する記事ページの目印を兼ねる。外すと、検索と`.md`の両方からそのページが消える。
+- `.md`への変換は、`Callout`・`DocsLink`・`Preview`などの部品が出すclass名と色を手がかりにする。部品のclass名や色を変えたら、`src/integrations/docs-md/`の`rehype-*.ts`も合わせる。
+- 記事の`title`・`description`にOG画像用フォントに無い文字が入ると、ビルドが失敗する。`pyftsubset`（`pip install fonttools`）を入れて`pnpm og:font`を実行し、`src/assets/og/`の変更をコミットする。
 
-## docs-md integration
-
-`src/integrations/docs-md/` は、ビルド後の HTML を AI エージェント向けの Markdown に変換する Astro integration です。`docs` / `ui` セクションの各ページを `dist/{path}.md` として出力するほか、`/ui/` 一覧ページ用の `dist/ui.md` と、サイト全体のインデックスとなる `dist/llms.txt` を生成します。詳細な処理フローは [`docs/docs-md.md`](../../docs/docs-md.md) を参照してください。
+設計判断の理由は[decisions.md](../../docs/decisions.md)の「ドキュメントサイト」にある。

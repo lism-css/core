@@ -1,14 +1,13 @@
-基準日: 2026-12-31・コミット1fcb0db1e
+基準日: 2026-12-31・コミット2324986a9
 
-# apps/site 更新作業の入口
+# ドキュメントサイトの更新と公開
 
-この文書が持つもの: `apps/site`を更新するときに、どのコマンド・スクリプトを使うかの入口と委譲先。
-持たないもの: 各処理の中身（`docs-md` integrationは[docs-md.md](./docs-md.md)、コマンドの手順は`.claude/commands/`配下）。
+ドキュメントサイト（`apps/site`）を更新・翻訳・公開するときの手順と、使うコマンドの入口。サイトのコードの案内は[apps/site/README.md](../apps/site/README.md)、`/docs-update`などのコマンドの中身は`.claude/commands/`にある。
 
 
 ## package更新を反映する
 
-`packages/lism-css` / `packages/lism-ui`の実装（Props・CSS・コンポーネント）が変わったら`/docs-update`を使う。`lism-docs-editor`サブエージェントをディレクトリグループ単位で並列起動し、Props名・コード例・HTML出力・importパス・リンク切れをソースと突き合わせて1パスで修正する。続けて英語版への同期とビルドの確認まで行うので、`/docs-translation`を別に実行する必要はない。手順は`.claude/commands/docs-update.md`。
+`packages/lism-css` / `packages/lism-ui`の実装（Props・CSS・コンポーネント）が変わったら`/docs-update`を使う。記事をソースと照合して直し、英語版への同期とビルドの確認まで行うので、`/docs-translation`を別に実行する必要はない。
 
 ### CDN URLのバージョン番号
 
@@ -17,12 +16,14 @@
 
 ## 翻訳する
 
-`content/ja/`を正として`content/en/`へ同期するには`/docs-translation`を使う。手順と引数（対象の絞り方）は`.claude/commands/docs-translation.md`。
+`content/ja/`を正として`content/en/`へ同期するには`/docs-translation`を使う。
 
 
-## llms.txt
+## AI向けの`.md`と`llms.txt`
 
-個別に更新するコマンドは無い。`nr build:site`時に`docs-md` integrationが`content/en/`のフロントマターから`dist/llms.txt`を生成する。詳細は[docs-md.md](./docs-md.md)。
+個別に更新するコマンドは無い。`nr build:site`のたびに`docs-md` integrationが作り直す。
+
+記事ページの`.md`が欠けていないかは、ビルドログの`skipped`の警告で確かめる。想定内なのは、`/ui/`・`/en/ui/`の一覧ページ（別の処理で`.md`を作る）と、未翻訳で日本語を表示している英語ページだけ。ほかのページが出たら原因を調べる。
 
 
 ## sitemapのlastmod
@@ -39,4 +40,4 @@
 - 本番のビルドと配信は[deploy.yml](../.github/workflows/deploy.yml)が担当する。`main`へのpushで`build:site`→`apps/site`からWranglerでCloudflare Workersへデプロイする。手動で`main`へpushした場合も同じ経路になる。
 - 変更がワークフローの`paths-ignore`に列挙されたパスだけなら実行されない。除外対象の正本は同ファイル。運営文書だけの変更は除外されるが、公開記事の`apps/site/src/content/`は対象になる。
 - 認証にはGitHub secretsの`CLOUDFLARE_API_TOKEN`と`CLOUDFLARE_ACCOUNT_ID`を使う。値は文書やリポジトリへ保存しない。
-- 配信設定は[wrangler.jsonc](../apps/site/wrangler.jsonc)、Markdown応答の仕様は[docs-md.md](./docs-md.md#mdの応答ヘッダー)を参照する。Workers BuildsのGit連携は解除済みで、Cloudflare側ではビルドしない。移行理由は[設計判断の記録](./decisions.md#site-deploy)にある。secretsの設定状況はコードだけでは確認できないため、環境を引き継ぐ際に確認する。
+- 配信設定は[wrangler.jsonc](../apps/site/wrangler.jsonc)を参照する。Workers BuildsのGit連携は解除済みで、Cloudflare側ではビルドしない。移行理由は[設計判断の記録](./decisions.md#site-deploy)にある。secretsの設定状況はコードだけでは確認できないため、環境を引き継ぐ際に確認する。
