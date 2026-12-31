@@ -50,12 +50,12 @@ async function renderMdx(source: string): Promise<string> {
 
 describe('directiveCallout', () => {
   it(':::type を <Callout type> に変換する', async () => {
-    const html = await renderMdx(':::tip\n本文\n:::\n');
-    expect(html).toBe('<div class="c--docsNote" data-type="tip"><p>本文</p></div>');
+    const html = await renderMdx(':::info\n本文\n:::\n');
+    expect(html).toBe('<div class="c--docsNote" data-type="info"><p>本文</p></div>');
   });
 
   it('対応する type の一覧を固定する', () => {
-    expect([...CALLOUT_TYPES].sort()).toEqual(['alert', 'check', 'help', 'info', 'note', 'point', 'tip', 'warning']);
+    expect([...CALLOUT_TYPES].sort()).toEqual(['alert', 'check', 'help', 'info', 'note', 'point', 'warning']);
   });
 
   it('::title[...] を段落で包まずに c--docsNote_title にする', async () => {

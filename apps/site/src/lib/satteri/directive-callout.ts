@@ -8,18 +8,18 @@
  *    Sätteri の既定変換で捨てられるのを防ぐ。
  *
  * 入力（MDX）:
- *   :::tip
+ *   :::info
  *   ::title[タイトル]
  *   本文
  *   :::
  *
  * 出力（JSX 相当）:
- *   <Callout type="tip">
+ *   <Callout type="info">
  *     <div class="c--docsNote_title">タイトル</div>
  *     <p>本文</p>
  *   </Callout>
  *
- * 対応する type: alert, point, tip, warning, check, help, note, info
+ * 対応する type: alert, point, warning, check, help, note, info
  * 未対応の `:::type` / `::name` はコンパイルエラーにする。
  * Sätteri は未処理の directive を黙って捨てるため、typo を出力の欠落で気付かせない。
  */
@@ -27,7 +27,7 @@ import { defineMdastPlugin } from 'satteri';
 import type { MdxJsxFlowElement } from 'satteri';
 import type { PhrasingContent } from 'mdast';
 
-export const CALLOUT_TYPES = ['alert', 'point', 'tip', 'warning', 'check', 'help', 'note', 'info'] as const;
+export const CALLOUT_TYPES = ['alert', 'point', 'warning', 'check', 'help', 'note', 'info'] as const;
 
 type DirectiveAttributes = Record<string, string | null | undefined> | null | undefined;
 
