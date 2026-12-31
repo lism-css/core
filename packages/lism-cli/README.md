@@ -4,12 +4,12 @@
 
 ## 前提条件
 
-- Node.js 18 以上
+- Node.js 18 以上（Astroのテンプレートから生成したプロジェクトの実行には 22.12 以上が必要）
 
 ## コマンド体系
 
 ```
-lism-cli create [targetDir] [--template <name|category>] [--lang <ja|en>]  # templates から新規プロジェクト
+lism-cli create [targetDir] [--template <name|category>] [--lang <ja|en>] [--force]  # templates から新規プロジェクト
 lism-cli init  [--ui-framework <react|astro>] [--ui-dir <path>]  # lism.config ファイルの新規生成
 lism-cli ui    { add <names...> | list }                    # Lism UI コンポーネントの追加
 lism-cli skill { add [skill] | check | update }             # AI エージェント向け SKILL.md 配置
@@ -35,6 +35,10 @@ pnpm dlx lism-cli create --template blog-astro-minimal --lang en ./my-blog
 ```
 
 同じ動作は `pnpm create lism` / `npm create lism@latest` でも呼び出せます（`create-lism` パッケージ経由）。挙動は両者で共通です。
+
+出力先には、新しいディレクトリか空のディレクトリを指定してください。空でない場合は上書きしてよいか確認され、続けると同名のファイルが上書きされます。
+
+**`-f, --force` を付けると、確認なしで出力先の中身をすべて削除してから生成します。** `.git` や自分で置いたファイルも消えるので、既存プロジェクトのディレクトリには使わないでください。
 
 `--lang <ja|en>` は CLIの表示言語に加えて、**生成されるテンプレート本体の言語**にも反映されます。`--lang` を指定しない場合は、対話端末（TTY）ではほかのどの選択よりも先に言語選択プロンプトが表示され、選んだ言語で以降の表示とテンプレート生成が確定します（非対話環境・CI等では `en` にフォールバック）。対応言語版を持つテンプレート（`blog-astro-minimal` / `blog-astro-personal` / `blog-astro-techlog` / `lp-astro-corporate` / `lp-astro-interior` / `lp-astro-ryokan`）では、指定言語のサイト文言・サンプルコンテンツで生成されます。言語版が無いテンプレートは、指定言語に関わらず既存（ベース）の内容で生成されます。
 
@@ -76,6 +80,8 @@ pnpm dlx lism-cli ui add accordion --ref dev
 
 コンポーネントは [`packages/lism-ui/src/components`](https://github.com/lism-css/core/tree/main/packages/lism-ui/src/components) から [giget](https://github.com/unjs/giget) 経由で直接取得されるため、既存コンポーネントの実装を更新するだけでCLI側も自動で追従します。ただし、コンポーネントを追加・削除した場合は `lism-ui` 側で `registry-index.json` を再生成（ビルド時の `gen:registry`）してcommitする必要があります（`ui list` / `ui add --all` が参照するカタログのため）。
 
+既に同名のファイルがある場合は、上書きするか確認されます。`-o, --overwrite` を付けると、コンポーネントと共有ヘルパー（`_helper`）の両方を確認なしで上書きするため、手元で加えた変更は失われます。
+
 `ui` セクションの設定が見つからない状態で `ui add` を実行すると、対話式セットアップが走ります。
 
 ```
@@ -90,9 +96,9 @@ pnpm dlx lism-cli ui add accordion --ref dev
 
 ### AI エージェント向けスキルの配置
 
-同梱スキル（`SKILL.md` ほか一式）を各種AIツールの所定ディレクトリへ展開します。
+スキル（`SKILL.md` ほか一式）をGitHubの `main` ブランチから取得し、各種AIツールの所定ディレクトリへ配置します。`--ref` で取得元のブランチ・タグ・コミットを指定できます。
 
-同梱スキルは以下の3つです：
+配置できるスキルは以下の3つです：
 
 | スキル | 説明 |
 |--------|------|
@@ -113,14 +119,19 @@ pnpm dlx lism-cli skill add --claude --cursor
 # 全ツール
 pnpm dlx lism-cli skill add --all
 
-# 同梱スキルとローカルのファイル差分をチェック（変更 / 追加 / 削除のサマリ表示）
-pnpm dlx lism-cli skill check
+# 配置済みのスキルとGitHub上のスキルの差分をチェック（--verbose でファイル名も表示）
+pnpm dlx lism-cli skill check --verbose
 
-# 上書き更新
+# 3つのスキルをすべて最新版に置き換え
 pnpm dlx lism-cli skill update --claude
 ```
 
-`skill add` は引数なしで実行すると同梱スキルすべてを一括導入し、`skill add <skill>` でスキル名を指定すると、そのスキルだけを配置します。`check` / `update` はスキル引数を取らず、常に同梱スキル全体が対象です。
+`skill add` は引数なしで実行すると3つのスキルをすべて配置し、`skill add <skill>` でスキル名を指定すると、そのスキルだけを配置します。`check` と `update` はスキル名を指定できず、対象も異なります。
+
+- `check`: 配置済みのスキルだけを比較します。
+- `update`: 選んだツールに、未配置のものも含めて3つすべてを配置します。
+
+**`update` と `add --overwrite` は、配置先のスキルのディレクトリを確認なしで丸ごと置き換えます。** 自分で変更したファイルや追加したファイルも消えるため、事前に `skill check --verbose` で差分を確認し、残したいものは別の場所へ移してください。1つのスキルだけを更新する場合は `skill add <skill>` を使うと、差分を確認してから上書きできます。
 
 配置先の対応表（`<skill>` にはスキル名が入ります）：
 

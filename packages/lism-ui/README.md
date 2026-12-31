@@ -15,13 +15,12 @@ All components are based on the layout system and design tokens of Lism CSS.
 
 | Component | Description |
 |-----------|-------------|
-| **Accordion** | Expandable content sections using native `<details>` element |
+| **Accordion** | Animated content sections toggled by a button (use Details for the native element) |
 | **Alert** | Contextual feedback messages with icon and color variants |
 | **Avatar** | Circular image display for user profiles |
 | **Badge** | Small status labels and counters |
 | **Button** | Styled button with variants and sizes |
 | **Callout** | Highlighted content blocks for tips, warnings, and notes |
-| **Chat** | Chat bubble UI for conversational layouts |
 | **Details** | Styled native `<details>` / `<summary>` element |
 | **Modal** | Dialog overlay with backdrop |
 | **NavMenu** | Navigation menu with nested item support |
@@ -31,19 +30,21 @@ All components are based on the layout system and design tokens of Lism CSS.
 | **Tooltip** | Hover / focus hint text positioned with CSS Anchor Positioning |
 | **DummyText** | Placeholder text for prototyping |
 
+Examples that are not part of this package, such as [Chat](https://lism-css.com/en/ui/examples/chat/), are published in the documentation for you to copy into your project.
+
 ## Installation
 
 ```bash
-npm i @lism-css/ui
+npm i @lism-css/ui lism-css
 ```
 
 or
 
 ```bash
-pnpm add @lism-css/ui
+pnpm add @lism-css/ui lism-css
 ```
 
-> `lism-css` is a regular dependency of `@lism-css/ui`, so it is installed automatically — no separate install step needed.
+`lism-css` is also a dependency of `@lism-css/ui`, but your app imports files such as `lism-css/main.css` directly, so install both (pnpm does not let you import packages you have not installed directly).
 
 ## Setup
 
@@ -123,8 +124,6 @@ This package builds on top of a separate core CSS package. The two most relevant
 - **[lism-css](https://www.npmjs.com/package/lism-css)** — Core CSS framework providing layout components (Box, Flex, Stack, Grid, etc.), design tokens, property classes, and the responsive system.
 - **@lism-css/ui** (this package) — Interactive UI components (Accordion, Modal, Tabs, etc.) that extend the core layout system with ready-to-use interface patterns.
 
-`lism-css` is a regular dependency of `@lism-css/ui`, so it is installed automatically.
-
 ## AI Tool Integration
 
 An MCP server is available for AI coding tools to reference Lism CSS documentation:
@@ -137,7 +136,7 @@ For more setup options, see the [lism-css README](https://www.npmjs.com/package/
 
 ## Documentation
 
-For full documentation, visit [lism-css.com](https://lism-css.com).
+For full documentation, visit [lism-css.com/en](https://lism-css.com/en/).
 
 ## License
 

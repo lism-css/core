@@ -150,18 +150,24 @@ Responsive values are set using breakpoint-specific classes and CSS variables:
 **HTML:**
 
 ```html
-<div class="-p:20 -p_sm -p_md" style="--p_sm:var(--s30);--p_md:var(--s40)">
-  <p>Padding changes at sm (480px) and md (800px) breakpoints</p>
+<div class="is--container">
+  <div class="-p:20 -p_sm -p_md" style="--p_sm:var(--s30);--p_md:var(--s40)">
+    <p>Padding changes at sm (480px) and md (800px) breakpoints</p>
+  </div>
 </div>
 ```
 
 **JSX (React / Astro):**
 
 ```jsx
-<Lism p={['20', '30', '40']}>
-  <p>Padding changes at sm (480px) and md (800px) breakpoints</p>
+<Lism isContainer>
+  <Lism p={['20', '30', '40']}>
+    <p>Padding changes at sm (480px) and md (800px) breakpoints</p>
+  </Lism>
 </Lism>
 ```
+
+Responsive values use container queries by default, so an ancestor element needs `is--container` (`isContainer` in JSX). Adding it to the same element does not affect that element's own values.
 
 Default breakpoints: `sm` = 480px, `md` = 800px, `lg` = 1120px (container queries by default).
 

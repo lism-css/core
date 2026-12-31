@@ -46,28 +46,34 @@ This is equivalent to `lism-cli create`.
 
 ### Specify a template
 
-Pass `--template` to skip the interactive prompt and choose a template directly.
+Pass a template name to `--template` to skip template selection. If you also pass the language (`--lang`) and a target directory, creating a project in a new directory runs without any prompts.
 
 <Preview>
   <PreviewCode slot="tab" label="pnpm">
   ```bash frame="none"
-  pnpm create lism@latest --template minimal-astro
+  pnpm create lism@latest --template minimal-astro --lang en ./my-app
   ```
   </PreviewCode>
   <PreviewCode slot="tab" label="npm">
   ```bash frame="none"
-  npm create lism@latest -- --template minimal-astro
+  npm create lism@latest -- --template minimal-astro --lang en ./my-app
   ```
   </PreviewCode>
   <PreviewCode slot="tab" label="yarn">
   ```bash frame="none"
-  yarn create lism --template minimal-astro
+  yarn create lism --template minimal-astro --lang en ./my-app
   ```
   </PreviewCode>
 </Preview>
 
+:::warning
+`--force` deletes everything in the target directory without confirmation before creating the project. Do not use it on an existing project directory.
+:::
+
 
 ### Available templates
+
+The Astro templates require Node.js 22.12 or later.
 
 | Template | Description |
 |---|---|

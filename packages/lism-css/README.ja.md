@@ -151,18 +151,24 @@ Lism CSSは構造化された命名規則をCSSクラスに使用しています
 **HTML:**
 
 ```html
-<div class="-p:20 -p_sm -p_md" style="--p_sm:var(--s30);--p_md:var(--s40)">
-  <p>sm (480px) と md (800px) のブレークポイントでパディングが変化</p>
+<div class="is--container">
+  <div class="-p:20 -p_sm -p_md" style="--p_sm:var(--s30);--p_md:var(--s40)">
+    <p>sm (480px) と md (800px) のブレークポイントでパディングが変化</p>
+  </div>
 </div>
 ```
 
 **JSX (React / Astro):**
 
 ```jsx
-<Lism p={['20', '30', '40']}>
-  <p>sm (480px) と md (800px) のブレークポイントでパディングが変化</p>
+<Lism isContainer>
+  <Lism p={['20', '30', '40']}>
+    <p>sm (480px) と md (800px) のブレークポイントでパディングが変化</p>
+  </Lism>
 </Lism>
 ```
+
+デフォルトではコンテナクエリで切り替わるため、祖先に`is--container`（JSXでは`isContainer`）を付けた要素が必要です。同じ要素に付けても、その要素自身の指定は切り替わりません。
 
 デフォルトブレークポイント: `sm` = 480px、`md` = 800px、`lg` = 1120px（デフォルトでコンテナクエリを使用）。
 

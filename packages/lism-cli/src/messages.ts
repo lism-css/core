@@ -44,8 +44,8 @@ export const messages = {
     en: 'Template or category name to use (e.g. minimal-astro / minimal)',
   },
   'cli.create.opt.force': {
-    ja: '既存ディレクトリを強制上書き',
-    en: 'Overwrite existing directory',
+    ja: '確認なしで出力先の中身をすべて削除してから生成',
+    en: 'Delete everything in the target directory without confirmation, then create',
   },
   'cli.create.opt.ref': {
     ja: 'テンプレート取得元の Git ref（ブランチ / タグ / コミット）',
@@ -116,8 +116,8 @@ export const messages = {
     en: 'Skill name to deploy (all skills if omitted)',
   },
   'cli.skill.add.opt.overwrite': {
-    ja: '確認なしで上書き',
-    en: 'Overwrite without confirmation',
+    ja: '確認なしで配置先を丸ごと置き換え（独自に足したファイルも消える）',
+    en: 'Replace existing skill directories without confirmation (local-only files are removed)',
   },
   'cli.skill.check.description': {
     ja: '配置済みスキルとリモートの差分を確認する',
@@ -128,8 +128,8 @@ export const messages = {
     en: 'Show per-file diffs',
   },
   'cli.skill.update.description': {
-    ja: '配置済みスキルを最新版で上書きする（--overwrite 同等）',
-    en: 'Overwrite installed skills with the latest version (same as --overwrite)',
+    ja: '全スキルを最新版に置き換える（未配置のスキルも追加。add --overwrite と同じ）',
+    en: 'Replace all skills with the latest version, adding missing ones (same as add --overwrite)',
   },
   'cli.skill.opt.ref': {
     ja: 'GitHub の取得元 ref（ブランチ／タグ／コミット）',

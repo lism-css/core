@@ -120,11 +120,15 @@ npx lism-cli skill add lism-css-refactor --claude
 GitHub上のスキルとローカルのファイル差分を確認してから更新できます。
 
 ```bash frame="none"
-# GitHub上のスキルとローカルのファイル差分をチェック（変更 / 追加 / 削除のサマリ表示）
-npx lism-cli skill check
+# 配置済みのスキルとGitHub上のスキルの差分をチェック（--verbose でファイル名も表示）
+npx lism-cli skill check --verbose
 
-# 最新版で上書き
+# 3つのスキルをすべて最新版に置き換え
 npx lism-cli skill update --claude
 ```
 
-`skill check` は配置済みの各ファイルを sha256 で比較し、変更 / 追加 / 削除されたファイルをまとめて表示します。最新情報が気になる場合は [GitHub リポジトリ](https://github.com/lism-css/core/tree/main/skills/lism-css-guide) を直接チェックしてください。
+:::warning
+`skill update` は、指定したツールに3つのスキルをすべて配置します。配置先のディレクトリは確認なしで丸ごと置き換わるため、自分で変更・追加したファイルも消えます。残したいファイルは、先に別の場所へ移してください。1つのスキルだけを更新する場合は `skill add <skill>` を使うと、差分を確認してから上書きできます。
+:::
+
+`skill check` は配置済みのスキルだけを比較し、変更 / 追加 / 削除されたファイルの件数を表示します。`--verbose` を付けるとファイル名も確認できます。最新情報が気になる場合は [GitHub リポジトリ](https://github.com/lism-css/core/tree/main/skills/lism-css-guide) を直接チェックしてください。

@@ -32,8 +32,11 @@ pnpm create lism --template blog-astro-minimal --lang en ./my-blog
 |-----------|------|
 | `-t, --template <name>` | 使用するテンプレート名またはカテゴリ名（例: `minimal-astro` / `minimal`） |
 | `--lang <ja\|en>` | CLIの表示言語と、生成されるテンプレート本体の言語を指定。未指定時は対話端末（TTY）で言語選択プロンプトを表示し、非対話環境では `en` にフォールバック |
-| `-f, --force` | 既存ディレクトリを確認なしで強制上書き |
+| `-f, --force` | **出力先の中身を確認なしですべて削除**してから生成する。`.git` や自分のファイルも消えるので、既存プロジェクトには使わないこと |
+| `--ref <ref>` | テンプレートの取得元にするブランチ・タグ・コミット（既定: `main`） |
 | `-h, --help` | ヘルプ表示 |
+
+Node.js 18 以上で動作します。Astroのテンプレートから生成したプロジェクトの実行には 22.12 以上が必要です。
 
 ## 利用可能なテンプレート
 
@@ -52,7 +55,7 @@ pnpm create lism --template blog-astro-minimal --lang en ./my-blog
 
 ## 補足
 
-- 生成されたプロジェクトの `package.json` にある `dependencies` / `devDependencies` / `peerDependencies` 内の `"workspace:*"` 指定は、ダウンロード時点のnpmレジストリ最新公開バージョン（`^0.23.0` 等）へ自動で置換されます。レジストリへの問い合わせに失敗した場合は、CLIにビルド時点で焼き込まれたバージョンにフォールバックします。
+- 生成されたプロジェクトの `package.json` にある `dependencies` / `devDependencies` / `peerDependencies` 内の `"workspace:*"` 指定は、ダウンロード時点のnpmレジストリ最新公開バージョン（`^1.1.0` 等）へ自動で置換されます。レジストリへの問い合わせに失敗した場合は、CLIにビルド時点で焼き込まれたバージョンにフォールバックします。
 - 生成後、`cd <dir> && npm install` で依存を解決してください。
 
 ## License

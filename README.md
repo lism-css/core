@@ -133,18 +133,24 @@ import { Box, Flex, Stack, Grid, Text, Heading } from 'lism-css/astro';
 **HTML:**
 
 ```html
-<div class="-p:20 -p_sm -p_md" style="--p_sm:var(--s30);--p_md:var(--s40)">
-  <p>Padding changes at sm (480px) and md (800px) breakpoints</p>
+<div class="is--container">
+  <div class="-p:20 -p_sm -p_md" style="--p_sm:var(--s30);--p_md:var(--s40)">
+    <p>Padding changes at sm (480px) and md (800px) breakpoints</p>
+  </div>
 </div>
 ```
 
 **JSX:**
 
 ```jsx
-<Lism p={['20', '30', '40']}>
-  <p>Padding changes at sm (480px) and md (800px) breakpoints</p>
+<Lism isContainer>
+  <Lism p={['20', '30', '40']}>
+    <p>Padding changes at sm (480px) and md (800px) breakpoints</p>
+  </Lism>
 </Lism>
 ```
+
+Responsive values use container queries by default, so an ancestor element needs `is--container` (`isContainer` in JSX). Adding it to the same element does not affect that element's own values.
 
 ## AI Tool Integration
 
@@ -154,7 +160,7 @@ import { Box, Flex, Stack, Grid, Text, Heading } from 'lism-css/astro';
 npx lism-cli skill add
 ```
 
-This installs the bundled skills (`lism-css-guide`, `lism-css-refactor` and `lism-mockup-guide`) into your AI tool's skill directory (e.g. `.claude/skills/` for Claude Code). Pass a skill name like `npx lism-cli skill add lism-css-guide` to install a single skill. Run without tool flags for an interactive prompt, or pass `--claude`, `--cursor`, etc. to target specific tools.
+This fetches three skills (`lism-css-guide`, `lism-css-refactor` and `lism-mockup-guide`) from GitHub and installs them into your AI tool's skill directory (e.g. `.claude/skills/` for Claude Code). Pass a skill name like `npx lism-cli skill add lism-css-guide` to install a single skill. Run without tool flags for an interactive prompt, or pass `--claude`, `--cursor`, etc. to target specific tools.
 
 You can also install the same three skills via [skills.sh](https://skills.sh), picking the ones you need:
 

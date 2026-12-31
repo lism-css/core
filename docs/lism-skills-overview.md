@@ -29,7 +29,7 @@ pnpm dlx lism-cli skill add                    # 対話モード。マーカー�
 pnpm dlx lism-cli skill add lism-css-guide     # skill名を指定（未指定なら全skill）
 pnpm dlx lism-cli skill add --claude --cursor  # 導入先ツールを明示
 pnpm dlx lism-cli skill check --verbose        # 既存配置との差分確認
-pnpm dlx lism-cli skill update --claude        # 配置済みskillを最新版へ上書き
+pnpm dlx lism-cli skill update --claude        # 全skillを最新版で配置（未配置のものも入る）
 ```
 
 | サブコマンド | 引数 | オプション |

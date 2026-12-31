@@ -15,13 +15,12 @@
 
 | コンポーネント | 説明 |
 |---------------|------|
-| **Accordion** | ネイティブ `<details>` 要素を使った展開可能なコンテンツセクション |
+| **Accordion** | ボタンで開閉する、アニメーション付きのコンテンツセクション（ネイティブ要素で開閉する場合は Details） |
 | **Alert** | アイコンとカラーバリエーション付きのコンテキストフィードバックメッセージ |
 | **Avatar** | ユーザープロフィール用の円形画像表示 |
 | **Badge** | 小さなステータスラベルやカウンター |
 | **Button** | バリエーションとサイズ付きのスタイル付きボタン |
 | **Callout** | ヒント、警告、注意書き用のハイライトコンテンツブロック |
-| **Chat** | 会話形式のレイアウト用チャットバブルUI |
 | **Details** | スタイル付きネイティブ `<details>` / `<summary>` 要素 |
 | **Modal** | バックドロップ付きダイアログオーバーレイ |
 | **NavMenu** | ネストアイテム対応のナビゲーションメニュー |
@@ -31,19 +30,21 @@
 | **Tooltip** | CSS Anchor Positioning で配置するホバー / フォーカス時の補足テキスト |
 | **DummyText** | プロトタイピング用のプレースホルダーテキスト |
 
+チャット風の吹き出しなど、パッケージに含まれない実装例は[ドキュメントの Chat](https://lism-css.com/ui/examples/chat/)のように、コピーして使う形で公開しています。
+
 ## インストール
 
 ```bash
-npm i @lism-css/ui
+npm i @lism-css/ui lism-css
 ```
 
 または
 
 ```bash
-pnpm add @lism-css/ui
+pnpm add @lism-css/ui lism-css
 ```
 
-> `lism-css` は `@lism-css/ui` の通常の依存関係（dependencies）なので、別途インストールする必要はありません。
+`lism-css` は `@lism-css/ui` の依存関係にも含まれますが、アプリから `lism-css/main.css` などを直接importするため、一緒にインストールしてください（pnpmでは、直接インストールしていないパッケージはimportできません）。
 
 ## セットアップ
 
@@ -122,8 +123,6 @@ import { Text } from 'lism-css/astro';
 
 - **[lism-css](https://www.npmjs.com/package/lism-css)** — レイアウトコンポーネント（Box、Flex、Stack、Gridなど）、デザイントークン、Property Class、レスポンシブシステムを提供するコアCSSフレームワーク。
 - **@lism-css/ui**（このパッケージ）— コアのレイアウトシステムを拡張し、すぐに使えるインターフェースパターン（Accordion、Modal、Tabsなど）を提供するインタラクティブUIコンポーネント。
-
-`lism-css` は `@lism-css/ui` の通常の依存関係（dependencies）なので、自動的にインストールされます。
 
 ## AIツール連携
 

@@ -46,28 +46,34 @@ Lism CSSを利用するための手順を解説します。
 
 ### テンプレートを指定して実行する
 
-`--template` オプションを付けると、対話プロンプトをスキップしてテンプレートを直接指定できます。
+`--template` でテンプレート名を指定すると、テンプレートの選択を省略できます。言語（`--lang`）と出力先も指定すれば、新しいディレクトリへの生成では何も聞かれません。
 
 <Preview>
   <PreviewCode slot="tab" label="pnpm">
   ```bash frame="none"
-  pnpm create lism@latest --template minimal-astro
+  pnpm create lism@latest --template minimal-astro --lang ja ./my-app
   ```
   </PreviewCode>
   <PreviewCode slot="tab" label="npm">
   ```bash frame="none"
-  npm create lism@latest -- --template minimal-astro
+  npm create lism@latest -- --template minimal-astro --lang ja ./my-app
   ```
   </PreviewCode>
   <PreviewCode slot="tab" label="yarn">
   ```bash frame="none"
-  yarn create lism --template minimal-astro
+  yarn create lism --template minimal-astro --lang ja ./my-app
   ```
   </PreviewCode>
 </Preview>
 
+:::warning
+`--force` を付けると、確認なしで出力先の中身をすべて削除してから生成します。既存プロジェクトのディレクトリには使わないでください。
+:::
+
 
 ### 利用可能なテンプレート
+
+Astro のテンプレートを動かすには、Node.js 22.12 以上が必要です。
 
 | テンプレート | 説明 |
 |---|---|

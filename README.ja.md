@@ -133,18 +133,24 @@ import { Box, Flex, Stack, Grid, Text, Heading } from 'lism-css/astro';
 **HTML:**
 
 ```html
-<div class="-p:20 -p_sm -p_md" style="--p_sm:var(--s30);--p_md:var(--s40)">
-  <p>sm (480px) と md (800px) のブレークポイントでパディングが変化</p>
+<div class="is--container">
+  <div class="-p:20 -p_sm -p_md" style="--p_sm:var(--s30);--p_md:var(--s40)">
+    <p>sm (480px) と md (800px) のブレークポイントでパディングが変化</p>
+  </div>
 </div>
 ```
 
 **JSX:**
 
 ```jsx
-<Lism p={['20', '30', '40']}>
-  <p>sm (480px) と md (800px) のブレークポイントでパディングが変化</p>
+<Lism isContainer>
+  <Lism p={['20', '30', '40']}>
+    <p>sm (480px) と md (800px) のブレークポイントでパディングが変化</p>
+  </Lism>
 </Lism>
 ```
+
+デフォルトではコンテナクエリで切り替わるため、祖先に`is--container`（JSXでは`isContainer`）を付けた要素が必要です。同じ要素に付けても、その要素自身の指定は切り替わりません。
 
 ## AIツール連携
 
@@ -154,7 +160,7 @@ import { Box, Flex, Stack, Grid, Text, Heading } from 'lism-css/astro';
 npx lism-cli skill add
 ```
 
-同梱スキル（`lism-css-guide`・`lism-css-refactor`・`lism-mockup-guide`）を、使用しているAIツールのスキルディレクトリ（例: Claude Codeなら `.claude/skills/`）へ配置します。`npx lism-cli skill add lism-css-guide` のようにスキル名を指定すると個別に配置できます。ツールフラグなしで実行すると対話モードになり、`--claude`、`--cursor` などのフラグでツールを個別指定することもできます。
+3つのスキル（`lism-css-guide`・`lism-css-refactor`・`lism-mockup-guide`）をGitHubから取得し、使用しているAIツールのスキルディレクトリ（例: Claude Codeなら `.claude/skills/`）へ配置します。`npx lism-cli skill add lism-css-guide` のようにスキル名を指定すると個別に配置できます。ツールフラグなしで実行すると対話モードになり、`--claude`、`--cursor` などのフラグでツールを個別指定することもできます。
 
 [skills.sh](https://skills.sh) 経由でも、同じ3つのスキルから必要なものを選んで導入できます。
 

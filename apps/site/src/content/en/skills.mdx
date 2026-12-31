@@ -120,11 +120,15 @@ Destinations shown here use `lism-css-guide` as an example. For the other skills
 You can diff your local files against the skills on GitHub before updating.
 
 ```bash frame="none"
-# Diff the skills on GitHub against local files (shows changed / added / removed summary)
-npx lism-cli skill check
+# Diff installed skills against GitHub (--verbose also lists file names)
+npx lism-cli skill check --verbose
 
-# Overwrite with the latest version
+# Replace all three skills with the latest version
 npx lism-cli skill update --claude
 ```
 
-`skill check` compares each installed file by sha256, then lists the changed / added / removed files. To see the latest changes, check the [GitHub repository](https://github.com/lism-css/core/tree/main/skills/lism-css-guide) directly.
+:::warning
+`skill update` installs all three skills into the tools you specify. It replaces each skill directory without confirmation, so any files you changed or added there are lost. Move anything you want to keep somewhere else first. To update a single skill, use `skill add <skill>`, which shows the differences and asks before overwriting.
+:::
+
+`skill check` compares only the skills you have installed and shows how many files were changed / added / removed. Add `--verbose` to see the file names. To see the latest changes, check the [GitHub repository](https://github.com/lism-css/core/tree/main/skills/lism-css-guide) directly.
