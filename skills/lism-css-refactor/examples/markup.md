@@ -18,7 +18,7 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
 ```jsx
 <div
   className="c--features"
-  style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--s20)' }}
+  style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--s20)' }}
 >
   {items.map((item) => (
     <div
@@ -56,7 +56,7 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
 
 | Before | After | 由来 |
 | --- | --- | --- |
-| `display:grid; grid-template-columns:repeat(3,1fr)` | `<Columns cols={3}>` | Pass2 |
+| `display:grid; grid-template-columns:repeat(3,minmax(0,1fr))` | `<Columns cols={3}>` | Pass2 |
 | `display:flex; flex-direction:column; gap:var(--s15)` | `<Stack g="15">` | Pass2 |
 | `overflow:hidden; aspect-ratio:16/9`の枠 | `<Frame ar="16/9">` | Pass2 |
 | img の`width:100%; height:100%; object-fit:cover` | 削除（`Frame`直下メディアの既定） | Pass9 |
@@ -66,7 +66,8 @@ import { Columns, Stack, Frame, Layer, Center, Heading, Text, WithSide } from 'l
 
 ### 壊さないための注意
 
-- **`cols={3}`は固定3列のまま**。元が固定3列なら見た目・挙動は同じ（✅）。`cols={[1,2,3]}`へのレスポンシブ化は挙動変更なので別提案として⏸（Pass8）。
+- **`Columns`の列幅は`minmax(0, 1fr)`**。元が`repeat(3, 1fr)`の場合は、折り返せない長い語や幅固定の要素があると列幅が変わりうるので⏸で確認する。
+- **`cols={3}`は固定3列のまま**。元が`minmax(0, 1fr)`の固定3列なら見た目・挙動は同じ。`cols={[1,2,3]}`へのレスポンシブ化は挙動変更なので別提案として⏸（Pass8）。
 - `Frame`のfit既定が当たるのは、直下の`img`・`video`・`iframe`だけ。`<picture>`や`<a>`で包まれた画像には当たらないので、元の`width`/`height`/`object-fit`を消さない。
 - `level="3"`は文字列。`level={3}`にしない（[`antipatterns.md#prop-型ミス`](../../lism-css-guide/antipatterns.md#prop-型ミス)）。
 

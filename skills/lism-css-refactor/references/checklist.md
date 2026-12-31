@@ -27,8 +27,8 @@
 - **判定**: Stack/Flex/Cluster/Grid/Columns/Frame/WithSide/Wrapper/Container/Layer/BoxLinkで同じ見た目・挙動にできる→🔧。すでに適切なPrimitive/Trait→✅。DOM順・セマンティクス・JS依存・レスポンシブ挙動が変わる→⏸。独自レイアウト意図が明確→⬜。
 - **直し方**: 手組み構造をPrimitive/Traitへ置き換え、余白・色はLism Props/Property Classへ寄せる。複雑なGrid配置を無理にColumnsへ潰さない。
 - **参照先**: [`primitive-class.md`](../../lism-css-guide/primitive-class.md)、[`trait-class.md`](../../lism-css-guide/trait-class.md)、[`components-core.md`](../../lism-css-guide/components-core.md)、[`antipatterns-layout.md#レイアウト選択ミス`](../../lism-css-guide/antipatterns-layout.md#レイアウト選択ミス)、[`antipatterns-layout.md#frame-未使用のメディア枠手組み`](../../lism-css-guide/antipatterns-layout.md#frame-未使用のメディア枠手組み)、[`antipatterns-layout.md#サイト最外殻を-wrapper-に使う`](../../lism-css-guide/antipatterns-layout.md#サイト最外殻を-wrapper-に使う)。実例は[`../examples/markup.md`](../examples/markup.md)。
-- **NG→OK**: NG=`<div className="c--cards -d:grid -g:20" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>` → OK=`<Columns className="c--cards" cols={3} g="20">`。NG=`<div className="c--media -ov:hidden -ar:16/9"><img /></div>` → OK=`<Frame className="c--media" ar="16/9"><img /></Frame>`。
-- **注意**: Grid→Columnsで複雑なトラック/エリア指定を失わない。Wrapper追加で直下子要素の幅が変わらないか見る。Frameの既定スタイルが当たるのは直下の`img`/`video`/`iframe`だけなので、`<picture>`や`<a>`で包まれた画像の`width`/`height`/`object-fit`は消さない。
+- **NG→OK**: NG=`<div className="c--cards -d:grid -g:20" style={{ gridTemplateColumns: 'repeat(3,minmax(0,1fr))' }}>` → OK=`<Columns className="c--cards" cols={3} g="20">`。NG=`<div className="c--media -ov:hidden -ar:16/9"><img /></div>` → OK=`<Frame className="c--media" ar="16/9"><img /></Frame>`。
+- **注意**: Grid→Columnsで複雑なトラック/エリア指定を失わない。`Columns`の列幅は`minmax(0,1fr)`なので、ただの`1fr`からの置き換えは列幅が変わりうる→⏸。Wrapper追加で直下子要素の幅が変わらないか見る。Frameの既定スタイルが当たるのは直下の`img`/`video`/`iframe`だけなので、`<picture>`や`<a>`で包まれた画像の`width`/`height`/`object-fit`は消さない。
 
 ---
 
@@ -91,7 +91,7 @@
 
 - **見るもの**: 配列/オブジェクトProps、`-{prop}_{bp}`、`--{prop}_{bp}`、`xs`/`xl`キー、固定`gtc="repeat(3,1fr)"`、レスポンシブ値の祖先に`is--container`がない箇所。
 - **判定**: sm/md/lg・祖先isContainerあり→✅。xs誤用など明確なミス→🔧。isContainer追加位置や固定Gridのレスポンシブ化で挙動が変わる→⏸。SCSS設定でmedia query運用が確認済み（`$is_container_query:0`等）→⬜。
-- **直し方**: 標準BPへ直し、必要な祖先へisContainerを追加する。固定3列→`Columns cols={3}`は同等だが、`cols={[1,2,3]}`化は挙動変更なので⏸で確認する。
+- **直し方**: 標準BPへ直し、必要な祖先へisContainerを追加する。`repeat(3,minmax(0,1fr))`の固定3列→`Columns cols={3}`は同等。ただの`1fr`からの置き換えは列幅が変わりうるので⏸（Pass2）。`cols={[1,2,3]}`化も挙動変更なので⏸で確認する。
 - **参照先**: [`responsive.md`](../../lism-css-guide/responsive.md)、[`antipatterns-layout.md#レスポンシブ抜け`](../../lism-css-guide/antipatterns-layout.md#レスポンシブ抜け)、[`antipatterns-layout.md#レスポンシブ配列の冗長指定`](../../lism-css-guide/antipatterns-layout.md#レスポンシブ配列の冗長指定)、[`trait-class/is--container.md`](../../lism-css-guide/trait-class/is--container.md)、[`primitive-class.md#カラムレイアウト-primitive-の使い分けガイド`](../../lism-css-guide/primitive-class.md#カラムレイアウト-primitive-の使い分けガイド)。
 - **NG→OK**: NG=`<Box p={{ xs: 10, sm: 20 }}>` → OK=`<Box p={{ base: 10, sm: 20 }}>`（最小サイズの値は`base`。`xs`は既定で無効）。
 - **注意**: isContainerを置く位置でコンテナ幅・発火タイミングが変わる。重複配列を単一値に潰すと、breakpointごとの差分を消してしまう。

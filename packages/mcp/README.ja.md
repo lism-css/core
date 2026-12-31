@@ -56,7 +56,7 @@ claude mcp add lism-css -- npx -y @lism-css/mcp
 
 ### Windsurf
 
-以下をMCPの設定ファイルに追加します。設定ファイルの場所は[Windsurfの公式ドキュメント](https://docs.windsurf.com/windsurf/cascade/mcp)で確認してください。
+以下をMCPの設定ファイルに追加します。
 
 ```json
 {

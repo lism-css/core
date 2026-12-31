@@ -14,16 +14,17 @@
 | `pnpm screenshot:templates` | 各テンプレをbuild→previewし、新規ぶんだけ撮影（公開用のみ） |
 | `pnpm screenshot:templates:force` | 全テンプレを再撮影。公開用とbaselineの両方を上書き |
 | `pnpm screenshot:templates:compare` | baselineと比較（初回はbaseline生成） |
-| `pnpm screenshot:templates:update` | 差分テンプレのbaselineと公開用画像を更新 |
+| `pnpm screenshot:templates:update` | 差分テンプレのbaselineと公開用画像を更新。**対象を絞らないとblogも含まれ、日本語版の画像が英語の画面に置き換わりうる** |
+| `pnpm --filter lism-site screenshot:templates -- --update` | 上と同じ更新を、ビルドし直してから行う。全件やblogの更新にはこちらを使う |
 
-対象の絞り込みは`--target=<package名|相対パス>`（`lp-astro`、`lp/astro`など。`lism-cli create`で選ぶテンプレ名の`lp-astro-corporate`等は使えない）、既存`dist/`を使うなら`--no-build`。`screenshots.config.json`の`port`を別プロセスが占有しているときは`--port=<port>`で全テンプレのpreviewポートを上書きできる。
+対象の絞り込みは`--target=<package名|相対パス>`（`lp-astro`、`lp/astro`など。`lism-cli create`で選ぶテンプレ名の`lp-astro-corporate`等は使えない）、既存`dist/`を使うなら`--no-build`（blogでは使わない。`dist/`に英語版が残っていると、日本語版として撮影される）。`screenshots.config.json`の`port`を別プロセスが占有しているときは`--port=<port>`で全テンプレのpreviewポートを上書きできる。
 
 Astro 7の`astro preview`はAIエージェント環境を検出するとバックグラウンドのデーモンとして起動し、`astro preview stop`で止める方式になる。スクリプトは判定に使われる環境変数を外して前面で起動するので、エージェントから実行しても撮影後にサーバーが残らない。残った場合は各テンプレのディレクトリで`pnpm exec astro preview stop`を実行する。
 
 ```bash
 pnpm --filter lism-site screenshot:templates -- --target=minimal-astro
 pnpm --filter lism-site screenshot:templates -- --compare --target=lp-astro
-pnpm --filter lism-site screenshot:templates -- --no-build
+pnpm --filter lism-site screenshot:templates -- --no-build --target=lp-astro
 ```
 
 
@@ -89,7 +90,7 @@ templates/blog/astro/minimal/
 ## 運用フロー
 
 1. テンプレを変更した: `compare`で意図しない崩れがないか確認する。
-2. 差分が意図どおり: `update`でbaselineと公開用を更新してコミットする。`update`は`--no-build`で動くので、`langShots`のあるblogでは使わない。`compare`の後の`dist/`は英語版のままで、日本語版の画像が英語の画面に置き換わる。blogは次のコマンドで、日本語版をビルドし直して更新する。
+2. 差分が意図どおり: `update`でbaselineと公開用を更新してコミットする。`update`は`--no-build`で動くので、`langShots`のあるblogでは使わない。`compare`の後の`dist/`は英語版のままで、日本語版の画像が英語の画面に置き換わる。全件やblogの更新は、日本語版からビルドし直す次のコマンドで行う（全件なら`--target`を外す）。
    ```bash
    pnpm --filter lism-site screenshot:templates -- --update --target=blog-astro-minimal
    ```

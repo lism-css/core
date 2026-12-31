@@ -182,8 +182,8 @@ export const messages = {
     en: 'Target directory:',
   },
   'create.confirmOverwrite': {
-    ja: '{dir} は既に存在し、空ではありません。上書きしますか？',
-    en: '{dir} already exists and is not empty. Overwrite?',
+    ja: '{dir} は空ではありません。続けると、同名のファイルは上書きされ、一部の既存ファイルやディレクトリは削除されます。続けますか？',
+    en: '{dir} is not empty. Continuing overwrites files with the same name and deletes some existing files and directories. Continue?',
   },
   'create.aborted': {
     ja: '中断しました。',

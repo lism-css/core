@@ -36,6 +36,12 @@ pnpm create lism --template blog-astro-minimal --lang en ./my-blog
 | `--ref <ref>` | テンプレートの取得元にするブランチ・タグ・コミット（既定: `main`） |
 | `-h, --help` | ヘルプ表示 |
 
+出力先には、新しいディレクトリか空のディレクトリを指定してください。空でない場合は続けてよいか確認されます。続けると、`--force` を付けなくても次のファイルが失われます。
+
+- テンプレートと同じ名前のファイル（上書き）
+- `screenshots/`、`.lang/`、`screenshots.config.json`（削除）
+- LPのテンプレート（`lp-astro-*`）では、`src/pages/` や `src/components/` など、テンプレートが使う `src/` 内のディレクトリにあるサブディレクトリ（削除）
+
 Node.js 18 以上で動作します。Astroのテンプレートから生成したプロジェクトの実行には 22.12 以上が必要です。
 
 ## 利用可能なテンプレート

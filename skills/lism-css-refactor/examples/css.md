@@ -59,7 +59,9 @@
 
 ```css
 .c--card { padding: var(--s20); background: var(--base); border-radius: var(--bdrs--20); }
-.c--card:hover { background: var(--base-2); }
+@media (any-hover: hover) {
+  .c--card:hover { background: var(--base-2); }
+}
 ```
 
 ```jsx
@@ -76,6 +78,7 @@
 
 ### 壊さないための注意
 
+- `hov` Propsのhoverは`@media (any-hover: hover)`の中だけで効く。元が条件なしの`:hover`なら、タッチ端末でタップ後に色が残る挙動などが変わるので⏸で確認する。
 - Beforeに`transition`が無ければ、hov Propsへ移した後も即時切替のまま（見た目・挙動は変わらない）。**`hasTransition`を足すとアニメーションが付き挙動が変わる**ので、意図がある時だけ別提案として⏸。
 - 擬似要素・複雑な子孫セレクタを伴うhoverはCSSに残す。
 
