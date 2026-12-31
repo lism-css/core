@@ -25,9 +25,9 @@ AI が Lism CSS のコードを生成する際に間違いやすい記法と、�
 - [Astro/React Primitive を使わず素の HTML で組む](./antipatterns-layout.md#astroreact-primitive-を使わず素の-html-で組む)
 - [ボタン装飾を reset から自作する](./antipatterns-layout.md#ボタン装飾を-reset-から自作する)
 - [`Frame` 未使用のメディア枠手組み](./antipatterns-layout.md#frame-未使用のメディア枠手組み)
-- [全面リンクの手組み（`BoxLink` 未使用）](./antipatterns-layout.md#全面リンクの手組みboxlink-未使用)
+- [全体リンクの手組み（`BoxLink` 未使用）](./antipatterns-layout.md#全体リンクの手組みboxlink-未使用)
 - [primitive 既定値の重複指定](./antipatterns-layout.md#primitive-既定値の重複指定)
-- [サイト最外殻を `Wrapper` に使う](./antipatterns-layout.md#サイト最外殻を-wrapper-に使う)
+- [サイト全体を `Wrapper` で囲む](./antipatterns-layout.md#サイト全体を-wrapper-で囲む)
 - [row 方向の `Flex` / `Cluster` 直下に `Wrapper` を置く](./antipatterns-layout.md#row-方向の-flex--cluster-直下に-wrapper-を置く)
 - [セクション外殻を `Flex` + `min-h` で組む](./antipatterns-layout.md#セクション外殻を-flex--min-h-で組む)
 - [標準 HTML 属性を `exProps` に入れる](./antipatterns-layout.md#標準-html-属性を-exprops-に入れる)
@@ -65,13 +65,13 @@ AI が Lism CSS のコードを生成する際に間違いやすい記法と、�
 | `font-size: 13px` を直書き | `font-size: var(--fz--xs)` または Props で `fz="xs"` | フォントサイズは調和数列スケール。固定値は避ける |
 | `letter-spacing: 0.02 / 0.12 / 0.14 / 0.18 / 0.2 / 0.24em` を散在 | `--lts--xs/-s/-l/-xl` を使う、または独自の `--lts--*` を `global.css` で追加 | デフォルトの `lts` トークンは `base/xs/s/l/xl` のみ。多種混在はデザイントークンとして不健全 |
 
-### 実測pxの包括例外化（例外の自作）
+### 実測したpx値をまとめて例外扱いする
 
 「正確に再現して」等のユーザー指示を根拠に「ページ固有の実測値として採用」のような例外カテゴリを自作し、実測pxを一括採用してはいけない。`✅例外`にできるのは下記「直書きしてよい例外」に該当する場合だけで、ユーザー指示や実測値であることは根拠にならない。
 
 | NG | OK | 理由 |
 | --- | --- | --- |
-| 実装プランに「『正確に再現』に基づくページ固有実測値として採用」と書き、実測pxを一括直書きして自分で✅ | 入力が画像のみなら最寄りトークンへ丸める（丸め先は`tokens.md`で照合）。px固定が必要と判断したら、その方針自体を⏸にする | 例外の許可リストに新カテゴリを自作しない。包括免除は値照合そのものを消す |
+| 実装プランに「『正確に再現』に基づくページ固有実測値として採用」と書き、実測pxを一括直書きして自分で✅ | 入力が画像のみなら最寄りトークンへ丸める（丸め先は`tokens.md`で照合）。px固定が必要と判断したら、その方針自体を⏸にする | 例外の許可リストに新カテゴリを自作しない。実測値をすべて例外扱いすると、トークンとの照合を省いてしまう |
 
 ### 直書きしてよい例外
 
@@ -91,7 +91,7 @@ AI が Lism CSS のコードを生成する際に間違いやすい記法と、�
 | `.c--tag { font-size: var(--fz--xs); padding: var(--s10); background: var(--base-2); border-radius: var(--bdrs--10); }` | `<span class="c--tag -fz:xs -p:10 -bgc:base-2 -bdrs:10">` |
 | `.c--eyebrow { font-size: var(--fz--2xs); color: var(--text-2); text-transform: uppercase; }` | `<span class="c--eyebrow -fz:2xs -c:text-2 -tt:uppercase">` |
 
-CSS に残すのは、基本的には　`::before` / `> li` などの「Primitive / Trait / Property Class で書けないセレクタ」を伴う宣言。単一要素への装飾束は呼び出し側マークアップに移す。
+CSS に残すのは、基本的には `::before` / `> li` などの「Primitive / Trait / Property Class で書けないセレクタ」を伴う宣言。1つの要素にだけ適用するスタイルは、呼び出し側のマークアップに移す。
 
 なお、CSS が空になっても本体クラス `c--{name}` は何のパーツかを示す名前としてマークアップに残して構わない（→ [css-rules.md の Custom Class](./css-rules.md#custom-classc--)）。Element（`c--{name}_{element}`）は CSS で参照しなくなったら外す（→ [CSS の無い Element クラスを付ける](./antipatterns-layout.md#css-の無い-element-クラスを付ける)）。
 

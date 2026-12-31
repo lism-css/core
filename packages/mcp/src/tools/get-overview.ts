@@ -7,7 +7,7 @@ import { markdownResponse, loadFailureError, READ_ONLY_ANNOTATIONS } from '../li
  * SKILL.md から MCP でも意味を持つ節だけを抜き出す。
  * 実装フロー・判定記号・C0–C8・実行レベル・提出前セルフチェックはスキル（ファイル参照と `.lism/` 保存）前提の作業手順なので含めない。
  */
-const SKILL_SECTIONS = ['最小ゲート', '資料確認トリガー', '目的別実装ガイド', 'クラス単位の詳細リファレンス'] as const;
+const SKILL_SECTIONS = ['必ず守るルール', '資料確認トリガー', '目的別実装ガイド', 'クラス単位の詳細リファレンス'] as const;
 
 /** 抜き出した節に残るガイドファイル名・判定記号を MCP ツールへ読み替えるための案内。 */
 const TOOL_ROUTING = `## Looking up details with this MCP server
@@ -53,7 +53,7 @@ export function registerGetOverview(server: McpServer): void {
     'get_overview',
     {
       description:
-        'Get an overview of the lism-css framework: core rules (minimum gates), which reference to look up before writing what, primitive/component selection by goal, class inventory, CSS layers, and breakpoints.\n' +
+        'Get an overview of the lism-css framework: core rules, which reference to look up before writing what, primitive/component selection by goal, class inventory, CSS layers, and breakpoints.\n' +
         'Use this as your FIRST call when starting any lism-css task — it provides the foundational context needed to use other tools effectively.\n' +
         'Do NOT use this to look up specific components (use get_component), individual props (use get_props_system), or design tokens (use get_tokens).\n' +
         'The response is Markdown reference material. Use it as context for your answer or implementation; do not paraphrase rules or invent class names, props, or token values that are not in it.',

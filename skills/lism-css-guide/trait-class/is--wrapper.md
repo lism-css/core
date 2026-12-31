@@ -44,7 +44,7 @@
 }
 ```
 
-- `--contentSize` の初期値は `var(--sz--m, 100%)`（`m` 相当）。`-contentSize:s` / `-contentSize:m` / `-contentSize:l` / `-contentSize:xl` のプリセットクラスは `contentSize` Prop の auto-generated 出力から props 層へ自動生成される
+- `--contentSize` の初期値は `var(--sz--m, 100%)`（`m` 相当）。`contentSize` のプリセット値に対応するクラス（`-contentSize:s` / `-contentSize:m` / `-contentSize:l` / `-contentSize:xl`）は自動生成される
 - `inline-size: 100%` により、自然幅が `--contentSize` 未満の要素（短い段落、`<table>` など）も常に親幅まで広げてから `max-inline-size` で制限される。これにより `l--stack` などの flex 縦並び配下でも横幅が揃い、ガタつきが起きない
 - `<table>` を直下に置くと内容依存の自然幅にはならず、常に wrapper 幅まで広がる。テーブルの自然幅を保ちたい場合は `is--wrapper` を直接の親にしないように、間に別の要素を挟む
 

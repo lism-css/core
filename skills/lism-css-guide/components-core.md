@@ -144,7 +144,7 @@ import { Lism, Box, Flex, Stack, Grid, Text, Media } from 'lism-css/astro';
 <Lism p bdrs>...</Lism>
 // 出力 → <div class="-p -bdrs">...</div>
 
-// `:` で強制ユーティリティクラス化
+// `:` を付けて Property Class を強制的に出力
 <Lism p=':hoge'>...</Lism>
 // 出力 → <div class="-p:hoge">...</div>
 

@@ -44,7 +44,7 @@ describe('MCP Tools (integration)', () => {
     expect(text).toContain('# Lism CSS 実装ガイド');
     expect(text).toContain('`@lism-css/mcp`の更新');
     expect(text).toContain('## Looking up details with this MCP server');
-    expect(text).toContain('## 最小ゲート');
+    expect(text).toContain('## 必ず守るルール');
     expect(text).toContain('## 資料確認トリガー');
     expect(text).toContain('## 目的別実装ガイド');
     expect(text).toContain('## クラス単位の詳細リファレンス');
@@ -60,7 +60,7 @@ describe('MCP Tools (integration)', () => {
     expect(text).not.toContain('## 実装フロー');
     expect(text).not.toContain('## 判定記号');
     expect(text).not.toContain('## 実装前チェック項目');
-    expect(text).not.toContain('## 事前チェック実行レベル');
+    expect(text).not.toContain('## 実装前チェックの実行レベル');
     expect(text).not.toContain('## 提出前セルフチェック');
     expect(text).not.toContain('実行レベル');
     expect(text).not.toContain('.lism/');

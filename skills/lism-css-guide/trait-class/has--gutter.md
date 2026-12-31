@@ -1,6 +1,6 @@
 # has--gutter
 
-要素の左右に、サイト共通の gutter（余白）を適用する Trait クラス。`padding` 系ユーティリティとは別に、「サイト全体で統一した左右余白」を確保したい時に使う。
+要素の左右に、サイト共通の gutter（余白）を適用する Trait クラス。`padding` 系の Property Class とは別に、「サイト全体で統一した左右余白」を確保したい時に使う。
 
 - Lism props: `hasGutter`（`<Lism hasGutter>` 等）
 

@@ -110,7 +110,7 @@ packages/mcp/
 
 参照系ツール（get_overview, get_tokens, get_props_system, get_component, get_guide）はMarkdownを返却します。クライアントはその内容を回答や実装の参照資料として使い、資料にないクラス名・Prop・トークン値を創作しません。
 
-`get_overview`はSKILL.mdから冒頭、最小ゲート、資料確認トリガー、目的別実装ガイド、クラス単位の詳細リファレンスを抽出します。そこにMCPツールへの読み替え案内、css-rules.mdのCSS Layer構造、responsive.mdのブレイクポイントを加えます。実装フロー、判定記号の独立した節、C0–C8、実行レベル、提出前セルフチェック、`.lism/`保存、lism-cli skillの案内は含めません。読み替え案内には、抽出された規則で使う🔁/⏸/✅例外の意味を短く含めます。
+`get_overview`はSKILL.mdから冒頭、「必ず守るルール」、資料確認トリガー、目的別実装ガイド、クラス単位の詳細リファレンスを抽出します。そこにMCPツールへの読み替え案内、css-rules.mdのCSS Layer構造、responsive.mdのブレイクポイントを加えます。実装フロー、判定記号の独立した節、C0–C8、実行レベル、提出前セルフチェック、`.lism/`保存、lism-cli skillの案内は含めません。読み替え案内には、抽出された規則で使う🔁/⏸/✅例外の意味を短く含めます。
 
 `get_component`はprimitives/およびtrait-class/配下の個別ファイルを第一候補として解決します。初回呼び出し時に各ファイルの先頭見出し（例: `# l--flex / \`<Flex>\``）をパースしてクラス名・コンポーネント名のalias mapを構築し、`Flex`/`<Flex>`/`l--flex`/`flex`などの表記揺れを同一視します。個別のTraitクラスは`is--*`と`has--*`のどちらもこの経路で取得できます。
 

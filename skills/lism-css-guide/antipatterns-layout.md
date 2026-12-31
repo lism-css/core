@@ -9,9 +9,9 @@
 - [Astro/React Primitive を使わず素の HTML で組む](#astroreact-primitive-を使わず素の-html-で組む)
 - [ボタン装飾を reset から自作する](#ボタン装飾を-reset-から自作する)
 - [`Frame` 未使用のメディア枠手組み](#frame-未使用のメディア枠手組み)
-- [全面リンクの手組み（`BoxLink` 未使用）](#全面リンクの手組みboxlink-未使用)
+- [全体リンクの手組み（`BoxLink` 未使用）](#全体リンクの手組みboxlink-未使用)
 - [primitive 既定値の重複指定](#primitive-既定値の重複指定)
-- [サイト最外殻を `Wrapper` に使う](#サイト最外殻を-wrapper-に使う)
+- [サイト全体を `Wrapper` で囲む](#サイト全体を-wrapper-で囲む)
 - [row 方向の `Flex` / `Cluster` 直下に `Wrapper` を置く](#row-方向の-flex--cluster-直下に-wrapper-を置く)
 - [セクション外殻を `Flex` + `min-h` で組む](#セクション外殻を-flex--min-h-で組む)
 - [標準 HTML 属性を `exProps` に入れる](#標準-html-属性を-exprops-に入れる)
@@ -86,9 +86,9 @@ Astro/Reactで実装しているのに、`lism-css/astro`や`lism-css/react`のP
 
 `object-fit:contain`や`object-position`など既定と違う意図がある場合だけ、差分として追加する。
 
-## 全面リンクの手組み（`BoxLink` 未使用）
+## 全体リンクの手組み（`BoxLink` 未使用）
 
-カード等のボックス全体をリンク化する時は`BoxLink`/`is--boxLink`に任せる。absolute配置の擬似要素やオーバーレイ`<a>`で全面リンクを手組みしない。
+カード等のボックス全体をリンク化する時は`BoxLink`/`is--boxLink`に任せる。absolute配置の擬似要素やオーバーレイ`<a>`で全体リンクを手組みしない。
 
 | NG | OK | 理由 |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ Primitiveが既に持つCSSと同じ値を、Lism Props/Property Classで重ね�
 
 プロジェクトCSSでPrimitive既定を上書きしている場合や、既定と違う意図的上書きの場合は例外として残す。
 
-## サイト最外殻を `Wrapper` に使う
+## サイト全体を `Wrapper` で囲む
 
 `Wrapper`/`is--wrapper`は幅制限したい直下領域に使う。サイト全体の最外殻やbody直下の領域分けには使わない。最外殻は`c--siteWrapper`などの領域名クラスで扱い、幅制限が必要な内側だけ`Wrapper`にする。
 

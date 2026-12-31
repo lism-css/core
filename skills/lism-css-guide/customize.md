@@ -74,7 +74,7 @@ import 'lism-css/main_no_layer.css';
 
 ### `$props` の個別カスタマイズ
 
-各 Property Class について、出力するブレイクポイントを絞ったり、ユーティリティクラスを追加したりできます。
+プロパティごとに、Property Class を出力するブレイクポイントを絞ったり、独自の値に対応するクラスを追加したりできます。
 
 ```scss
 @use '../path-to/node_modules/lism-css/src/scss/setting' with (
@@ -196,7 +196,7 @@ export default {
     // Property Class の出力をカスタマイズ
   },
   tokens: {
-    // トークンを { key: value } の値マップで定義（CSS変数の値出力・ユーティリティ生成・props受理を一括）
+    // トークンを { key: value } で定義し、CSS 変数・Property Class・props にまとめて反映
   },
   traits: {
     // Trait（is--* / has--*）用の props を追加
@@ -264,11 +264,11 @@ export default {
 
 ## 追加スタイルを読み込ませる方法
 
-`lism.config.js` で props を増やしただけでは、対応するユーティリティクラスのスタイルが必要になります。構成によって反映方法が異なります。`traits` はクラス名だけを追加するため、`is--*` のスタイルはどの構成でも手動追記 / SCSS で用意します。
+`lism.config.js` で props を追加したら、対応する Property Class のスタイルも読み込む必要があります。構成によって反映方法が異なります。`traits` はクラス名だけを追加するため、`is--*` のスタイルはどの構成でも手動追記 / SCSS で用意します。
 
 ### Vite / Astro（統合プラグイン使用時）は自動反映（手動ビルド不要）
 
-`@lism-css/plugin` の統合プラグインを登録している場合、`lism.config.js` に props / tokens を追加すると、**dev サーバ / ビルドの CSS に自動反映されます**。手動追記や `npx lism-css build` は不要で、dev 中の変更は HMR で CSS と型 `.d.ts` が追従します。`tokens` に書いた値は CSS 変数の定義（`:root { --lts--2xl: .5em }`）・ユーティリティクラス・props 受理がまとめて反映されるため、`global.css` への手書きも不要です（既定値の上書きも可）。
+`@lism-css/plugin` の統合プラグインを登録している場合、`lism.config.js` に props / tokens を追加すると、**dev サーバ / ビルドの CSS に自動反映されます**。手動追記や `npx lism-css build` は不要で、dev 中の変更は HMR で CSS と型 `.d.ts` が追従します。`tokens` に値を追加すると、CSS 変数（`:root { --lts--2xl: .5em }`）と対応する Property Class が生成され、props でもその値を指定できます。`global.css` への手書きは不要です（既定値の上書きも可）。
 
 軽微な追加であれば、props を増やさず Lism Props の `:value` 記法（→ [property-class.md](./property-class.md)）と `global.css` への手書きだけで済ませることもできます。
 
@@ -304,7 +304,7 @@ npx lism-css build --full   # full.css / full_no_layer.css も生成
 ```
 
 > **注意**:
-> - `tokens` の値は CLI ビルドでも CSS 変数とユーティリティクラスの両方が出力されます。値が `'-'` のキーはカタログ登録のみで `:root` 宣言を出力しません（`flow` や `bdrs.inner` のように実値を手書きSCSS側へ置くもの）。
+> - `tokens` の値は CLI ビルドでも CSS 変数と Property Class の両方が出力されます。値が `'-'` のキーはカタログ登録のみで `:root` 宣言を出力しません（`flow` や `bdrs.inner` のように実値を手書きSCSS側へ置くもの）。
 > - `lism-css` パッケージ自体を上書きする処理のため、**パッケージ更新ごとに再実行**が必要です。
 
 ### 手動で CSS を追記
