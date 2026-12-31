@@ -20,7 +20,7 @@
 pnpm dev         # 開発サーバー
 pnpm build       # フルビルド（React + CSS）
 pnpm build:js    # React のみ（Vite + tsc）
-pnpm build:css   # CSS のみ
+pnpm build:css:only # CSS のみ（build:css は React も含めてビルドする）
 pnpm lint:style  # SCSS/CSS リント
 ```
 
@@ -42,15 +42,12 @@ pnpm lint:style  # SCSS/CSS リント
 
 ```
 components/ComponentName/
-├── ComponentName.jsx  # メインコンポーネント
-├── getProps.js        # Props 処理ロジック（一部コンポーネントのみ）
-└── index.js           # エクスポート
+├── ComponentName.tsx          # メインコンポーネント
+├── ComponentName.stories.tsx  # Storybook
+└── index.ts                   # エクスポート
 ```
 
-- `layout/` サブディレクトリに Box, Flow, Flex, Cluster, Stack, Grid, AutoColumns, SwitchColumns, WithSide, Center, Columns, Frame がある
-- `state/` サブディレクトリに Container, Wrapper, Layer, BoxLink がある
-- `atomic/` サブディレクトリに Icon, Divider, Spacer, Decorator がある
-- `Lism` コアコンポーネントは `.tsx` / `.ts` で実装されている
+- `layout/`（`l--`）・`state/`（`is--`）・`atomic/`（`a--`）に分かれている。公開する部品の一覧は `src/components/index.ts`
 - `Icon` など一部を除き、全コンポーネントは基本的に `Lism` を継承し、`getLismProps()` で Props を処理
 
 
@@ -60,7 +57,7 @@ React の props を CSS クラス・スタイルに変換：
 
 | 種類 | 例 |
 |------|-----|
-| レスポンシブ | `p={{base: '20', md: '30'}}` または `p={['20', null, '30']}`（ユーザーが使うのは後者で、前者はシステム処理用） |
+| レスポンシブ | `p={['20', null, '30']}` または `p={{base: '20', md: '30'}}`（どちらも公開 API。`xs` は後者でだけ指定できる） |
 | Property Class | `-p:20`, `-bgc:base-2` |
 | ブレークポイント | `-p_sm`, `-g_md` |
 | 処理が特殊な props | `hov`（hover）, `bd`（border） |

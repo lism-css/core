@@ -1,4 +1,4 @@
-基準日: 2026-10-30・コミットcd1e474d1
+基準日: 2026-12-31・コミット1fcb0db1e
 
 # テンプレート スクリーンショット
 
@@ -16,7 +16,7 @@
 | `pnpm screenshot:templates:compare` | baselineと比較（初回はbaseline生成） |
 | `pnpm screenshot:templates:update` | 差分テンプレのbaselineと公開用画像を更新 |
 
-対象の絞り込みは`--target=<slug|相対パス>`、既存`dist/`を使うなら`--no-build`。`screenshots.config.json`の`port`を別プロセスが占有しているときは`--port=<port>`で全テンプレのpreviewポートを上書きできる。
+対象の絞り込みは`--target=<package名|相対パス>`（`lp-astro`、`lp/astro`など。`lism-cli create`で選ぶテンプレ名の`lp-astro-corporate`等は使えない）、既存`dist/`を使うなら`--no-build`。`screenshots.config.json`の`port`を別プロセスが占有しているときは`--port=<port>`で全テンプレのpreviewポートを上書きできる。
 
 Astro 7の`astro preview`はAIエージェント環境を検出するとバックグラウンドのデーモンとして起動し、`astro preview stop`で止める方式になる。スクリプトは判定に使われる環境変数を外して前面で起動するので、エージェントから実行しても撮影後にサーバーが残らない。残った場合は各テンプレのディレクトリで`pnpm exec astro preview stop`を実行する。
 
@@ -89,8 +89,11 @@ templates/blog/astro/minimal/
 ## 運用フロー
 
 1. テンプレを変更した: `compare`で意図しない崩れがないか確認する。
-2. 差分が意図どおり: `update`でbaselineと公開用を更新してコミットする。
-3. テンプレを追加した: サイト一覧とCLIの配信対象になるよう、[CLIガイド](./cli-guide.md#テンプレ運用)に従って`templates/manifest.ts`へ登録する。直下に`screenshots.config.json`を作り、`pnpm screenshot:templates`で撮影してコミットする。
+2. 差分が意図どおり: `update`でbaselineと公開用を更新してコミットする。`update`は`--no-build`で動くので、`langShots`のあるblogでは使わない。`compare`の後の`dist/`は英語版のままで、日本語版の画像が英語の画面に置き換わる。blogは次のコマンドで、日本語版をビルドし直して更新する。
+   ```bash
+   pnpm --filter lism-site screenshot:templates -- --update --target=blog-astro-minimal
+   ```
+3. テンプレを追加した: サイト一覧とCLIの配信対象になるよう、[CLIガイド](./cli-guide.md#テンプレ運用)に従って`templates/manifest.ts`へ登録する。直下に`screenshots.config.json`を作り（`shots`には`top`、LPは各variant名の撮影が必須。無いとサイトのビルドが失敗する）、`pnpm screenshot:templates`で撮影してコミットする。
 4. 全部撮り直す: `force`。
 5. en版を用意する: LPは`shots`に`en/*`、blogは`langShots.en`を追加し、`pnpm screenshot:templates`で`screenshots/en/`を撮影してコミットする。
 

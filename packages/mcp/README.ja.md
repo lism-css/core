@@ -25,7 +25,7 @@ AIツール（Claude Code, Cursor 等）が、インストールされている�
 - 「`-g:5` ってどういうクラス？」→ `get_props_system(prop: "-g:5")`
 - 「`fz` に対応するCSSプロパティは？」→ `get_props_system(prop: "font-size")`
 - 「Accordionコンポーネントの使い方は？」→ `get_component(name: "Accordion")`
-- 「UIコンポーネントだけ見たい」→ `get_component(name: "Accordion", package: "@lism-css/ui")`
+- 「`@lism-css/ui` のButtonの使い方だけ見たい」→ `get_component(name: "Button", package: "@lism-css/ui")`
 - 「CSSレイヤー構造を教えて」→ `get_guide(topic: "css-rules")`
 - 「レスポンシブ対応の方法を教えて」→ `get_guide(topic: "responsive")`
 - 「ガイドだけ検索」→ `search_docs(query: "レスポンシブ", category: "guide")`
@@ -56,7 +56,7 @@ claude mcp add lism-css -- npx -y @lism-css/mcp
 
 ### Windsurf
 
-`.windsurf/mcp.json`:
+以下をMCPの設定ファイルに追加します。設定ファイルの場所は[Windsurfの公式ドキュメント](https://docs.windsurf.com/windsurf/cascade/mcp)で確認してください。
 
 ```json
 {

@@ -14,7 +14,7 @@
 
 ### `lp/astro/ryokan`
 
-対象は日本語版の`src/pages/ryokan/index.astro`、英語版の`src/pages/en/ryokan/index.astro`、共有スタイルの`src/pages/ryokan/_style.css`。
+対象は日本語版の`src/pages/ryokan/index.astro`、英語版の`src/pages/en/ryokan/index.astro`、共有スタイルの`src/pages/ryokan/_style.css`、各言語の部品の`src/components/ryokan/`と`src/components/en/ryokan/`。
 
 | 対象 | 日本語版 | 英語版 |
 | --- | --- | --- |

@@ -25,7 +25,7 @@ Enables AI tools (Claude Code, Cursor, etc.) to accurately reference Lism CSS do
 - "What does the class `-g:5` mean?" → `get_props_system(prop: "-g:5")`
 - "What CSS property does `fz` correspond to?" → `get_props_system(prop: "font-size")`
 - "How do I use the Accordion component?" → `get_component(name: "Accordion")`
-- "Show me only UI components" → `get_component(name: "Accordion", package: "@lism-css/ui")`
+- "Show me the Button in `@lism-css/ui`" → `get_component(name: "Button", package: "@lism-css/ui")`
 - "How does the CSS layer structure work?" → `get_guide(topic: "css-rules")`
 - "How does responsive design work?" → `get_guide(topic: "responsive")`
 - "Search only guide docs" → `search_docs(query: "responsive", category: "guide")`
@@ -56,7 +56,7 @@ claude mcp add lism-css -- npx -y @lism-css/mcp
 
 ### Windsurf
 
-`.windsurf/mcp.json`:
+Add the following to your MCP config file. See the [official Windsurf documentation](https://docs.windsurf.com/windsurf/cascade/mcp) for its location.
 
 ```json
 {

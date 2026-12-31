@@ -17,110 +17,31 @@ Astro + TypeScript + MDX で構築された、Lism CSS (`packages/lism-css`) & L
 
 ```
 src/
-├── components/           # UIコンポーネント
-│   ├── Head.astro
-│   ├── Header.astro
-│   ├── Footer.astro
-│   ├── Sidebar.astro         # 左サイドバー
-│   ├── SiteNav.astro         # サイドバーナビゲーション
-│   ├── TableOfContents.astro # 右サイドバー（目次）
-│   ├── TocItem.astro
-│   ├── FixedToc.astro
-│   ├── SearchModal.astro     # 検索モーダル
-│   ├── LangMenu.astro        # 言語切り替え
-│   ├── ThemeSwitch.astro     # テーマ切り替え
-│   ├── SNSLinks.astro
-│   ├── JsonLd.astro          # 構造化データ出力
-│   ├── TranslationNotice.astro # 機械翻訳の注意書き
-│   ├── mdx/                  # MDXグローバルコンポーネント
-│   │   ├── index.ts
-│   │   ├── AstroCode.astro
-│   │   ├── Callout.astro
-│   │   ├── CopyBtn.astro
-│   │   ├── DocsLink.astro
-│   │   ├── ImportPackage.astro
-│   │   ├── ModLink.astro
-│   │   ├── PropBadge.astro
-│   │   └── SrcCode.astro
-│   ├── parts/                # 汎用UIコンポーネント
-│   │   ├── Gradbox.astro
-│   │   ├── NavLink.astro
-│   │   ├── Pagination.astro
-│   │   └── PostNavigation.astro
-│   ├── patterns/             # パターン一覧（リール）・カテゴリ一覧用UI
-│   ├── templates/            # テンプレート一覧・詳細用UI
-│   ├── ex/                   # MDX 内サンプル用コンポーネント
-│   └── Preview/              # コードプレビュー UI
-├── config/               # サイト設定
-│   ├── site.ts               # サイト全体設定・言語設定
-│   ├── sidebar.ts            # サイドバーナビ設定
-│   ├── patterns.ts           # パターンカテゴリ設定
-│   ├── layout-demos.ts       # レイアウトデモカテゴリ設定
-│   ├── templates.ts          # テンプレートカテゴリ設定
-│   ├── redirects.ts          # リダイレクト設定
-│   └── translations.ts       # UI翻訳テキスト
-├── content.config.ts     # コンテンツコレクションスキーマ定義
-├── content/              # コンテンツコレクション（多言語）
-│   ├── ja/                   # 日本語記事（root言語）
-│   ├── en/                   # 英語記事（非root言語）
-│   └── token-previews.jsx    # トークンプレビュー用JSX
-├── integrations/
-│   └── docs-md/               # ビルド時にHTML→Markdown変換・llms.txt/ui.md生成を行うAstro integration
-├── layouts/
-│   ├── BaseLayout.astro      # 共通レイアウト
-│   ├── SimpleLayout.astro    # シンプルレイアウト
-│   ├── DemoLayout.astro      # デモページ用
-│   └── DemoPageLayout.astro  # デモページ（フルレイアウト）用
-├── lib/                  # ユーティリティ
-│   ├── i18n.ts               # 多言語ユーティリティ
-│   ├── content.ts            # コンテンツ取得
-│   ├── contentSlug.ts        # スラッグ解決
-│   ├── pageHelpers.ts        # ページ共通ヘルパー
-│   ├── generateToc.ts        # 目次生成
-│   ├── ogImage.tsx           # OG画像テンプレート
-│   ├── jsonLd.ts             # 構造化データ生成
-│   ├── sitemap-lastmod.ts    # サイトマップ用更新日付
-│   ├── patterns.ts           # パターン取得
-│   ├── layout-demos.ts       # レイアウトデモ取得
-│   ├── templates.ts          # テンプレート取得
-│   ├── satteri/              # Markdown / MDX 用の Sätteri プラグイン（Callout 変換・外部リンク・blockquote 出典・table ラップ）
-│   └── expressive-code.config.ts
-├── pages/                # ルーティング
-│   ├── index.astro
-│   ├── 404.astro
-│   ├── docs/[...slug].astro  # docs セクション
-│   ├── docs/og/[...slug].png.ts # docs 用 OG画像
-│   ├── docs/layout-demos/    # レイアウトデモ一覧／詳細（docs 配下・設定データ駆動）
-│   ├── ui/index.astro        # ui セクションのトップ
-│   ├── ui/[...slug].astro    # ui セクション
-│   ├── ui/og/[...slug].png.ts # ui 用 OG画像
-│   ├── patterns/             # パターン一覧／詳細
-│   ├── templates/            # テンプレート一覧／詳細
-│   ├── preview/patterns/     # パターンのプレビュー
-│   ├── preview/layout-demos/ # レイアウトデモのプレビュー
-│   ├── demo/                 # 各種デモページ
-│   └── [lang]/               # 非root言語用ページ（docs・ui 以外の各セクションを含む）
-├── styles/
-│   ├── main.scss             # エントリーポイント
-│   ├── _base.scss
-│   ├── _layout.scss
-│   ├── _contents.scss
-│   ├── _parts.scss
-│   ├── _preview.scss
-│   ├── _code.scss
-│   ├── _kv-editor.scss
-│   ├── _theme.scss
-│   ├── _docs/                # docs 系の個別スタイル
-│   └── _memo/                # 検証用メモスタイル
-├── assets/               # OG画像生成用のフォント・文字一覧・ロゴ画像
-├── img/                  # 画像アセット
-├── utils/                # 汎用ユーティリティ
-│   └── getSvgUrl.ts
-├── types/
-│   └── pagefind.d.ts
-└── env.d.ts
+├── components/     # サイト共通の部品（ヘッダー・サイドバー・目次・検索など）
+│   ├── mdx/            # MDX にグローバル注入する部品
+│   ├── parts/          # ページネーション・パンくずなどの汎用部品
+│   ├── Preview/        # コードプレビュー UI
+│   ├── ex/             # MDX 内のサンプル用部品
+│   ├── KvEditor/       # トップページの編集デモ（同ディレクトリの README を参照）
+│   ├── patterns/       # パターン一覧用 UI
+│   ├── templates/      # テンプレート一覧・詳細用 UI
+│   └── ui/             # UI 一覧用
+├── config/         # サイト設定・サイドバー・パターン・テンプレート・リダイレクト・UI 翻訳
+├── content.config.ts   # コンテンツコレクションのスキーマ
+├── content/        # 記事（ja/ が root 言語、en/ が英語）
+├── integrations/docs-md/ # ビルド時の Markdown・llms.txt 生成
+├── layouts/        # ページレイアウト
+├── lib/            # 記事取得・多言語・OG 画像・目次などの処理
+│   └── satteri/        # Markdown / MDX 用の Sätteri プラグイン
+├── pages/          # ルーティング（下の「セクション構造」を参照）
+│   ├── preview/        # パターン・レイアウトデモのプレビュー
+│   └── [lang]/         # 非 root 言語用のページ
+├── styles/         # サイト独自の SCSS（入口は main.scss）
+├── assets/         # OG 画像生成用のフォント・文字一覧・ロゴ
+├── img/            # 画像
+├── utils/          # 汎用ユーティリティ
+└── types/          # 型定義
 ```
-
 
 ## セクション構造
 

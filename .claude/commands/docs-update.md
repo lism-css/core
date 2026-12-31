@@ -15,6 +15,7 @@ argument-hint: "[対象ファイル/ディレクトリ... | root]"
 - `root`: `ja/` 直下の mdx のみ（サブディレクトリ除外）
 - 未指定: `ja/` 配下の全 `.mdx`
 - `_demo/` は常に除外
+- `changelog.mdx` は過去の記録なので、フェーズ1の照合対象から外す（フェーズ2の翻訳同期は対象）
 
 
 ## 対象ファイルの分類とグルーピング
@@ -28,7 +29,7 @@ argument-hint: "[対象ファイル/ディレクトリ... | root]"
 | E | `tokens/` | デザイントークン | `lism-css` の config・SCSS |
 | F | `ui/` 直下 | `@lism-css/ui` コンポーネント（Blocks） | `lism-ui` のソース |
 | G | `ui/examples/` | パッケージ外の部品・技法の実装例（Examples） | `lism-css` のコンポーネント |
-| H | `customize/` とルート直下 | 概要・導入・カスタマイズガイド | `package.json`、ビルド設定、ソース全般 |
+| H | `customize/`・`packages/` とルート直下 | 概要・導入・カスタマイズガイド・関連パッケージ | `package.json`、ビルド設定、ソース全般 |
 
 3件以下のグループは隣接グループと統合し、多いグループ（H 等）は分割してよい。
 

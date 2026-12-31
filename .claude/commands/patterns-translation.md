@@ -1,15 +1,15 @@
 ---
-description: apps/site のパターンプレビュー（index.astro）を英語版（en.astro）へ翻訳同期し、patterns.ts の英語説明文も更新する
+description: apps/site のパターンプレビュー（index.astro）を英語版（en.astro）へ翻訳同期し、patterns.ts の英語タイトル・説明文も更新する
 argument-hint: "[カテゴリ...]"
 ---
 
 # Patterns Translation Sync
 
 `apps/site/src/pages/preview/patterns/{category}/{id}/` の `index.astro`（日本語）を正として `en.astro` へ翻訳同期する。
-`apps/site/src/config/patterns.ts` の `description.en`（カテゴリと各アイテム）も同期対象。
+`apps/site/src/config/patterns.ts` の `description.en`（カテゴリと各アイテム）と `titleEn`（各アイテム）も同期対象。
 
 `en.astro` は `/en/patterns/...` ページにソースコードとしてそのまま表示される。コメントも含めて英語読者向けの完成品として扱う。
-`preview/page-layouts/` は `index.astro` を共用し英語版を持たないため対象外。
+`preview/layout-demos/` は `index.astro` を共用し英語版を持たないため対象外。
 
 
 ## 対象範囲
@@ -61,7 +61,7 @@ argument-hint: "[カテゴリ...]"
    - 各パターンが「新規作成」か「更新候補」か
    - 差分の概要（分かる場合）
    - 後述「パターン翻訳の個別ルール」の全文（プロンプトに含める）
-3. `patterns.ts` はメインエージェントが更新する。新規カテゴリ・新規パターンは `description.en` を追加し、`description.ja` が変わっていれば `description.en` も更新する。
+3. `patterns.ts` はメインエージェントが更新する。新規カテゴリは `description.en`、新規パターンは `titleEn` と `description.en` を追加する。`description.ja` が変わっていれば `description.en` を、`title` が変わっていれば `titleEn` を更新する。`titleEn` が無いと、英語ページに日本語の `title` がそのまま出る。
 
 ### 4. 最終チェック（コマンド側で実施。サブエージェントには渡さない）
 
@@ -71,7 +71,7 @@ argument-hint: "[カテゴリ...]"
 rg -n '[一-龥ぁ-んァ-ヶー々]' apps/site/src/pages/preview/patterns --glob 'en.astro'
 ```
 
-コメントも英訳対象のため、コメント行を除外しない。残っていれば担当サブエージェントに差し戻し、ゼロ件になってから完了報告する。
+コメントも英訳対象のため、コメント行を除外しない。残っていれば担当サブエージェントに差し戻し、ゼロ件になってから完了報告する。`patterns.ts` は、`title` に日本語を含むアイテムすべてに `titleEn` があることも確かめる。
 
 ### 5. 結果の報告
 

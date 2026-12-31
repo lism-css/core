@@ -37,7 +37,7 @@ pnpm gen:registry  # registry-index.json を再生成
 | `src/helper/` | ユーティリティ関数 |
 | `src/style.scss` | スタイルエントリポイント |
 | `scripts/generate-registry-index.ts` | `lism-cli` が参照するカタログ JSON を生成するスクリプト |
-| `registry-index.json` | `lism-cli ui list` / `--all` が giget 経由で fetch するカタログ（build 時に自動再生成・commit 済み） |
+| `registry-index.json` | `lism-cli ui list` / `--all` が raw GitHub から fetch するカタログ（build 時に自動再生成・commit 済み） |
 | `scripts/generate-exports.ts` | `package.json` の `exports` を `src/components/` から自動生成するスクリプト（barrel に加え `@lism-css/ui/{react,astro}/{Component}` の deep path も提供。**vite build 後**に走り、dist の出力ファイル名を見てシンプル系/コンパウンド系の参照先を切り替える。build 時に自動再生成・commit 済み） |
 
 
@@ -47,16 +47,19 @@ pnpm gen:registry  # registry-index.json を再生成
 
 ```
 components/ComponentName/
-├── react/            # React コンポーネント（.jsx/.tsx）
-│   ├── ComponentName.jsx
-│   └── index.js
+├── react/            # React コンポーネント（.tsx）
+│   ├── ComponentName.tsx
+│   └── index.ts
 ├── astro/            # Astro コンポーネント（.astro）
 │   ├── ComponentName.astro
-│   └── index.js
+│   └── index.ts
 ├── _style.css        # コンポーネント固有のスタイル
-├── getProps.js|ts    # Props 処理ロジック（任意）
-└── script.js         # クライアント JS（任意）
+├── getProps.ts       # Props 処理ロジック（任意）
+├── set*.ts           # クライアント側の動作本体（任意）
+└── script.ts         # Astro 用のクライアント JS（任意）
 ```
+
+`index` は必ず `.ts` で作る。`scripts/generate-exports.ts` が `index.ts` を見て公開パスを作るため、`.js` だと `exports` から漏れる。
 
 ### エクスポート/インポート
 

@@ -24,13 +24,13 @@
 - `src/lib/satteri/blockquote-cite.ts` - blockquote の `-- 出典` 行を `figure` + `figcaption` に変換
 - `src/lib/satteri/wrap-table.ts` - `table` を横スクロール用の `div.-ov-x:auto` で包む
 - 見出し ID は `## 見出し {#id}` で指定できる（例: `hov.mdx` の `#set--hov`）。MDX では `{...}` が JS 式として成立しない場合だけ属性として解釈される
-- Callout type: `alert`（赤）, `point`/`tip`（橙）, `warning`（黄）, `check`（緑）, `help`（紫）, `info`（青）, `note`（灰）
+- Callout の type は `directive-callout.ts` の `CALLOUT_TYPES`、色とアイコンは `src/components/mdx/Callout.astro` の `PRESETS`
 
 
 ## プレビューページ
 
 - `src/layouts/DemoLayout.astro` - プレビューページ用レイアウト
-- プレビューページは `src/pages/preview/{example-name}/` に配置（`index.astro`, `_src.html`, `_src.css`）
+- プレビューページは `src/pages/preview/{patterns,layout-demos}/{category}/{id}/` に配置
 
 
 ## 目次生成
@@ -70,7 +70,6 @@
 
 - `src/lib/expressive-code.config.ts` - Expressive Code 設定
 - `astro.config.ts` - integration 登録
-- `showLineNumbers` / `startLineNumber=N` で行番号表示
 
 
 ## 多言語対応（i18n）
@@ -87,7 +86,7 @@
 ## テーマ切り替え（ライト/ダークモード）
 
 - `src/config/site.ts` - `theme.default` 設定
-- `src/layouts/BaseLayout.astro` - テーマ初期化スクリプト
+- `src/components/Head.astro` - テーマ初期化スクリプト
 - `src/components/ThemeSwitch.astro` - テーマ切り替えボタン
 - `src/styles/_theme.scss` - テーマ用 CSS 変数
 - 優先順位: localStorage → `site.ts` の default → OS 設定
@@ -96,9 +95,10 @@
 ## ページネーション
 
 - `src/config/site.ts` - `pagination.postsPerPage` 設定
-- `src/components/ui/Pagination.astro` - ページネーションコンポーネント
+- `src/components/parts/Pagination.astro` - ページネーションコンポーネント
 
 
 ## サイト設定
 
-- `src/config/site.ts` - サイト全体の設定（サイト名、言語、著者、テーマ、GA など）
+- `src/config/site.ts` - サイト全体の設定
+- `src/components/Head.astro` - アクセス解析（GA）のタグ

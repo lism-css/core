@@ -46,5 +46,4 @@ pnpm preview  # プレビューサーバー
 |------|------|
 | `/dist/` | 静的ビルド出力（編集禁止） |
 | `/dist/pagefind/` | Pagefind 検索インデックス |
-| `/dist/og/**/*.png` | 各記事の OG 画像 |
-| `.cache/ogp/` | 外部サイト OGP データのキャッシュ |
+| `/dist/{docs,ui}/og/**/*.png` | 各記事の OG 画像（英語版は `/dist/en/` 配下） |

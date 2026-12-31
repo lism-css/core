@@ -1,4 +1,4 @@
-基準日: 2026-09-23・コミット50e44dbb2
+基準日: 2026-12-31・コミット1fcb0db1e
 
 # apps/site 更新作業の入口
 
@@ -8,7 +8,7 @@
 
 ## package更新を反映する
 
-`packages/lism-css` / `packages/lism-ui`の実装（Props・CSS・コンポーネント）が変わったら`/docs-update`を使う。`lism-docs-editor`サブエージェントをディレクトリグループ単位で並列起動し、Props名・コード例・HTML出力・importパス・リンク切れをソースと突き合わせて1パスで修正する。手順は`.claude/commands/docs-update.md`。
+`packages/lism-css` / `packages/lism-ui`の実装（Props・CSS・コンポーネント）が変わったら`/docs-update`を使う。`lism-docs-editor`サブエージェントをディレクトリグループ単位で並列起動し、Props名・コード例・HTML出力・importパス・リンク切れをソースと突き合わせて1パスで修正する。続けて英語版への同期とビルドの確認まで行うので、`/docs-translation`を別に実行する必要はない。手順は`.claude/commands/docs-update.md`。
 
 ### CDN URLのバージョン番号
 
@@ -17,14 +17,7 @@
 
 ## 翻訳する
 
-`content/ja/`を正として`content/en/`へ同期するには`/docs-translation`を使う。ja / enの差分を新規・更新・削除・スキップに分類し、ユーザーの実行確認を得てから`lism-docs-translator`サブエージェントを並列起動する。手順は`.claude/commands/docs-translation.md`。
-
-| 引数 | 対象 |
-| --- | --- |
-| なし | `ja/`配下の全`.mdx` |
-| `root` | `ja/`直下のみ（サブディレクトリ除外） |
-| `ui/` | 指定ディレクトリ配下 |
-| `overview.mdx` | 指定した1ファイル |
+`content/ja/`を正として`content/en/`へ同期するには`/docs-translation`を使う。手順と引数（対象の絞り方）は`.claude/commands/docs-translation.md`。
 
 
 ## llms.txt

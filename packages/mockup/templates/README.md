@@ -24,7 +24,7 @@ on it.
 
 ## Viewer
 
-`dev` opens the viewer in a browser.
+`dev` starts the viewer and prints its URL. Open that URL in a browser.
 
 - The default view is the **gallery**: every screen is drawn in an `<iframe>` card
   (rendered at a 1280px desktop width, scaled down, loaded lazily) and grouped by

@@ -1,4 +1,4 @@
-基準日: 2026-10-29・コミット71ab76a77（作業ツリーを含む）
+基準日: 2026-12-31・コミット1fcb0db1e
 
 # 非推奨と互換処理
 
@@ -13,7 +13,8 @@
 - 代わりに使うもの: `--gutter-px`
 - 1.xでの扱い: `--gutter-px`の既定値が`--gutter--base`を参照するので、`--gutter--base`の上書きは`:root`でだけ効く。`.has--gutter`は`--gutter`に`--gutter-px`の値を入れ、`padding-inline`は`--gutter`を読むので、要素での`--gutter`の上書きと、内側からの`var(--gutter)`の参照も効く。
 - v2で行う作業:
-  - `packages/lism-css/src/scss/base/tokens/_tokens.scss`の`--gutter--base`と、`packages/lism-css/src/scss/trait/has/_gutter.scss`の`--gutter`を消し、`.has--gutter`の`padding-inline`を`var(--gutter-px)`にする
+  - `packages/lism-css/src/scss/base/tokens/_tokens.scss`で、`--gutter-px`の値を`--gutter--base`が持っている値に置き換える（先に置き換えないと、未定義の変数を参照する）
+  - 同ファイルの`--gutter--base`と、`packages/lism-css/src/scss/trait/has/_gutter.scss`の`--gutter`を消し、`.has--gutter`の`padding-inline`を`var(--gutter-px)`にする
   - `.set--bleed`・`-max-sz:full`・`--sz--bleed`（`.is--container.has--gutter > *`）が読む変数を`--gutter-px`にする
   - apps/siteのdocs・`skills/lism-css-guide`・MCP索引から旧変数の説明を消す
 - 理由: [decisions.md](./decisions.md#gutter-vars)

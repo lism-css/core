@@ -213,8 +213,8 @@ Rules:
 | Violations are errors | Like `tokens.json`, `dev` and `check` both exit non-zero. |
 
 **Overriding `vars` re-declares the tokens that reference it.** Change `--L` for
-dark, for example, and every light token built from it (`palette.*`, `space.*`,
-`fz.*`, `hl.*`, …) is re-declared into the same `.set--dark` block automatically.
+dark, for example, and every light token built from it (`palette.*`) is
+re-declared into the same `.set--dark` block automatically.
 A CSS custom property `var()` resolves when the computed value of the declaring
 element is built, so `.set--dark { --L: 70% }` alone would leave the already
 resolved `--red: oklch(var(--L) …)` from `:root` untouched. Reference chains are
@@ -369,8 +369,9 @@ is well-formed and builds", not "this mockup is correct".
 ## The dev server
 
 `lism-mockup dev` runs a Vite dev server bound to localhost, serving the bundled
-viewer. It only exposes the data directory, the viewer and this package's own
-`node_modules`. It reloads when a page, `mockup.config.json`, `tokens.json` or
+viewer. The files it can serve are limited to the data directory, the viewer, this
+package and its dependencies, the packages added through `imports` and their
+dependencies, and the temporary, cache and config directories the CLI uses. It reloads when a page, `mockup.config.json`, `tokens.json` or
 `tokens.dark.json` changes.
 
 Because it never exits, an agent should start it in the background or hand the

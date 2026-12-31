@@ -1,4 +1,4 @@
-基準日: 2026-09-19・コミット9feef9fa0
+基準日: 2026-12-31・コミット1fcb0db1e
 
 # Lism CLI ガイド（運営者向け）
 
@@ -13,7 +13,7 @@
 | `lism-cli` | `lism-cli` | 本体。サブコマンドは`create` / `init` / `ui` / `skill` / `mockup` |
 | `create-lism` | `create-lism` | `pnpm create lism`用ラッパー。`lism-cli`をbundleで内包し、runtime依存を持たない |
 
-- `init`は`lism.config.js`のひな形を生成する。既存の`lism.config.*`があれば何もしない。`--ui-framework` / `--ui-dir`で`ui:`の値を先渡しでき、無ければ対話で聞く。
+- `init`は`lism.config.js`のひな形を生成する。既存の`lism.config.*`があれば何もしない。`--ui-framework` / `--ui-dir`で`ui:`の値を先渡しできる。フレームワークは指定が無ければ対話で聞き、配置先は聞かずに既定値を使う。
 - `mockup`は`@lism-css/mockup`の案内表示だけ。
 - 配信元はGitHubの`lism-css/core`。コンポーネント・helper・skill・テンプレはgiget（`github:lism-css/core/...`）で取得し、UIカタログ（`packages/lism-ui/registry-index.json`）だけはraw GitHubへ直接fetchする（`commands/ui/fetcher.ts`の`fetchCatalog`）。
 
@@ -60,7 +60,7 @@ nr publish:cli  # build → lism-cli publish → create-lism publish
 - 言語別variant（`single-project-variant`型）
   - 文章量が多くデザインごと差し替えるLPは、`.lang/`のoverlayでなく`src/pages/{lang}/{variant}/`（必要なら`src/components/{lang}/{variant}/`も）に置く。同じ`src/`内に並べるので`nr dev`で両言語を確認できる。
   - `{lang}/{variant}/`にはbaseと違うファイルだけを置く。base側のファイル（`_style.css`や共通コンポーネント）はen側から`@/pages/{variant}/_style.css`のようにalias（`@/`）で参照する。相対パス（`../../{variant}/`）はCLIが書き換えないので使わない。
-  - CSSの言語差は1ファイル内で切り替える。ページ全体やrootトークンは`html[lang='ja']`で絞る（en版はコンポーネント内に`lang="ja"`の要素を持つことがあり、素の`[lang='ja']`だとそこにも当たる）。
+  - CSSの言語差は1ファイル内で切り替える。en版はコンポーネント内に`lang="ja"`の要素を持つことがあり、素の`[lang='ja']`はそこにも当たる。ページ全体だけに当てる指定は`:root[lang='ja']`で絞り、ページ内の日本語にも当てたい指定（ryokanの書体など）は素の`[lang='ja']`にする。
   - `--lang en`で`src/pages/en/{variant}/index.astro`があれば、CLIは`{variant}/`を持ち上げた上に`en/{variant}/`を上書きする（同名ファイルはen優先）。無ければbaseだけを持ち上げる。`manifest.ts`の追加定義は不要。抽出時に他variantと`en/`は削除され、`@/{dir}/{variant}/`と`@/{dir}/en/{variant}/`の両形式が`@/{dir}/`へ書き換わる。
   - CLIの抽出処理を変える改修では、CLIを先に公開してからテンプレ変更をmainへマージする（公開済みCLIは常にmainのテンプレを取得するため。前述の`DEFAULT_TEMPLATES_REF`を参照）。
   - `Layout.astro`は`lang` prop（既定`ja`）で`<html lang>`を切り替える。en版ページは`<Layout title lang="en">`。

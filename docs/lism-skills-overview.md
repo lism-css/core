@@ -1,4 +1,4 @@
-基準日: 2026-10-30・コミットa51ebe839
+基準日: 2026-12-31・コミット1fcb0db1e
 
 # Lismスキル群 解説
 
@@ -124,46 +124,17 @@ pnpm dlx lism-cli skill update --claude        # 全skillを最新版で配置�
 
 ## 判定記号（skill間の違い）
 
-同じ記号でも`lism-css-guide`と`lism-css-refactor`で意味と使える記号が異なる。両skillとも、表にない記号や注記の組み合わせの自作を禁止し、該当行は未確定 / 未通過として扱う。
+同じ記号でも`lism-css-guide`と`lism-css-refactor`で、意味・使える記号・ユーザーに確認が取れないときの動きが違う。片方を直すときに、もう片方の決まりを当てはめない。
 
-| 記号 | guide | refactor |
-| --- | --- | --- |
-| ✅ | 確定。新規定義や合意済み例外は`✅新規`・`✅例外`・`✅前提`と注記する | 触らない（問題ない / 対象外） |
-| 🔁 | 資料確認トリガー該当。資料を読んで✅ / ⏸へ解消するまでコードへ反映しない | （使わない） |
-| ⏸ | 要ユーザー確認。確認まで実装しない | 要ユーザー確認（px丸め・色推測・挙動変更・外部依存など） |
-| 🔧 | （使わない） | 修正する |
-| ⬜ | （使わない） | 意図的に残す（合意済み例外・独自意図が明確） |
-
-- `✅例外`は`antipatterns.md`の「直書きしてよい例外」に該当する場合だけで、根拠の引用が必須。
-- 自律実行などでユーザー確認が取れない場合は、原則準拠側の既定動作を選び、`✅前提`で前提を明示して進める。
+- guide: `skills/lism-css-guide/SKILL.md`の「判定記号」
+- refactor: `skills/lism-css-refactor/SKILL.md`の判定記号の表と、`references/checklist.md`
 
 
-## CLI内部の流れ
+## CLI内部で見る場所
 
-### `skill add`（`commands/skill/add.ts`）
-
-```txt
-positional引数からskill対象を解決（未指定なら SKILL_NAMES 全件）
-  → ツールフラグから導入先を解決（未指定ならマーカー自動検出 + 対話選択）
-  → skillごとに giget で github:lism-css/core/skills/{name}#{ref} を一時ディレクトリへ取得（1回のみ）
-  → 選択された各ツール配置先ごとに、既存ディレクトリとsha256で差分比較
-  → 差分が無ければスキップ、あれば（--overwrite未指定時は）差分サマリ表示 → 上書き確認
-  → コピー
-  → 一時ディレクトリ削除
-```
-
-差分は`commands/skill/skillSource.ts`の`compareSkillDirs`がファイル単位のsha256で判定し、unchanged（一致）/ modified（内容が違う）/ added（リモートのみ）/ localOnly（ローカルのみ。旧ファイルかユーザー独自ファイル）に分類する。
-
-### `skill check`（`commands/skill/check.ts`）
-
-```txt
-SKILL_NAMES × ALL_SKILL_TOOLS の全組から、配置先に SKILL.md があるものだけを「配置済み」として収集
-  → skillごとにリモートを1度だけ取得
-  → 配置済みの各ローカルディレクトリとファイル単位で比較
-  → 差分サマリを表示（--verbose でファイル単位の詳細も表示）
-```
-
-配置済みが1件も無ければ、その旨を案内して終了する。
+- `packages/lism-cli/src/commands/skill/add.ts`: 取得からコピーまでの入口
+- `packages/lism-cli/src/commands/skill/skillSource.ts`の`compareSkillDirs`: ローカルとの差分の判定
+- `packages/lism-cli/src/commands/skill/check.ts`: 配置済みスキルとの比較
 
 ### `skill update`（`commands/skill/update.ts`）
 

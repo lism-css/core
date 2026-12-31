@@ -144,7 +144,7 @@ argument-hint: "{lism-css|lism-ui|lism-cli|plugin} {バージョン}"
 - Features / Bug Fixes 等のカテゴリ分けとコミットハッシュは書かない
 - 日付は当日を `YYYY.MM.DD` 形式で書く
 - H2 エントリ間には必ず `<Divider bds="dashed" my="40" />` を入れる
-- 既存エントリ（v0.13.0 以降）のスタイルに合わせる
+- 既存エントリ（v0.25.0 以降）のスタイルに合わせる
 
 テンプレート（`[...]` は該当時のみ。末尾の `<Divider>` が次の既存エントリとの区切り）:
 

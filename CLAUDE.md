@@ -15,6 +15,8 @@ Lism CSS は軽量なCSS設計フレームワーク。レイアウトプリミ�
 - `packages/lism-ui/`: インタラクティブUIコンポーネント（Accordion, Modal, Tabs 等）— [CLAUDE.md](packages/lism-ui/CLAUDE.md)
 - `packages/lism-cli/`: `lism-cli` コマンド本体（`create` / `ui` / `skill`）
 - `packages/create-lism/`: `pnpm create lism` 用ラッパー（`lism-cli` をbundleで内包）
+- `packages/plugin/`: Vite / Astro / Next.js 等への組み込みと、CSSビルド・未使用CSSの削除（`@lism-css/plugin`）
+- `packages/mockup/`: 画面モックアップのプレビューと検証を行うCLI（`@lism-css/mockup`）
 - `packages/mcp/`: AIコーディングツール向けMCPサーバー
 
 ### apps
@@ -24,7 +26,7 @@ Lism CSS は軽量なCSS設計フレームワーク。レイアウトプリミ�
 
 ### その他
 
-- `skills/lism-css-guide/`: `lism-cli skill add` と skills.sh の配信元
+- `skills/`: `lism-cli skill add` と skills.sh の配信元（`lism-css-guide` / `lism-css-refactor` / `lism-mockup-guide`）
 - `templates/`: `lism-cli create` のテンプレート
 - `docs/*.md`: 運営者向けの現行文書と設計判断の記録（`docs/decisions.md`）。サイト本体は`apps/site`、`/docs/`はサイトのURLパス。
 - `.plan/*.md`: 実装プラン文書。
