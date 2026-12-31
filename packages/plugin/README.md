@@ -2,7 +2,7 @@
 
 Build integrations for [Lism CSS](https://lism-css.com/en/). It applies your `lism.config.js` to the CSS, the components and the generated types, and can remove unused Lism CSS classes from production builds.
 
-You do not need this package if you use the default `lism-css/main.css` as is.
+You do not need this package if you use the default `lism-css/main.css` as is and do not need to remove unused CSS.
 
 ## Requirements
 

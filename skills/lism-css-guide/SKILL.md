@@ -100,7 +100,7 @@ C0–C8の詳細と実装プランの書式は[`references/authoring.md`](./refe
 - 構造は`<div>`+素のCSSよりPrimitiveを優先する。候補は「目的別実装ガイド」から選ぶ。
 - `c--*`/`b--*`はBlockをcamelCase、Elementを`_`ひとつ、Modifierを`--`ふたつで命名する。`c--feature-card`や`__`は使わない。
 - 独自クラスは2分類で命名する: ベーススタイルをCSS側で管理する部品（複数箇所で使い回す部品、データの件数だけ並ぶ一覧の行など）→`b--`、それ以外→`c--`。
-- 独自CSSは必ず対応する`@layer`内に置く。`c--`は`lism-custom`、`b--`のベーススタイルは`lism-block`、追加する`u--`は`lism-utility`。レイヤー外に書けるのはProperty Classの拡張だけ（`css-rules.md`）。
+- 独自CSSは必ず対応する`@layer`内に置く。`c--`は`lism-custom`、`b--`のベーススタイルは`lism-block`、トークンの上書きや`set--`は`lism-base`、追加する`u--`は`lism-utility`。レイヤー外に書けるのはProperty Classの拡張だけ（`css-rules.md`）。
 - トークン外のpx/rem/em値を勝手に丸めたり直書きしたりしない。丸め・新規トークン・直書き例外は⏸（`✅例外`の条件は「判定記号」）。
 - `c--*`では、単一要素にだけ効く宣言はCSSに書かず、まずLism Props/Property Classで表せないか確認する。CSSに残すのは擬似要素・子孫セレクタ・状態切替などProperty Classで書けない宣言だけ。名前として残すのは本体クラス`c--name`だけで、CSSで参照しないElement（`c--name_elem`）は付けない。`b--*`のベーススタイルは対象外で、トークンを使って`@layer lism-block`に書いてよい（BP切替・hover・例外的な調整はProperty Class）。
 - レスポンシブ値は、container query運用なら必要な`isContainer`祖先を確認する。

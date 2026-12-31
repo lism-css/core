@@ -39,7 +39,7 @@ Lism CSS のドキュメント・API情報を、AI が正確に参照できる�
 | `get_component` | コンポーネントまたは個別クラスの詳細を取得 | Markdown | `name`: コンポーネント名またはクラス名、`package?`: `"lism-css"` \| `"@lism-css/ui"` |
 | `get_guide` | 特定トピックのガイドを取得 | Markdown | `topic`: トピック一覧から選択（後述） |
 | `search_docs` | ドキュメントをキーワード検索 | JSON | `query`: 検索キーワード, `category?`, `limit?` |
-| `convert_css` | CSS を lism-css props に変換 | JSON | `css`: CSS コード（宣言のみ、@ルール非対応） |
+| `convert_css` | CSS を lism-css props に変換 | JSON | `css`: CSS コード（宣言だけでも、セレクタ付きでも可。@ルール非対応） |
 
 
 ## ファイル構成
@@ -205,8 +205,8 @@ bin/lism-mcp.mjs
 
 | 形式 | 対象ツール | 生成関数 |
 |------|----------|---------|
-| **Markdown** | get_overview, get_tokens, get_props_system, get_component, get_guide | `markdownResponse()` |
-| **JSON** | search_docs, convert_css | `success()` / `error()` / `notFound()` |
+| **Markdown** | get_overview, get_tokens, get_props_system, get_component, get_guide | `markdownResponse()`（get_props_system と get_component は、見つからないとき JSON の `notFound()`） |
+| **JSON** | search_docs, convert_css | `success()` / `error()` |
 
 JSON レスポンスには `meta`（生成日時・コミットハッシュ・バージョン）が付与されます。
 

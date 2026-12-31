@@ -42,7 +42,7 @@ Lism CSSは、Webサイトのレイアウトを素早く、かつ美しく構築
 | [lism-cli](https://www.npmjs.com/package/lism-cli) | プロジェクト生成・UIコンポーネント追加・AIスキル配置を行うCLI |
 | [create-lism](https://www.npmjs.com/package/create-lism) | `pnpm create lism` / `npm create lism` 用のラッパー（`lism-cli` を内包） |
 | [@lism-css/mockup](https://www.npmjs.com/package/@lism-css/mockup) | Lism CSSで画面モックアップを作成・検証・プレビューするためのCLI |
-| [@lism-css/plugin](https://www.npmjs.com/package/@lism-css/plugin) | Lism CSS向けのBuild / Vite / Astro / purgeプラグイン |
+| [@lism-css/plugin](https://www.npmjs.com/package/@lism-css/plugin) | `lism.config.js`の反映と未使用CSSの削除を行う、Vite / Astro / Next.js向けプラグイン（削除はVite / Astroのみ） |
 
 ## クイックスタート
 

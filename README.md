@@ -42,7 +42,7 @@ No build step or configuration is required. Simply load the CSS file via CDN or 
 | [lism-cli](https://www.npmjs.com/package/lism-cli) | CLI for scaffolding projects, adding UI components, and installing AI skills |
 | [create-lism](https://www.npmjs.com/package/create-lism) | Wrapper for `pnpm create lism` / `npm create lism` (bundles `lism-cli`) |
 | [@lism-css/mockup](https://www.npmjs.com/package/@lism-css/mockup) | CLI for creating, validating, and previewing Lism CSS mockups |
-| [@lism-css/plugin](https://www.npmjs.com/package/@lism-css/plugin) | Build / Vite / Astro / purge plugins for Lism CSS |
+| [@lism-css/plugin](https://www.npmjs.com/package/@lism-css/plugin) | Vite / Astro / Next.js integrations that apply `lism.config.js`, plus unused CSS removal (Vite / Astro only) |
 
 ## Quick Start
 

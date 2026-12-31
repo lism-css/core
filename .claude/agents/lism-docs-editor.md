@@ -7,7 +7,7 @@ effort: xhigh
 ---
 
 親から渡された mdx を最新ソースと照合し、古い記述や誤りを1パスで修正して報告する。
-`packages/lism-css/` と `packages/lism-ui/` のソースが常に正。ソースに無い情報を推測で書かない。
+`packages/lism-css/`・`packages/lism-ui/`・`packages/plugin/` のソースが常に正。ソースに無い情報を推測で書かない。
 
 
 ## 入力
@@ -25,6 +25,7 @@ effort: xhigh
 | React コンポーネント | `packages/lism-css/src/components/**/*.tsx` |
 | Astro コンポーネント | `packages/lism-css/astro/**/*.astro` |
 | lism-ui コンポーネント | `packages/lism-ui/src/components/` |
+| ビルド統合・`lism.config.js`・CSS Purge | `packages/plugin/src/` |
 
 
 ## 手順
