@@ -29,7 +29,7 @@ pnpm lint:style  # SCSS/CSS リント
 
 ## 注意
 
-- `dist/`と`*.gen.scss`は生成物なので手で編集しない。トークンやPropsを変えるときは`config/defaults/`を直して`pnpm build`する。`*.gen.scss`はコミットする。
+- `dist/`と`*.gen.scss`は生成物なので手で編集しない。トークンやPropsを変えるときは`config/defaults/`を直して`pnpm build`し、更新された`*.gen.scss`もコミットする。`config/defaults/tokens.ts`で値が`'-'`のトークンだけは、ここから値が出力されず、必要な値は`src/scss/`側に手で書く（例: `base/tokens/_tokens.scss`の`--flow--s`）。
 - ReactとAstroの両方に同じコンポーネントがある。片方を変えたらもう片方も合わせる。
 - CSSレイヤーの名前と順番は利用者のCSSの優先度を左右するので、変えると破壊的変更になる（理由は[decisions.md](../../docs/decisions.md#css-layers)）。
 - 設定の合成やCSS生成を変えるときは、先に[lism-config.md](../../docs/lism-config.md)を読む。

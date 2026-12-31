@@ -36,4 +36,4 @@ CSSと型の生成（`packages/plugin/src/builder/`）:
 - **`lism-css build`は、インストール済みの`lism-css`の`dist/css`を上書きする。** プラグイン無しの`import 'lism-css/main.css'`でも設定を反映するため。`node_modules`を入れ直すと消えるので、利用者はそのたびに実行し直す必要がある。
 - **`defaultImportant`と`isFullMode`はビルド時だけの設定。** ブラウザで設定を足す`window._LISM_CSS_CONFIG_`では切り替えられない。
 - **型を付ける補助関数（`defineConfig`）は用意しない。** `satisfies LismConfig`のほうが、値の型の保持・打ち間違いの検出・エラー文の分かりやすさで優れる。
-- **`@lism-css/plugin/webpack`の`withLismWebpack`は、公式ドキュメントに載せない。**
+- **`@lism-css/plugin/webpack`の`withLismWebpack`は、公式ドキュメントに載せない。** 載っていないのは書き漏れではなく、意図したもの。

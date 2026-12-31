@@ -42,8 +42,8 @@ pnpm --filter lism-site screenshot:templates -- --compare --target=lp-astro
 
 1. テンプレートを変更した: `compare`で意図しない崩れがないか確かめる。
 2. 差分が意図どおり: `update`で撮り直してコミットする。
-3. テンプレートを追加した: [CLIガイド](./cli-guide.md#テンプレ運用)に従って`templates/manifest.ts`へ登録し、`screenshots.config.json`を作る。`shots`の名前には`top`、LPは各variant名が必要で、画像が無いとサイトのビルドが失敗する。`pnpm screenshot:templates`で撮ってコミットする。
-4. 英語版を追加した: 下の「英語版」のとおり設定に足し、`pnpm screenshot:templates`で撮ってコミットする。サイトの英語ページとLPの英語一覧は、英語の画像があれば自動でそちらを使う。
+3. テンプレートを追加した: [CLIガイド](./cli-guide.md#テンプレ運用)に従って`templates/manifest.ts`へ登録し、`screenshots.config.json`を作る。`shots`の名前には`top`、LPは各variant名が必要で、画像が無いとサイトのビルドが失敗する。`pnpm screenshot:templates`で公開用を撮り、`compare`で比較用を作ってコミットする。
+4. 英語版を追加した: 下の「英語版」のとおり設定に足し、3と同じように撮ってコミットする。サイトの英語ページとLPの英語一覧は、英語の画像があれば自動でそちらを使う。
 
 LPの一覧ページ（`top`・`en/top`）には各variantのサムネイルが並ぶ。variantの画像を撮り直したときは、もう一度`compare`→`update`を実行して一覧ページも撮り直す。
 

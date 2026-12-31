@@ -70,7 +70,7 @@ nr publish:cli  # build → lism-cli publish → create-lism publish
 
 方式は2つあり、`manifest.ts`の`kind`で決まる。CLIがどう重ねるかは`manifest.ts`の型のコメントにある。
 
-- **差分ファイル方式**（`project`型。ブログ）: `.lang/en/`に差分ファイルだけを置き、`langOverlays`に登録する。画面の文言を`siteConfig.uiText`などへまとめておくと差分が小さく済む。
+- **差分ファイル方式**（コード中の呼び名はoverlay。`project`型。ブログ）: `.lang/en/`に差分ファイルだけを置き、`langOverlays`に登録する。画面の文言を`siteConfig.uiText`などへまとめておくと差分が小さく済む。
   - 確認: `nr build:template:en <pkg>`→`nr preview:template <pkg>`
 - **別ページ方式**（`single-project-variant`型。LP）: `src/pages/en/{variant}/`に、日本語版と違うファイルだけを置く。必要なら`src/components/en/{variant}/`も使う。`manifest.ts`への追加は要らない。
   - 日本語版のファイルは`@/pages/{variant}/_style.css`のように`@/`で参照する。`../../{variant}/`のような相対パスは、CLIが展開時に書き換えないので生成先で壊れる。
